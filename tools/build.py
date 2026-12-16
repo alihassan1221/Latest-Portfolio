@@ -14,6 +14,7 @@ def ver(path):
 CSS_V = ver('assets/css/style.css')
 JS_V = ver('assets/js/main.js')
 LOGO_V = ver('assets/img/logo.svg')
+PHOTO_V = ver('assets/img/ali.jpg')
 
 # ---------------- CONFIG: edit these ----------------
 NAME = 'Ali Hassan'
@@ -352,7 +353,7 @@ about += f'''<section class="page-head"><div class="wrap">
       </div>
     </div>
     <div class="col-lg-4 offset-lg-1">
-      <figure class="portrait" data-fade><img src="assets/img/ali.jpg" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager"><figcaption>Ali Hassan, software engineer</figcaption></figure>
+      <figure class="portrait" data-fade><img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager"><figcaption>Ali Hassan, software engineer</figcaption></figure>
     </div>
   </div>
 </div></section>
