@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""Generates the static pages of the portfolio into ../portfolio. Edit the CONFIG and copy below, then re-run."""
+from pathlib import Path
+import hashlib
+
+OUT = Path(__file__).resolve().parent.parent
+
+
+def ver(path):
+    """Short hash of a file, added to its link so browsers fetch the new copy after every change."""
+    return hashlib.md5((OUT / path).read_bytes()).hexdigest()[:8]
+
+
+CSS_V = ver('assets/css/style.css')
+JS_V = ver('assets/js/main.js')
+LOGO_V = ver('assets/img/logo.svg')
+
+# ---------------- CONFIG: edit these ----------------
+NAME = 'Ali Hassan'
+EMAIL = 'alihassan.pk.dev@gmail.com'
+SITE = 'https://yourdomain.com'
+UPWORK = 'https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share'
+LINKEDIN = 'https://www.linkedin.com/in/alihassan-dev'
+GITHUB = 'https://github.com/alihassan1221'
+WHATSAPP_NUMBER = '447553365242'
+WHATSAPP_LABEL = '+44 7553 365242'
+# Store links for the mobile apps. Leave '' until you have them; filled links show as buttons on the Work page.
+PLAYFOOTBALL_PLAY = ''
+PLAYFOOTBALL_IOS = ''
+RJLAWS_PLAY = ''
+RJLAWS_IOS = ''
+FORM_KEY = 'YOUR_ACCESS_KEY'  # free key from web3forms.com; until set, the form opens the visitor's email app
+# ----------------------------------------------------
+
+MOCKS = {
+    'kanban': '<div class="mock" data-id="kanban"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-kanban">'
+              '<div><em class="s"></em><em></em><em class="m"></em></div><div><em class="m"></em><em class="s"></em></div>'
+              '<div><em></em><em class="m"></em><em></em></div><div><em class="s"></em></div></div></div>',
+    'table': '<div class="mock" data-id="table"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-table">'
+             + '<div><span></span><span></span><span></span><span></span></div>' * 9 + '</div></div>',
+    'cal': '<div class="mock" data-id="cal"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-cal">'
+           + ''.join(f'<span class="{c}"></span>' for c in
+                     ['', '', 'm', '', '', 'o', '', 's', '', '', 'm', '', '', '', '', 'o', 's', '', '', 'm', '', '', '', 'm', '', '', 's', '', 'o', '', '', '', 'm', '', ''])
+           + '</div></div>',
+    'web': '<div class="mock" data-id="web"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-web">'
+           '<div class="mk-hero"><em class="t"></em><em class="s"></em><em class="b"></em></div>'
+           '<div class="cards"><span></span><span></span><span></span></div></div></div>',
+    'phone': '<div class="mock" data-id="phone"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-phone">'
+             + '<div><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>' * 2 + '</div></div>',
+}
+
+PAGES = [('index.html', 'Home', ''), ('projects.html', 'Work', 'work'), ('about.html', 'About', 'about'),
+         ('services.html', 'Services', 'services'), ('contact.html', 'Contact', 'contact')]
+NAV = [('index.html', 'Home'), ('projects.html', 'Work'), ('about.html', 'About'), ('services.html', 'Services'), ('contact.html', 'Contact')]
+
+
+def lines(*texts):
+    return ''.join(f'<span class="line"><span>{t}</span></span>' for t in texts)
+
+
+def head(title, desc, fname):
+    return f'''<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="{SITE}/{'' if fname == 'index.html' else fname}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}/{'' if fname == 'index.html' else fname}">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v={LOGO_V}">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v={CSS_V}">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"{NAME}","jobTitle":"Full-stack software engineer","worksFor":{{"@type":"Organization","name":"SimpleCode AI"}},"alumniOf":{{"@type":"CollegeOrUniversity","name":"University of Engineering and Technology"}},"url":"{SITE}","sameAs":["{LINKEDIN}","{GITHUB}"]}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+
+def nav(current):
+    items = ''.join(
+        f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    return f'''<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="{NAME}, home"><img class="brand-logo" src="assets/img/logo.svg?v={LOGO_V}" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">{NAME}</span><span class="brand-tag">Software engineer</span></span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-panel"><span></span><span></span></button>
+    <div class="nav-panel" id="nav-panel">
+      <ul class="nav-links">{items}</ul>
+      <a class="btn-x btn-line" href="contact.html">Start a project</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+'''
+
+
+def footer(with_cta=True):
+    cta = f'''<section class="cta-band section">
+  <div class="wrap">
+    <h2 class="reveal">{lines('Have a system that', 'needs building?')}</h2>
+    <a class="btn-x btn-signal" href="contact.html">Start a project</a>
+    <p class="muted mt-4 mb-0">Or write to <a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></p>
+  </div>
+</section>
+''' if with_cta else ''
+    return f'''{cta}</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> {NAME}</span>
+    <ul>
+      <li><a href="{UPWORK}" rel="noopener" target="_blank">Upwork</a></li>
+      <li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></li>
+      <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">WhatsApp</a></li>
+      <li><a href="mailto:{EMAIL}">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+<a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js?v={JS_V}"></script>
+</body>
+</html>
+'''
+
+
+def write(fname, html):
+    (OUT / fname).write_text(html, encoding='utf-8')
+
+
+STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript', 'Node.js', 'Express', 'Redux', 'TanStack', 'MongoDB', 'PostgreSQL',
+         'Tailwind CSS', 'Material UI', 'Firebase', 'AWS', 'Stripe', 'Hyperpay', 'REST APIs', 'Figma', 'GitHub']
+marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
+
+# ---------------- HOME ----------------
+home = head(f'{NAME} | Full-stack software engineer for web and mobile apps',
+            'Full-stack software engineer and frontend team lead. CRMs and web apps in React, TypeScript and Node, plus React Native mobile apps. 5+ live applications. Available for remote projects.', 'index.html')
+home += nav('index.html')
+home += f'''<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-canvas-holder" aria-hidden="true"><canvas></canvas></div>
+  <div class="wrap">
+    <div class="row"><div class="col-lg-7">
+      <h1>{lines('I build the', 'systems', 'businesses', 'run on.')}</h1>
+      <p class="lede" data-fade>I'm {NAME}, a full-stack software engineer and frontend team lead. I build CRMs and web apps in React, TypeScript and Node, and mobile apps in React Native, from an AI-assisted lending CRM to booking apps live on the App Store and Play Store.</p>
+      <div class="hero-actions" data-fade>
+        <a class="btn-x btn-signal" href="contact.html">Start a project</a>
+        <a class="btn-x btn-line" href="projects.html">See the work</a>
+      </div>
+    </div></div>
+  </div>
+  <div class="hero-meta" data-fade>
+    <div class="wrap">
+      <span class="status"><i></i>Open to new projects</span>
+      <span>Working remotely from Daska, Pakistan (UTC+5)</span>
+      <span class="scroll-cue"><b></b>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Technologies I work with">
+  <div class="marquee-track">{marquee_set}{marquee_set}</div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">{lines('Selected work')}</h2>
+      <p data-fade>Live web and mobile apps for lenders, sports facilities and online sellers.</p>
+    </div>
+    <div class="ledger">
+      <a class="ledger-row" href="projects.html#aimyadvance" data-mock="kanban">
+        <h3>AI My Advance CRM</h3>
+        <p class="what">A lending CRM with deal pipeline, offers, funder emails and AI suggestions in underwriting.</p>
+        <span class="tags">Next.js, TypeScript, AI</span>
+      </a>
+      <a class="ledger-row" href="projects.html#haleemabibi" data-mock="web">
+        <h3>Haleema Bibi Foundation</h3>
+        <p class="what">A full-stack, bilingual English and Urdu website for a welfare charity, built from scratch and taken live.</p>
+        <span class="tags">MERN, Vercel, SEO</span>
+      </a>
+      <a class="ledger-row" href="projects.html#playfootball" data-mock="cal">
+        <h3>Playfootball Me</h3>
+        <p class="what">Football match booking app on iOS and Android, plus a web portal for facility owners.</p>
+        <span class="tags">React Native, React, Hyperpay</span>
+      </a>
+      <a class="ledger-row" href="projects.html#rjlaws" data-mock="phone">
+        <h3>RJ Laws &amp; Sons</h3>
+        <p class="what">Mobile app live on the Play Store and App Store.</p>
+        <span class="tags">React Native</span>
+      </a>
+      <a class="ledger-row" href="projects.html#dropshipping" data-mock="table">
+        <h3>Dropshipping automation</h3>
+        <p class="what">Syncs products and orders between AliExpress and Walmart, cutting manual work.</p>
+        <span class="tags">MERN, Walmart and AliExpress APIs</span>
+      </a>
+    </div>
+    <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
+  </div>
+  <div class="peek" aria-hidden="true">{MOCKS['kanban']}{MOCKS['table']}{MOCKS['cal']}{MOCKS['phone']}{MOCKS['web']}</div>
+</section>
+
+<section class="section pt-0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">{lines('What I can take', 'off your plate')}</h2>
+      <p data-fade>Four kinds of work I do well. If your project sits between two of them, that is usually fine.</p>
+    </div>
+    <ul class="rows">
+      <li><h3>Custom CRMs and internal tools</h3><p>Pipelines, records, roles and reporting shaped around how your team works, with AI features where they help.</p><span class="tags">Next.js, React, TypeScript, Node</span></li>
+      <li><h3>Booking and payment systems</h3><p>Availability, bookings, checkout and confirmations, with every record stored.</p><span class="tags">React, Node, Stripe, Hyperpay</span></li>
+      <li><h3>API integrations and automation</h3><p>Connect lending workflows, marketplaces and AI services so manual work disappears.</p><span class="tags">Node, Express, REST APIs</span></li>
+      <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase, shipped to both stores, with payments and releases handled.</p><span class="tags">React Native, Firebase, Hyperpay</span></li>
+    </ul>
+    <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="wrap">
+    <div class="rule mb-5"></div>
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6"><h2 class="reveal">{lines('Clear scope.', 'Working software', 'at every milestone.')}</h2></div>
+      <div class="col-lg-5 offset-lg-1">
+        <p data-fade>At SimpleCode AI I lead the frontend and run two projects in parallel, working with backend developers and stakeholders to keep delivery on schedule. I bring the same habits to client projects: I write the plan down, show progress early, and say so when something is a bad idea.</p>
+        <div class="facts mt-4" data-fade>
+          <div><strong>3+</strong><span>years building production software</span></div>
+          <div><strong>5+</strong><span>live web and mobile apps</span></div>
+          <div><strong>4</strong><span>client projects built and handed over</span></div>
+          <div><strong>2</strong><span>projects led in parallel</span></div>
+        </div>
+        <p data-fade><a class="link-u" href="about.html">More about me</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+'''
+home += footer()
+write('index.html', home)
+
+# ---------------- WORK ----------------
+def store_links(play, ios):
+    links = [(u, t) for u, t in ((play, 'Google Play'), (ios, 'App Store')) if u]
+    if not links:
+        return ''
+    return '<p class="store-links">' + ''.join(
+        f'<a class="btn-x btn-line" href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in links) + '</p>'
+
+
+def case(id_, title, text, rows, mock, extra=''):
+    dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows)
+    return f'''<article class="case" id="{id_}">
+  <div class="case-text"><h2>{title}</h2><p class="lede">{text}</p><dl>{dl}</dl>{extra}</div>
+  <div>{MOCKS[mock].replace(' data-id="' + mock + '"', '')}</div>
+</article>
+'''
+
+work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
+work += nav('projects.html')
+work += f'''<section class="page-head"><div class="wrap">
+  <h1>{lines('Live apps, on the web', 'and in the stores.')}</h1>
+  <p class="lede" data-fade>Six projects from my work at SimpleCode AI, Focusteck and my own clients: an AI-assisted lending CRM, a charity website I built and launched end to end, two mobile apps on both stores, and the tools that run an online store.</p>
+</div></section>
+<section class="pb-5"><div class="wrap">
+{case('aimyadvance', 'AI My Advance CRM',
+      'A CRM for a merchant cash advance lender, where every deal moves from submission to funded and AI suggestions help underwriters decide faster.',
+      [('Company', 'SimpleCode AI'),
+       ('My role', 'Software engineer and frontend team lead.'),
+       ('What I built', 'Deal pipeline views, offer generation, send-to-funder flows and template-based outbound email with configurable BCC recipients. AI recommendations inside the CRM, with real-time feedback in underwriting forms and suggestion logic driven by underwriting rules and application data.'),
+       ('Stack', 'Next.js, TypeScript, REST APIs, AI services')], 'kanban')}
+{case('haleemabibi', 'Haleema Bibi Welfare Foundation',
+      'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
+      [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
+       ('My role', 'Everything, from scratch: design, coding, domain purchase, deployment, SEO and ongoing maintenance.'),
+       ('What I built', 'A fast, bilingual English and Urdu site with home, about, team, services, gallery, zakat, donate, contact, FAQ and policy pages, plus a photo slider and video gallery. Behind it, a Node.js and Express backend with a MongoDB database.'),
+       ('SEO', 'Google-ready structured data, sitemap, robots.txt, canonical URLs and social share previews.'),
+       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'web',
+      '<p class="store-links"><a class="btn-x btn-line" href="https://www.haleemabibifoundation.org" target="_blank" rel="noopener">Visit the live site</a></p>')}
+{case('playfootball', 'Playfootball Me',
+      'A football match booking app with multiple releases on iOS and Android, plus a web portal where facility owners manage bookings, availability and payments.',
+      [('Company', 'Focusteck'),
+       ('What I built', 'The React Native app, the React.js owner portal, and secure in-app payments with the Hyperpay Mobile SDK.'),
+       ('Stack', 'React Native, React, AWS, Hyperpay, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
+{case('rjlaws', 'RJ Laws &amp; Sons',
+      'A mobile app built with React Native and published on both the Play Store and the App Store.',
+      [('Company', 'Focusteck'),
+       ('What I built', 'The cross-platform mobile app, from development to store releases.'),
+       ('Stack', 'React Native, GitHub')], 'phone', store_links(RJLAWS_PLAY, RJLAWS_IOS))}
+{case('dropshipping', 'Dropshipping automation tool',
+      'A React dashboard that keeps products and orders in sync between AliExpress and Walmart, so the store runs without copy-and-paste.',
+      [('Company', 'Focusteck'),
+       ('What I built', 'The full MERN app: dashboard, Node and Express backend, and integrations with the AliExpress and Walmart APIs.'),
+       ('Stack', 'React, Node.js, Express, MongoDB, REST APIs')], 'table')}
+{case('inventory', 'Inventory management system',
+      'An internal web app that streamlined how the team tracks and manages stock.',
+      [('Company', 'Focusteck'),
+       ('What I built', 'A full-stack React web application for internal operations.'),
+       ('Stack', 'React, Node.js')], 'kanban')}
+  <div class="note mt-4"><p>Some details, names and figures are withheld under client agreements. I am happy to walk through how any of these were built on a call.</p></div>
+</div></section>
+'''
+work += footer()
+write('projects.html', work)
+
+# ---------------- ABOUT ----------------
+skills = [('Languages', ['JavaScript', 'HTML', 'CSS']),
+          ('Frontend and mobile', ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'Redux', 'TanStack', 'Material UI', 'Tailwind CSS']),
+          ('Backend and data', ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Sequelize', 'REST APIs']),
+          ('Deployment and cloud', ['Deploying web apps to production', 'AWS Console', 'Firebase', 'Google Cloud Console', 'Domains and SSL setup']),
+          ('Design and tools', ['Figma to pixel-perfect UI', 'Android Studio', 'Xcode', 'GitHub']),
+          ('Practice', ['Leading a frontend team', 'Code review', 'Payments with Stripe and Hyperpay', 'Publishing to both app stores'])]
+sk = ''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{i}</li>" for i in items)}</ul></div>' for h, items in skills)
+
+experience = [
+    ('SimpleCode AI', 'Software Engineer and Frontend Team Lead', 'Sep 2025 to present, remote',
+     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code, guide teammates, and built the AI suggestion features in the AI My Advance CRM.'),
+    ('Focusteck', 'Software Engineer', 'Oct 2023 to Aug 2025',
+     'Built 3 to 4 React Native apps, including RJ Laws &amp; Sons and Playfootball Me, and full-stack React apps including a dropshipping automation tool and an inventory management system. Implemented the Hyperpay Mobile SDK for in-app payments.'),
+    ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 to Sep 2023',
+     'Learned frontend and backend logic, JavaScript problem-solving and design work, and turned designs into pixel-perfect interfaces.'),
+    ('DEV&amp;MARK', 'Frontend Intern', 'May 2022 to Jul 2022',
+     'Turned PSD, PDF and image designs into pixel-perfect, responsive landing pages. Completed the internship on night shifts alongside full-time university studies.'),
+]
+exp = ''.join(f'<li><h3>{c}<small>{r}</small></h3><p>{d}</p><span class="tags">{t}</span></li>' for c, r, t, d in experience)
+
+about = head(f'About | {NAME}', 'Full-stack software engineer and frontend team lead with 3+ years of experience in React, React Native and Node. Computer Science graduate of UET.', 'about.html')
+about += nav('about.html')
+about += f'''<section class="page-head"><div class="wrap">
+  <h1>{lines('Hello, I&rsquo;m Ali.')}</h1>
+  <p class="lede" data-fade>I&rsquo;m a full-stack software engineer who builds for the web and for phones, with a focus on performance and clean code.</p>
+</div></section>
+<section class="section--tight"><div class="wrap">
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <p data-fade>I have spent more than three years building production software with React for the web and React Native for mobile. I have built 5+ live applications and delivered 4 client projects end to end, from booking apps on both app stores to dashboards that automate an online store.</p>
+      <p data-fade>Today I am a software engineer and frontend team lead at SimpleCode AI, where I manage two projects in parallel and work with backend developers and stakeholders to keep delivery on schedule. I also take on projects of my own. I work remotely from Daska, Sialkot District, Pakistan, keep updates written, and schedule calls at times that suit you.</p>
+      <div class="facts mt-5">
+        <div><strong>3+</strong><span>years building production software</span></div>
+        <div><strong>5+</strong><span>live web and mobile apps</span></div>
+        <div><strong>4</strong><span>client projects built and handed over</span></div>
+        <div><strong>Lead</strong><span>frontend team lead, two projects at once</span></div>
+      </div>
+    </div>
+    <div class="col-lg-4 offset-lg-1">
+      <figure class="portrait" data-fade><img src="assets/img/ali.jpg" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager"><figcaption>Ali Hassan, software engineer</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="experience"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
+  <ul class="rows timeline">{exp}</ul>
+</div></section>
+<section class="section pt-0" id="education"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p data-fade></p></div>
+  <ul class="rows timeline">
+    <li><h3>University of Engineering and Technology<small>Bachelor&rsquo;s in Computer Science</small></h3><p>GPA 3.19 / 4.0</p><span class="tags">2019 to 2023</span></li>
+  </ul>
+</div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('What I work with')}</h2><p data-fade>The tools I use most, grouped by what they are for.</p></div>
+  <div class="skills">{sk}</div>
+</div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits that keep projects calm.</p></div>
+  <ul class="rows">
+    <li><h3>I write things down</h3><p>After each call you get a short summary of what we agreed, so nothing depends on memory.</p><span class="tags"></span></li>
+    <li><h3>I show work early</h3><p>You get a staging link as soon as there is something to click, and again at every milestone.</p><span class="tags"></span></li>
+    <li><h3>I say when something is a bad idea</h3><p>If a requirement will cost you time or money later, I tell you now and suggest an alternative.</p><span class="tags"></span></li>
+  </ul>
+</div></section>
+'''
+about += footer()
+write('about.html', about)
+
+# ---------------- SERVICES ----------------
+faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Ongoing or open-ended work is hourly. Either way you get the number before I start.'),
+       ('What do you need from me to start?', 'A short description of what the system should do, who will use it, and any examples you like. If you have a domain, brand files or an existing site, send those too.'),
+       ('Can you work on an existing codebase?', 'Yes. I start by reading it and telling you what I find, then agree what to change before touching anything.'),
+       ('When can we talk?', 'I work remotely from Daska, Pakistan (UTC+5). Most updates are written, and I schedule calls at times that suit your timezone.'),
+       ('Who owns the code?', 'You own what you pay for. You get the repository, deployment details and a short handover guide.')]
+acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
+<div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
+
+services = head(f'Services | {NAME}', 'Custom CRMs and web apps, booking and payment systems, API integrations and mobile apps for iOS and Android. How I price and run projects.', 'services.html')
+services += nav('services.html')
+services += f'''<section class="page-head"><div class="wrap">
+  <h1>{lines('What I build,', 'and how.')}</h1>
+  <p class="lede" data-fade>Software for small teams and growing businesses, delivered in milestones you can see.</p>
+</div></section>
+<section class="section--tight"><div class="wrap">
+  <ul class="rows">
+    <li><h3>Custom CRMs and web apps</h3><p>Pipelines, records, workflows, roles and reporting shaped around how your team works, including AI-assisted features where they help.</p><span class="tags">React, TypeScript, Vite, Redux, TanStack, Node, MongoDB, PostgreSQL</span></li>
+    <li><h3>Booking and payment systems</h3><p>Customers book and pay in the app. You manage bookings, availability and payments from a web portal.</p><span class="tags">React, React Native, Stripe, Hyperpay</span></li>
+    <li><h3>API integrations and automation</h3><p>Connect marketplaces, AI services and your backend so orders, products and data sync without manual work.</p><span class="tags">Node, Express, REST APIs, AWS</span></li>
+    <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase for both platforms, with in-app payments, and releases to the Play Store and App Store handled for you.</p><span class="tags">React Native, Firebase, Hyperpay, Xcode, Android Studio</span></li>
+    <li><h3>Websites and landing pages</h3><p>Pixel-perfect, responsive pages built from your designs, fast and easy to edit later.</p><span class="tags">Figma, Next.js, HTML, CSS, Tailwind CSS</span></li>
+    <li><h3>Deployment and going live</h3><p>I put your web application live: hosting, environment setup, domain and SSL, and a full end-to-end test once it is up.</p><span class="tags">AWS, Firebase, Google Cloud</span></li>
+  </ul>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('How a project runs')}</h2><p data-fade>Four steps, in this order.</p></div>
+  <ol class="steps">
+    <li><h3>Brief</h3><p>A call and a one-page written scope: what it does, who uses it, what done looks like.</p></li>
+    <li><h3>Plan</h3><p>Milestones, a price for each and a delivery date, agreed before work starts.</p></li>
+    <li><h3>Build</h3><p>You get a staging link at every milestone, so changes happen while they are cheap.</p></li>
+    <li><h3>Launch</h3><p>I deploy, test the full flow end to end and hand over a short guide so you can run it.</p></li>
+  </ol>
+</div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p data-fade></p></div>
+  <div class="accordion" id="faq">{acc}</div>
+</div></section>
+'''
+services += footer()
+write('services.html', services)
+
+# ---------------- CONTACT ----------------
+contact = head(f'Contact | {NAME}', 'Tell me about your project. I reply within one working day.', 'contact.html')
+contact += nav('contact.html')
+contact += f'''<section class="page-head"><div class="wrap">
+  <h1>{lines('Tell me what you', 'need built.')}</h1>
+  <p class="lede" data-fade>A few lines is enough. I reply within one working day.</p>
+</div></section>
+<section class="section--tight pb-5"><div class="wrap"><div class="row g-5">
+  <div class="col-lg-7">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="post" data-email="{EMAIL}" novalidate>
+      <input type="hidden" name="access_key" value="{FORM_KEY}">
+      <input type="hidden" name="subject" value="New project enquiry from the portfolio">
+      <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
+      <div class="row g-3">
+        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" required></div>
+        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="col-md-6 field"><label for="type">Project type</label>
+          <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
+        <div class="col-md-6 field"><label for="budget">Budget</label>
+          <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
+        <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
+      </div>
+      <button class="btn-x btn-signal" type="submit">Send message</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="col-lg-4 offset-lg-1">
+    <ul class="contact-list">
+      <li><span>Email</span><a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></li>
+      <li><span>Upwork</span><a class="link-u" href="{UPWORK}" target="_blank" rel="noopener">View profile</a></li>
+      <li><span>WhatsApp</span><a class="link-u" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></li>
+      <li><span>LinkedIn</span><a class="link-u" href="{LINKEDIN}" target="_blank" rel="noopener">Connect</a></li>
+      <li><span>GitHub</span><a class="link-u" href="{GITHUB}" target="_blank" rel="noopener">See code</a></li>
+      <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>
+    </ul>
+  </div>
+</div></div></section>
+'''
+contact += footer(with_cta=False)
+write('contact.html', contact)
+print('built', [p[0] for p in PAGES])

@@ -1,0 +1,254 @@
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const hasGsap = !!window.gsap;
+
+  /* ---- nav: scrolled state + mobile toggle ---- */
+  const nav = $('.site-nav');
+  const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const toggle = $('.nav-toggle');
+  const panel = $('.nav-panel');
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = panel.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); } });
+  }
+
+  /* ---- page transitions ---- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || reduced || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    if (!/\.html?$|\/$/.test(url.pathname)) return;
+    e.preventDefault();
+    document.body.classList.add('is-leaving');
+    setTimeout(() => { location.href = a.href; }, 260);
+  });
+  window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+
+  const year = $('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
+
+  /* ---- animation (GSAP) ---- */
+  if (hasGsap && !reduced) {
+    gsap.registerPlugin(ScrollTrigger);
+    const lines = el => $$('.line > span', el);
+
+    // The one orchestrated moment: headline lines rise, then the rest settles in, while the 3D network assembles.
+    const intro = $('.hero') || $('.page-head');
+    if (intro) {
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, delay: .15 });
+      tl.fromTo(lines(intro), { y: 0, yPercent: 108 }, { y: 0, yPercent: 0, duration: 1.15, stagger: .13 })
+        .fromTo($$('[data-fade]', intro), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .9, stagger: .1, clearProps: 'transform' }, '-=.7');
+    }
+
+    // Headings further down: each line rises once when it enters the viewport.
+    $$('h2.reveal').forEach(h => {
+      ScrollTrigger.create({
+        trigger: h, start: 'top 86%', once: true,
+        onEnter: () => gsap.fromTo(lines(h), { y: 0, yPercent: 108 }, { y: 0, yPercent: 0, duration: 1, stagger: .1, ease: 'power4.out' })
+      });
+    });
+
+    // Hairlines draw across.
+    $$('.rule').forEach(r => ScrollTrigger.create({
+      trigger: r, start: 'top 92%', once: true,
+      onEnter: () => gsap.to(r, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' })
+    }));
+
+    // Ledger rows, steps, cases etc. settle in as a group.
+    const groups = '.ledger-row, .rows > li, .steps li, .case, .skills > div, .facts > div, .contact-list li';
+    const items = $$(groups);
+    gsap.set(items, { opacity: 0, y: 24 });
+    ScrollTrigger.batch(items, {
+      start: 'top 92%', once: true,
+      onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true })
+    });
+
+    // Section copy that isn't in the hero
+    $$('main [data-fade]').filter(el => !intro || !intro.contains(el)).forEach(el => {
+      gsap.set(el, { opacity: 0, y: 16 });
+      ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }) });
+    });
+
+    // Buttons lean toward the pointer a little.
+    if (window.matchMedia('(hover: hover)').matches) {
+      $$('.btn-signal').forEach(b => {
+        const xTo = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' });
+        const yTo = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
+        b.addEventListener('pointermove', e => {
+          const r = b.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * .22);
+          yTo((e.clientY - r.top - r.height / 2) * .3);
+        });
+        b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
+      });
+    }
+
+    // Slow parallax on the hero copy as you leave it.
+    const heroCopy = $('.hero .wrap');
+    if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---- floating project preview on ledger rows ---- */
+  const peek = $('.peek');
+  if (peek && window.matchMedia('(hover: hover) and (min-width: 992px)').matches) {
+    const mocks = $$('.mock', peek);
+    const move = hasGsap
+      ? [gsap.quickTo(peek, 'x', { duration: .55, ease: 'power3' }), gsap.quickTo(peek, 'y', { duration: .55, ease: 'power3' })]
+      : [x => (peek.style.left = x + 'px'), y => (peek.style.top = y + 'px')];
+    $$('.ledger-row[data-mock]').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        mocks.forEach(m => m.classList.toggle('is-on', m.dataset.id === row.dataset.mock));
+        peek.classList.add('is-on');
+      });
+      row.addEventListener('mouseleave', () => peek.classList.remove('is-on'));
+      row.addEventListener('mousemove', e => {
+        const w = peek.offsetWidth, h = peek.offsetHeight;
+        move[0](Math.min(e.clientX + 36, window.innerWidth - w - 16));
+        move[1](Math.max(16, Math.min(e.clientY - h / 2, window.innerHeight - h - 16)));
+      });
+    });
+  }
+
+  /* ---- hero 3D (loaded after first paint) ---- */
+  const holder = $('.hero-canvas-holder');
+  if (holder) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (saveData) { holder.remove(); }
+    else {
+      const load = () => import('./hero3d.bundle.js')
+        .then(m => { window.__hero = m.initHero($('canvas', holder), { reduced }); })
+        .catch(() => holder.remove());
+      'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 300);
+    }
+  }
+
+  /* ---- custom dropdowns: replace each native select in the form with a styled listbox ---- */
+  $$('.field select').forEach((sel, n) => {
+    const id = sel.id || 'sel' + n;
+    const label = document.querySelector(`label[for="${id}"]`);
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.id = id + '-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="dd-val"></span><svg class="dd-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const list = document.createElement('ul');
+    list.className = 'dd-list';
+    list.id = id + '-list';
+    list.setAttribute('role', 'listbox');
+    list.tabIndex = -1;
+    btn.setAttribute('aria-controls', list.id);
+    if (label) {
+      label.id = label.id || id + '-label';
+      label.setAttribute('for', btn.id);
+      list.setAttribute('aria-labelledby', label.id);
+      btn.setAttribute('aria-labelledby', label.id + ' ' + btn.id);
+    }
+    const opts = [...sel.options].map((o, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.id = `${id}-opt${i}`;
+      li.textContent = o.textContent;
+      li.addEventListener('click', () => { choose(i); close(true); });
+      li.addEventListener('mousemove', () => mark(i));
+      list.appendChild(li);
+      return li;
+    });
+    let active = sel.selectedIndex;
+    const mark = i => {
+      active = i;
+      opts.forEach((li, k) => li.classList.toggle('is-active', k === i));
+      list.setAttribute('aria-activedescendant', opts[i].id);
+      // Scroll only inside the list, never the page.
+      const li = opts[i];
+      if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
+      else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
+    };
+    const sync = () => {
+      opts.forEach((li, k) => li.setAttribute('aria-selected', k === sel.selectedIndex ? 'true' : 'false'));
+      $('.dd-val', btn).textContent = sel.options[sel.selectedIndex].textContent;
+    };
+    const choose = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); sync(); };
+    const open = () => {
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      mark(sel.selectedIndex);
+      list.focus({ preventScroll: true });
+    };
+    const close = refocus => {
+      wrap.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    btn.addEventListener('click', () => (wrap.classList.contains('is-open') ? close(true) : open()));
+    btn.addEventListener('keydown', e => {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', e => {
+      const last = opts.length - 1;
+      if (e.key === 'ArrowDown') { e.preventDefault(); mark(Math.min(active + 1, last)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); mark(Math.max(active - 1, 0)); }
+      else if (e.key === 'Home') { e.preventDefault(); mark(0); }
+      else if (e.key === 'End') { e.preventDefault(); mark(last); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); close(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') { close(false); }
+      else if (e.key.length === 1) {
+        const k = opts.findIndex((li, j) => j > active && li.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+        const f = k > -1 ? k : opts.findIndex(li => li.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+        if (f > -1) mark(f);
+      }
+    });
+    document.addEventListener('pointerdown', e => { if (!wrap.contains(e.target)) close(false); });
+    sel.form && sel.form.addEventListener('reset', () => setTimeout(sync));
+    sel.classList.add('dd-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.append(btn, list, sel);
+    sync();
+  });
+
+  /* ---- contact form ---- */
+  const form = $('#contact-form');
+  if (form) {
+    const msg = $('.form-msg', form);
+    const say = (t, cls) => { msg.textContent = t; msg.className = 'form-msg ' + (cls || ''); };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (data.botcheck) return; // honeypot
+      const key = data.access_key || '';
+      if (!key || key.startsWith('YOUR_')) {
+        // No form service connected yet: open the visitor's email app with the message filled in.
+        const body = `Name: ${data.name}\nEmail: ${data.email}\nProject type: ${data.type}\nBudget: ${data.budget}\n\n${data.message}`;
+        location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Project enquiry from ' + data.name)}&body=${encodeURIComponent(body)}`;
+        say('Opening your email app. If nothing opens, write to ' + form.dataset.email + '.', 'ok');
+        return;
+      }
+      say('Sending…');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+        form.reset();
+        say('Message sent. I reply within one working day.', 'ok');
+      } catch {
+        say('The message did not send. Email ' + form.dataset.email + ' instead.', 'err');
+      }
+    });
+  }
+})();

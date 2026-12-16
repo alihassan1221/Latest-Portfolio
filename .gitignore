@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Node (only used if you rebuild the 3D hero)
+node_modules/
+
+# Local tool settings
+.claude/
+
+# One-off script used to prepare the portrait photo, not needed to build the site
+tools/photo.py
