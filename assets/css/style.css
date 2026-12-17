@@ -596,3 +596,4 @@ body.is-leaving { opacity: 0; }
 @media (min-width: 992px) { .cta-card { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 @media (max-width: 991px) { .sf-top > .sf-col:last-child { grid-column: 1 / -1; } .sf-col li { overflow-wrap: normal; } }
 @media (max-width: 575px) { .cta-contacts a { white-space: normal; overflow-wrap: anywhere; } .cta-contacts li { padding: .85rem .7rem; gap: .75rem; } }
+.hf-cap small { display: block; margin-top: 2px; font-size: .58rem; font-weight: 500; color: var(--mute); }

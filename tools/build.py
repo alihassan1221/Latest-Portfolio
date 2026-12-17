@@ -189,7 +189,7 @@ CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 1
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
     ('haleemabibi', '02 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', '', ['MERN', 'Vercel', 'SEO'], 'web'),
-    ('playfootball', '03 · Mobile', 'blue', 'Live', 'Playfootball Me', '', ['React Native', 'Hyperpay'], 'cal'),
+    ('playfootball', '03 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
     ('rjlaws', '04 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', '', ['React Native', 'iOS', 'Android'], 'phone'),
     ('dropshipping', '05 · Automation', 'pink', '', 'Dropshipping automation', '', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
 ]
@@ -313,7 +313,7 @@ home += f'''<section class="hero">
       <div class="hf hf-phone"><div class="hf-in">
         <div class="hf-notch"></div>
         <div class="hf-body"><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>
-        <span class="hf-cap">Playfootball Me</span>
+        <span class="hf-cap">Playfootball Me<small>iOS &amp; Android · Hyperpay</small></span>
       </div></div>
     </div>
   </div>
@@ -408,10 +408,12 @@ work += f'''<section class="page-head"><div class="wrap">
        ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'web',
       '<p class="store-links"><a class="btn-x btn-line" href="https://www.haleemabibifoundation.org" target="_blank" rel="noopener">Visit the live site</a></p>')}
 {case('playfootball', 'Playfootball Me',
-      'A football match booking app with multiple releases on iOS and Android, plus a web portal where facility owners manage bookings, availability and payments.',
+      'A football match booking app built in React Native and live on iOS and Android, with in-app payments through Hyperpay, plus a web portal where facility owners manage bookings, availability and payments.',
       [('Company', 'Focusteck'),
+       ('Platforms', 'iOS and Android from one React Native codebase, with several releases on each store'),
        ('What I built', 'The React Native app, the React.js owner portal, and secure in-app payments with the Hyperpay Mobile SDK.'),
-       ('Stack', 'React Native, React, AWS, Hyperpay, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
+       ('Payments', 'Hyperpay Mobile SDK for card payments inside the app'),
+       ('Stack', 'React Native (iOS and Android), React, Hyperpay, AWS, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
 {case('rjlaws', 'RJ Laws &amp; Sons',
       'A mobile app built with React Native and published on both the Play Store and the App Store.',
       [('Company', 'Focusteck'),
