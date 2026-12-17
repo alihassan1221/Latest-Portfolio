@@ -14,6 +14,7 @@ def ver(path):
 CSS_V = ver('assets/css/style.css')
 JS_V = ver('assets/js/main.js')
 LOGO_V = ver('assets/img/logo.svg')
+OG_V = ver('assets/img/og.png')  # link preview image; regenerate with tools/og.sh
 PHOTO_V = ver('assets/img/ali.jpg')
 
 # ---------------- CONFIG: edit these ----------------
@@ -118,6 +119,15 @@ def head(title, desc, fname):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{'' if fname == 'index.html' else fname}">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:image" content="{SITE}/assets/img/og.png?v={OG_V}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}, Software Engineer: CRMs, web and mobile apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/assets/img/og.png?v={OG_V}">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v={LOGO_V}">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
