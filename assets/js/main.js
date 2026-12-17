@@ -110,7 +110,7 @@
 
     // Buttons lean toward the pointer a little.
     if (window.matchMedia('(hover: hover)').matches) {
-      $$('.btn-signal').forEach(b => {
+      $$('.btn-signal:not(.btn-send)').forEach(b => {
         const xTo = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' });
         const yTo = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
         b.addEventListener('pointermove', e => {

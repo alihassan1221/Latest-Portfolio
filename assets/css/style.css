@@ -882,9 +882,12 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 575.98px) { .ct-mail-txt a { white-space: normal; overflow-wrap: anywhere; } }
 
 /* Send button: spinner inside while sending */
-.btn-send { position: relative; min-width: 11.5rem; justify-content: center; }
+.btn-send { position: relative; min-width: 11.5rem; justify-content: center; will-change: auto; transform: none !important; font-weight: 700; color: #140d00; -webkit-font-smoothing: antialiased; }
+.btn-send .btn-label { color: inherit; }
+.btn-send:focus { outline: none; }
+.btn-send:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .btn-send .btn-spin { display: none; width: 1.05rem; height: 1.05rem; border: 2px solid rgba(11, 16, 32, .25); border-top-color: var(--ink); border-radius: 50%; animation: btn-spin .7s linear infinite; }
-.btn-send.is-loading { cursor: progress; opacity: .9; }
+.btn-send.is-loading, .btn-send:disabled { cursor: progress; opacity: 1; background: var(--signal); color: #140d00; }
 .btn-send.is-loading .btn-spin { display: inline-block; }
 .btn-send.is-loading svg { display: none; }
 .btn-send:disabled { pointer-events: none; }
