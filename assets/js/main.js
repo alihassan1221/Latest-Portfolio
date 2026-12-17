@@ -64,7 +64,7 @@
     }));
 
     // Ledger rows, steps, cases etc. settle in as a group.
-    const groups = '.ledger-row, .rows > li, .steps li, .process li, .sv, .wk, .mcard, .xp, .how, .skc, .edu, .skills > div, .facts > div, .contact-list li';
+    const groups = '.ledger-row, .rows > li, .steps li, .process li, .ct-next li, .sv, .wk, .mcard, .xp, .how, .skc, .edu, .skills > div, .facts > div, .contact-list li';
     const items = $$(groups);
     gsap.set(items, { opacity: 0, y: 24 });
     ScrollTrigger.batch(items, {
@@ -138,6 +138,18 @@
       window.location.href = 'mailto:' + btn.dataset.copy;
     }
   }));
+
+  /* ---- contact page: Ali's local time in Pakistan ---- */
+  const localTime = $('[data-local-time]');
+  if (localTime) {
+    const tick = () => {
+      try {
+        localTime.textContent = 'It’s ' + new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' }).format(new Date()) + ' here';
+      } catch (e) { /* keep the static text */ }
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
 
   /* ---- auto-scroll speed: tall full-page captures 15s, shorter screens 11s ---- */
   $$('.shot img').forEach(img => {

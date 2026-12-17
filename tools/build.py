@@ -766,42 +766,71 @@ services += footer()
 write('services.html', services)
 
 # ---------------- CONTACT ----------------
+CT_ICONS = {
+    'mail': 'M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7',
+    'in': 'M4 4h16v16H4zM8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16',
+    'bag': 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+    'git': 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+    'clock': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',
+}
+NEXT = [('amber', 'I reply', 'Within one working day, with any questions.'),
+        ('mint', 'We talk', 'A short call at a time that suits you.'),
+        ('blue', 'You get a plan', 'Written scope, milestones and a price.')]
+
+ct_links = ''.join(
+    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span></a>'
+    for i, c, k, v, u in [('in', 'blue', 'LinkedIn', 'alihassan-dev', LINKEDIN), ('bag', 'mint', 'Upwork', 'View profile', UPWORK), ('git', 'pink', 'GitHub', 'See code', GITHUB)])
+next_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
+                     for n, (c, t, d) in enumerate(NEXT, 1))
+
 contact = head(f'Contact | {NAME}', 'Tell me about your project. I reply within one working day.', 'contact.html')
 contact += nav('contact.html')
-contact += f'''<section class="page-head"><div class="wrap">
+contact += f'''<section class="page-head page-head--work"><div class="wrap">
+  <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Replies within one working day</span></p>
   <h1>{lines('Tell me what you', 'need built.')}</h1>
-  <p class="lede" data-fade>A few lines is enough. I reply within one working day.</p>
+  <p class="lede" data-fade>A few lines is enough. Use the form, or reach me directly.</p>
 </div></section>
-<section class="section--tight pb-5"><div class="wrap"><div class="row g-5">
-  <div class="col-lg-7">
+<section class="pb-5"><div class="wrap"><div class="ct-grid">
+  <div class="ct-card ct-form">
+    <div class="ct-card-head"><h2>Project details</h2></div>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="post" data-email="{EMAIL}" novalidate>
       <input type="hidden" name="access_key" value="{FORM_KEY}">
       <input type="hidden" name="subject" value="New project enquiry from the portfolio">
       <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
       <div class="row g-3">
-        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" required></div>
-        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
         <div class="col-md-6 field"><label for="type">Project type</label>
           <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
         <div class="col-md-6 field"><label for="budget">Budget</label>
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
         <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
       </div>
-      <button class="btn-x btn-signal" type="submit">Send message</button>
+      <div class="ct-submit"><button class="btn-x btn-signal" type="submit">Send message{ARROW}</button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <div class="col-lg-4 offset-lg-1">
-    <ul class="contact-list">
-      <li><span>Email</span><a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></li>
-      <li><span>Upwork</span><a class="link-u" href="{UPWORK}" target="_blank" rel="noopener">View profile</a></li>
-      <li><span>WhatsApp</span><a class="link-u wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(18)}{WHATSAPP_LABEL}</a></li>
-      <li><span>LinkedIn</span><a class="link-u" href="{LINKEDIN}" target="_blank" rel="noopener">Connect</a></li>
-      <li><span>GitHub</span><a class="link-u" href="{GITHUB}" target="_blank" rel="noopener">See code</a></li>
-      <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>
-    </ul>
-  </div>
+  <aside class="ct-side">
+    <a class="ct-wa" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">
+      <span class="ct-wa-ic">{wa_icon(26)}</span>
+      <span><small>Prefer to chat?</small><b>Chat on WhatsApp</b><em>{WHATSAPP_LABEL}</em></span>
+    </a>
+    <div class="ct-card ct-mail" style="{accent('amber')}">
+      <span class="how-ic">{ico(CT_ICONS['mail'], 20)}</span>
+      <span class="ct-mail-txt"><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span>
+      <button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button>
+    </div>
+    <div class="ct-links">{ct_links}</div>
+    <div class="ct-card ct-time" style="{accent('mint')}">
+      <span class="how-ic">{ico(CT_ICONS['clock'], 20)}</span>
+      <span><small>Daska, Pakistan · UTC+5</small><b data-local-time>Remote, worldwide</b></span>
+    </div>
+  </aside>
 </div></div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('What happens next')}</h2><p></p></div>
+  <ol class="ct-next">{next_items}</ol>
+</div></section>
 '''
 contact += footer(with_cta=False)
 write('contact.html', contact)

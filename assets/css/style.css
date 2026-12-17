@@ -838,3 +838,45 @@ body.is-leaving { opacity: 0; }
 .faq-list .accordion-item:has(.accordion-button:not(.collapsed)) { border-color: rgba(255, 181, 71, .4); background: rgba(255, 181, 71, .04); }
 .faq-list .accordion-button { padding: 1.15rem 1.3rem; font-size: 1.1rem; border-radius: 16px !important; }
 .faq-list .accordion-body { padding: 0 1.3rem 1.3rem; color: #b9c2d9; }
+
+/* ---------------- Contact page ---------------- */
+.ct-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.ct-grid > *, .ct-side > * { min-width: 0; }
+@media (min-width: 992px) { .ct-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr); align-items: start; } }
+.ct-card { border: 1px solid var(--line); border-radius: 22px; background: rgba(255, 255, 255, .02); }
+.ct-form { position: relative; overflow: hidden; padding: clamp(1.3rem, 3vw, 2.2rem); background: radial-gradient(110% 70% at 0% 0%, rgba(255, 181, 71, .08), transparent 55%), rgba(255, 255, 255, .02); }
+.ct-form::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--signal), transparent 70%); }
+.ct-card-head { margin-bottom: 1.4rem; }
+.ct-card-head h2 { margin: 0; color: #fff; font-size: clamp(1.4rem, 2vw, 1.7rem); }
+.ct-form .field { margin-bottom: .4rem; }
+.ct-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1rem; }
+.ct-submit .btn-x { display: inline-flex; align-items: center; gap: .5rem; }
+.ct-submit .btn-x svg { width: 18px; height: 18px; }
+.ct-submit span { color: var(--mute); font-size: .9rem; }
+
+.ct-side { display: grid; gap: .9rem; }
+.ct-side small { display: block; color: var(--mute); font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.ct-wa { display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.4rem; border: 1px solid rgba(37, 211, 102, .35); border-radius: 22px; background: linear-gradient(135deg, rgba(37, 211, 102, .16), rgba(37, 211, 102, .03) 70%); color: var(--text); text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.ct-wa:hover { color: var(--text); border-color: rgba(37, 211, 102, .7); transform: translateY(-3px); }
+.ct-wa-ic { display: grid; place-items: center; flex: none; width: 3.3rem; height: 3.3rem; border-radius: 50%; background: #25d366; }
+.ct-wa-ic .wa-ic { color: #fff; }
+.ct-wa b { display: block; margin: .15rem 0 .1rem; color: #fff; font-size: 1.2rem; }
+.ct-wa em { color: #b9f3cf; font-size: .92rem; font-style: normal; }
+.ct-mail, .ct-time { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; }
+.ct-mail-txt { flex: 1; min-width: 0; }
+.ct-mail-txt a { display: block; overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.ct-mail-txt a:hover { color: var(--signal); }
+.ct-time b { display: block; color: var(--text); font-weight: 600; }
+.ct-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.ct-link { display: flex; flex-direction: column; gap: .7rem; padding: 1rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(var(--ac-rgb), .08), transparent 60%); color: var(--text); font-size: .9rem; font-weight: 600; text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.ct-link:hover { color: var(--text); border-color: rgba(var(--ac-rgb), .45); transform: translateY(-3px); }
+.ct-link > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) { .ct-links { grid-template-columns: 1fr; } .ct-link { flex-direction: row; align-items: center; } }
+
+.ct-next { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 768px) { .ct-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ct-next li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.3rem; border: 1px solid var(--line); border-radius: 20px; background: rgba(255, 255, 255, .02); }
+.ct-next .pr-num { flex: none; width: 2.8rem; height: 2.8rem; margin: 0; font-size: 1.05rem; }
+.ct-next h3 { margin: .15rem 0 .3rem; color: #fff; font-size: 1.15rem; }
+.ct-next p { margin: 0; color: #b9c2d9; font-size: .93rem; }
+@media (max-width: 575.98px) { .ct-mail-txt a { white-space: normal; overflow-wrap: anywhere; } }
