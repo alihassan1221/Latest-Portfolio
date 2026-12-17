@@ -803,7 +803,7 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
         <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
       </div>
-      <div class="ct-submit"><button class="btn-x btn-signal" type="submit">Send message{ARROW}</button><span>Replies within one working day</span></div>
+      <div class="ct-submit"><button class="btn-x btn-signal btn-send" type="submit"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Send message</span>{ARROW}</button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
