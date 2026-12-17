@@ -14,12 +14,13 @@ def ver(path):
 CSS_V = ver('assets/css/style.css')
 JS_V = ver('assets/js/main.js')
 LOGO_V = ver('assets/img/logo.svg')
+OG_V = ver('assets/img/og.png')  # link preview image; regenerate with tools/og.sh
 PHOTO_V = ver('assets/img/ali.jpg')
 
 # ---------------- CONFIG: edit these ----------------
 NAME = 'Ali Hassan'
 EMAIL = 'alihassan.pk.dev@gmail.com'
-SITE = 'https://yourdomain.com'
+SITE = 'https://latest-portfolio-snowy-phi.vercel.app'
 UPWORK = 'https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share'
 LINKEDIN = 'https://www.linkedin.com/in/alihassan-dev'
 GITHUB = 'https://github.com/alihassan1221'
@@ -118,6 +119,15 @@ def head(title, desc, fname):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/{'' if fname == 'index.html' else fname}">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:image" content="{SITE}/assets/img/og.png?v={OG_V}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}, Software Engineer: CRMs, web and mobile apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/assets/img/og.png?v={OG_V}">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v={LOGO_V}">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -229,7 +239,7 @@ def write(fname, html):
     (OUT / fname).write_text(html, encoding='utf-8')
 
 
-STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript', 'Node.js', 'Express', 'Redux', 'TanStack', 'MongoDB', 'PostgreSQL',
+STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript', 'Node.js', 'Express.js', 'Redux', 'TanStack', 'MongoDB', 'PostgreSQL',
          'Tailwind CSS', 'Material UI', 'Firebase', 'AWS', 'Stripe', 'Hyperpay', 'REST APIs', 'Figma', 'GitHub']
 marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 
@@ -276,7 +286,7 @@ ICONS = {
 SERVICES = [
     ('01', 'amber', 'kanban', 'CRMs and internal tools', 'Pipelines and reports built around your team.', ['Next.js', 'Node'], 'aimyadvance', 'See AI My Advance'),
     ('02', 'mint', 'calendar', 'Booking and payments', 'Bookings, checkout and every record stored.', ['Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
-    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
+    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express.js', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
     ('04', 'blue', 'phone', 'iOS and Android apps', 'One codebase, live on both app stores.', ['React Native', 'Firebase'], 'rjlaws', 'See RJ Laws &amp; Sons'),
 ]
 
@@ -454,7 +464,7 @@ WORK = [
      [('Client', 'Freelance'), ('Role', 'Everything, end to end'), ('Languages', 'English &amp; Urdu')],
      ['Design, build, domain, hosting and SEO',
       'Zakat calculator, gallery, donate and 10+ pages',
-      'Node.js, Express and MongoDB backend'],
+      'Node.js, Express.js and MongoDB backend'],
      ['React', 'Vite', 'Node.js', 'MongoDB', 'Vercel'], 'haleema_case',
      [('https://www.haleemabibifoundation.org', 'Visit the live site')]),
     ('playfootball', '04', 'Mobile · Booking', 'blue', 'Live', 'Playfootball Me',
@@ -689,7 +699,7 @@ SV = [
     ('02', 'mint', 'calendar', 'Booking &amp; payments', 'Customers book and pay in the app. You run it all from one portal.',
      ['React Native', 'Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
     ('03', 'pink', 'plug', 'APIs &amp; automation', 'Connect your tools so orders, products and data sync on their own.',
-     ['Node.js', 'Express', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
+     ['Node.js', 'Express.js', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
     ('04', 'blue', 'phone', 'iOS &amp; Android apps', 'One React Native codebase, released to both app stores for you.',
      ['React Native', 'Firebase', 'Xcode'], 'rjlaws', 'See RJ Laws &amp; Sons'),
     ('05', 'mint', 'web', 'Websites &amp; landing pages', 'Fast, responsive pages built pixel-perfect from your designs.',
