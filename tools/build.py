@@ -188,10 +188,10 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
-    ('haleemabibi', '02 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', '', ['MERN', 'Vercel', 'SEO'], 'web'),
+    ('haleemabibi', '02 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'web'),
     ('playfootball', '03 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
-    ('rjlaws', '04 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', '', ['React Native', 'iOS', 'Android'], 'phone'),
-    ('dropshipping', '05 · Automation', 'pink', '', 'Dropshipping automation', '', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
+    ('rjlaws', '04 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
+    ('dropshipping', '05 · Automation', 'pink', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
 ]
 ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
