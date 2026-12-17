@@ -205,6 +205,37 @@ def service_card(s):
 
 service_cards = ''.join(service_card(s) for s in SERVICES)
 
+# ---------------- HOME: how I work, habits and stats ----------------
+CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+HABITS = ['Plan written down', 'Progress shown early', 'Honest about bad ideas']
+habit_chips = ''.join(f'<li><span class="hb-check">{CHECK}</span>{h}</li>' for h in HABITS)
+
+ICONS.update({
+    'clock': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',
+    'apps': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    'done': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8.5 12.5l2.5 2.5 4.5-5',
+    'parallel': 'M7 20V4M4 7l3-3 3 3M17 4v16M14 17l3 3 3-3',
+})
+# (number to count to, suffix, label, colour, icon)
+STATS = [
+    (3, '+', 'Years building production software', 'amber', 'clock'),
+    (5, '+', 'Live web and mobile apps', 'mint', 'apps'),
+    (4, '', 'Client projects built and handed over', 'blue', 'done'),
+    (2, '', 'Projects led in parallel', 'pink', 'parallel'),
+]
+
+
+def stat_card(s):
+    n, suffix, label, colour, icon = s
+    svg = (f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path pathLength="1" d="{ICONS[icon]}" fill="none" '
+           f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return (f'<div class="stat" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span><span class="sc-icon">{svg}</span>'
+            f'<p class="stat-num"><span data-count="{n}">{n}</span><b>{suffix}</b></p><p class="stat-label">{label}</p></div>')
+
+
+stat_cards = ''.join(stat_card(s) for s in STATS)
+
 # ---------------- HOME ----------------
 home = head(f'{NAME} | Full-stack software engineer for web and mobile apps',
             'Full-stack software engineer and frontend team lead. CRMs and web apps in React, TypeScript and Node, plus React Native mobile apps. 5+ live applications. Available for remote projects.', 'index.html')
@@ -259,19 +290,14 @@ home += f'''<section class="hero">
 
 <section class="section pt-0">
   <div class="wrap">
-    <div class="rule mb-5"></div>
-    <div class="row g-5 align-items-start">
-      <div class="col-lg-6"><h2 class="reveal">{lines('Clear scope.', 'Working software', 'at every milestone.')}</h2></div>
-      <div class="col-lg-5 offset-lg-1">
-        <p data-fade>At SimpleCode AI I lead the frontend and run two projects in parallel, working with backend developers and stakeholders to keep delivery on schedule. I bring the same habits to client projects: I write the plan down, show progress early, and say so when something is a bad idea.</p>
-        <div class="facts mt-4" data-fade>
-          <div><strong>3+</strong><span>years building production software</span></div>
-          <div><strong>5+</strong><span>live web and mobile apps</span></div>
-          <div><strong>4</strong><span>client projects built and handed over</span></div>
-          <div><strong>2</strong><span>projects led in parallel</span></div>
-        </div>
-        <p data-fade><a class="link-u" href="about.html">More about me</a></p>
+    <div class="proof">
+      <div class="proof-copy">
+        <h2 class="reveal">{lines('Clear scope.', '<em class="hl">Working software</em>', 'at every milestone.')}</h2>
+        <p class="proof-lede" data-fade>I lead the frontend at SimpleCode AI. Your project gets the same habits:</p>
+        <ul class="habits">{habit_chips}</ul>
+        <a class="btn-x btn-line proof-cta" href="about.html">More about me<span aria-hidden="true">{ARROW}</span></a>
       </div>
+      <div class="stats">{stat_cards}</div>
     </div>
   </div>
 </section>

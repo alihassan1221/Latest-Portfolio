@@ -73,7 +73,27 @@
     });
 
     // Project cards rise in one after another, with a slight scale.
-    const cards = $$('.pcard, .scard');
+    // Numbers count up from 0 the first time they come into view.
+    $$('[data-count]').forEach(el => {
+      const end = +el.dataset.count, o = { v: 0 };
+      el.textContent = '0';
+      ScrollTrigger.create({
+        trigger: el, start: 'top 92%', once: true,
+        onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', delay: .25, onUpdate: () => (el.textContent = Math.round(o.v)) })
+      });
+    });
+
+    // Habit chips pop in one after another.
+    const habits = $$('.habits li');
+    if (habits.length) {
+      gsap.set(habits, { opacity: 0, y: 14, scale: .94 });
+      ScrollTrigger.create({
+        trigger: '.habits', start: 'top 92%', once: true,
+        onEnter: () => gsap.to(habits, { opacity: 1, y: 0, scale: 1, duration: .7, stagger: .12, ease: 'back.out(1.6)' })
+      });
+    }
+
+    const cards = $$('.pcard, .scard, .stat');
     if (cards.length) {
       gsap.set(cards, { opacity: 0, y: 48, scale: .97 });
       ScrollTrigger.batch(cards, {
@@ -108,7 +128,7 @@
   }
 
   /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */
-  const pcards = $$('.pcard, .scard');
+  const pcards = $$('.pcard, .scard, .stat, .proof');
   if (pcards.length) {
     if (window.matchMedia('(hover: hover)').matches) {
       pcards.forEach(card => card.addEventListener('pointermove', e => {
