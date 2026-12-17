@@ -139,6 +139,12 @@
     }
   }));
 
+  /* ---- auto-scroll speed: tall full-page captures 15s, shorter screens 11s ---- */
+  $$('.shot img').forEach(img => {
+    const set = () => { if (img.naturalHeight / img.naturalWidth > 1.5) img.style.setProperty('--dur', '15s'); };
+    img.complete && img.naturalWidth ? set() : img.addEventListener('load', set, { once: true });
+  });
+
   /* ---- screenshot lightbox (Work page gallery) ---- */
   $$('.hb-show').forEach(show => {
     const lb = $('.lb', show);
