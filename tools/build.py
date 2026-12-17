@@ -20,7 +20,7 @@ PHOTO_V = ver('assets/img/ali.jpg')
 # ---------------- CONFIG: edit these ----------------
 NAME = 'Ali Hassan'
 EMAIL = 'alihassan.pk.dev@gmail.com'
-SITE = 'https://yourdomain.com'
+SITE = 'https://latest-portfolio-snowy-phi.vercel.app'
 UPWORK = 'https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share'
 LINKEDIN = 'https://www.linkedin.com/in/alihassan-dev'
 GITHUB = 'https://github.com/alihassan1221'
