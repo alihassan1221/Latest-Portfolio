@@ -64,7 +64,7 @@
     }));
 
     // Ledger rows, steps, cases etc. settle in as a group.
-    const groups = '.ledger-row, .rows > li, .steps li, .wk, .mcard, .skills > div, .facts > div, .contact-list li';
+    const groups = '.ledger-row, .rows > li, .steps li, .wk, .mcard, .xp, .how, .skc, .edu, .skills > div, .facts > div, .contact-list li';
     const items = $$(groups);
     gsap.set(items, { opacity: 0, y: 24 });
     ScrollTrigger.batch(items, {

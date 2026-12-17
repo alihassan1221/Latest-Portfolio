@@ -530,70 +530,120 @@ work += footer()
 write('projects.html', work)
 
 # ---------------- ABOUT ----------------
-skills = [('Languages', ['JavaScript', 'HTML', 'CSS']),
-          ('Frontend and mobile', ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'Redux', 'TanStack', 'Material UI', 'Tailwind CSS']),
-          ('Backend and data', ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Sequelize', 'REST APIs']),
-          ('Deployment and cloud', ['Deploying web apps to production', 'AWS Console', 'Firebase', 'Google Cloud Console', 'Domains and SSL setup']),
-          ('Design and tools', ['Figma to pixel-perfect UI', 'Android Studio', 'Xcode', 'GitHub']),
-          ('Practice', ['Leading a frontend team', 'Code review', 'Payments with Stripe and Hyperpay', 'Publishing to both app stores'])]
-sk = ''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{i}</li>" for i in items)}</ul></div>' for h, items in skills)
+def ico(d, size=18):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-experience = [
-    ('SimpleCode AI', 'Software Engineer and Frontend Team Lead', 'Sep 2025 to present, remote',
-     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code and guide teammates. I designed and built the AI My Underwriting CRM frontend from scratch, then moved on to the AI My Advance funder app, where I built the AI suggestion features.'),
-    ('Focusteck', 'Software Engineer', 'Oct 2023 to Aug 2025',
-     'Built 3 to 4 React Native apps, including RJ Laws &amp; Sons and Playfootball Me, and full-stack React apps including a dropshipping automation tool and an inventory management system. Implemented the Hyperpay Mobile SDK for in-app payments.'),
-    ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 to Sep 2023',
-     'Learned frontend and backend logic, JavaScript problem-solving and design work, and turned designs into pixel-perfect interfaces.'),
-    ('DEV&amp;MARK', 'Frontend Intern', 'May 2022 to Jul 2022',
-     'Turned PSD, PDF and image designs into pixel-perfect, responsive landing pages. Completed the internship on night shifts alongside full-time university studies.'),
+
+AB_ICONS = {
+    'pin': 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',
+    'globe': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z',
+    'cap': 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6',
+    'note': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+    'eye': 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z',
+    'flag': 'M12 3.5l9 16H3zM12 10v4.2M12 17.2v.01',
+}
+
+# (company, role, dates, colour, current, highlights)
+EXPERIENCE = [
+    ('SimpleCode AI', 'Software Engineer &amp; Frontend Team Lead', 'Sep 2025 – Present · Remote', 'amber', True,
+     ['Lead the frontend and manage two projects in parallel',
+      'Designed and built the AI My Underwriting frontend from scratch',
+      'Built the AI suggestion features in the AI My Advance funder app']),
+    ('Focusteck', 'Software Engineer', 'Oct 2023 – Aug 2025', 'blue', False,
+     ['Built 3–4 React Native apps, including Playfootball Me and RJ Laws &amp; Sons',
+      'Full-stack React tools: dropshipping automation and inventory management',
+      'In-app card payments with the Hyperpay Mobile SDK']),
+    ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 – Sep 2023', 'mint', False,
+     ['Frontend and backend logic, JavaScript problem-solving',
+      'Turned designs into pixel-perfect interfaces']),
+    ('DEV&amp;MARK', 'Frontend Intern', 'May 2022 – Jul 2022', 'pink', False,
+     ['Turned PSD and image designs into responsive landing pages',
+      'Worked night shifts alongside full-time university']),
 ]
-exp = ''.join(f'<li><h3>{c}<small>{r}</small></h3><p>{d}</p><span class="tags">{t}</span></li>' for c, r, t, d in experience)
+
+# (group, colour, items)
+SKILLS = [
+    ('Frontend &amp; mobile', 'amber', ['React', 'Next.js', 'TypeScript', 'React Native', 'Vite', 'Redux', 'TanStack', 'Material UI', 'Tailwind CSS']),
+    ('Backend &amp; data', 'mint', ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Sequelize', 'REST APIs']),
+    ('Deploy &amp; cloud', 'blue', ['Production deploys', 'AWS', 'Firebase', 'Google Cloud', 'Domains &amp; SSL']),
+    ('Design &amp; tools', 'pink', ['Figma to UI', 'Android Studio', 'Xcode', 'GitHub']),
+    ('Languages', 'mint', ['JavaScript', 'TypeScript', 'HTML', 'CSS']),
+    ('Practice', 'amber', ['Team leadership', 'Code review', 'Stripe &amp; Hyperpay', 'App Store &amp; Play Store releases']),
+]
+
+HOW = [('note', 'amber', 'I write things down', 'A short summary after every call, so nothing depends on memory.'),
+       ('eye', 'mint', 'I show work early', 'A staging link as soon as there is something to click.'),
+       ('flag', 'pink', 'I flag bad ideas', 'If something will cost you later, I say so now.')]
+
+
+def exp_item(e):
+    company, role, dates, colour, current, points = e
+    now = '<span class="pc-badge pc-badge--live">Now</span>' if current else ''
+    return f'''<li class="xp" style="{accent(colour)}">
+  <span class="xp-dot" aria-hidden="true"></span>
+  <div class="xp-card">
+    <div class="xp-head"><div><h3>{company}{now}</h3><p class="xp-role">{role}</p></div><span class="xp-date">{dates}</span></div>
+    <ul class="wk-points">{''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in points)}</ul>
+  </div>
+</li>'''
+
+
+skill_cards = ''.join(
+    f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
+    for g, c, items in SKILLS)
+how_cards = ''.join(
+    f'<li class="how" style="{accent(c)}"><span class="how-ic">{ico(AB_ICONS[i], 20)}</span><h3>{t}</h3><p>{d}</p></li>'
+    for i, c, t, d in HOW)
 
 about = head(f'About | {NAME}', 'Full-stack software engineer and frontend team lead with 3+ years of experience in React, React Native and Node. Computer Science graduate of UET.', 'about.html')
 about += nav('about.html')
-about += f'''<section class="page-head"><div class="wrap">
-  <h1>{lines('Hello, I&rsquo;m Ali.')}</h1>
-  <p class="lede" data-fade>I&rsquo;m a full-stack software engineer who builds for the web and for phones, with a focus on performance and clean code.</p>
-</div></section>
-<section class="section--tight"><div class="wrap">
-  <div class="row g-5">
-    <div class="col-lg-6">
-      <p data-fade>I have spent more than three years building production software with React for the web and React Native for mobile. I have built 5+ live applications and delivered 4 client projects end to end, from booking apps on both app stores to dashboards that automate an online store.</p>
-      <p data-fade>Today I am a software engineer and frontend team lead at SimpleCode AI, where I manage two projects in parallel and work with backend developers and stakeholders to keep delivery on schedule. I also take on projects of my own. I work remotely from Daska, Sialkot District, Pakistan, keep updates written, and schedule calls at times that suit you.</p>
-      <div class="facts mt-5">
-        <div><strong>3+</strong><span>years building production software</span></div>
-        <div><strong>5+</strong><span>live web and mobile apps</span></div>
-        <div><strong>4</strong><span>client projects built and handed over</span></div>
-        <div><strong>Lead</strong><span>frontend team lead, two projects at once</span></div>
-      </div>
+about += f'''<section class="page-head ab-hero"><div class="wrap">
+  <div class="ab-grid">
+    <div class="ab-intro">
+      <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
+      <h1>{lines('Hello, I&rsquo;m Ali.')}</h1>
+      <p class="lede" data-fade>A full-stack engineer building the web and mobile apps businesses run on.</p>
+      <p class="ab-sub" data-fade>3+ years shipping React and React Native to production. I lead a frontend team by day and take on client projects of my own.</p>
+      <ul class="ab-chips" data-fade>
+        <li>{ico(AB_ICONS['pin'])}Daska, Pakistan · UTC+5</li>
+        <li>{ico(AB_ICONS['globe'])}Remote, worldwide</li>
+      </ul>
+      <p class="ab-cta" data-fade><a class="btn-x btn-signal" href="contact.html">Start a project</a><a class="btn-x btn-line" href="projects.html">See my work</a></p>
     </div>
-    <div class="col-lg-4 offset-lg-1">
-      <figure class="portrait" data-fade><img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager"><figcaption>Ali Hassan, software engineer</figcaption></figure>
-    </div>
+    <figure class="ab-photo" data-fade>
+      <img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager">
+      <figcaption><b>Ali Hassan</b><span>Software engineer</span></figcaption>
+    </figure>
   </div>
+</div></section>
+<section class="section--tight pt-0"><div class="wrap">
+  <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
-  <ul class="rows timeline">{exp}</ul>
-</div></section>
-<section class="section pt-0" id="education"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p data-fade></p></div>
-  <ul class="rows timeline">
-    <li><h3>University of Engineering and Technology<small>Bachelor&rsquo;s in Computer Science</small></h3><p>GPA 3.19 / 4.0</p><span class="tags">2019 to 2023</span></li>
-  </ul>
+  <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
 </div></section>
 <section class="section pt-0"><div class="wrap">
+  <div class="ab-two">
+    <div>
+      <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p></p></div>
+      <div class="edu" style="{accent('blue')}">
+        <span class="how-ic">{ico(AB_ICONS['cap'], 22)}</span>
+        <h3>BSc Computer Science</h3>
+        <p>University of Engineering and Technology</p>
+        <ul class="wk-stack"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p></p></div>
+      <ul class="hows">{how_cards}</ul>
+    </div>
+  </div>
+</div></section>
+<section class="section pt-0" id="skills"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('What I work with')}</h2><p data-fade>The tools I use most, grouped by what they are for.</p></div>
-  <div class="skills">{sk}</div>
-</div></section>
-<section class="section pt-0"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits that keep projects calm.</p></div>
-  <ul class="rows">
-    <li><h3>I write things down</h3><p>After each call you get a short summary of what we agreed, so nothing depends on memory.</p><span class="tags"></span></li>
-    <li><h3>I show work early</h3><p>You get a staging link as soon as there is something to click, and again at every milestone.</p><span class="tags"></span></li>
-    <li><h3>I say when something is a bad idea</h3><p>If a requirement will cost you time or money later, I tell you now and suggest an alternative.</p><span class="tags"></span></li>
-  </ul>
+  <div class="skcs">{skill_cards}</div>
 </div></section>
 '''
 about += footer()
