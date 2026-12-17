@@ -77,7 +77,7 @@ def gallery(folder, bar, shots, alt):
         '<div class="hb-show">'
         f'<div class="mock mock--shot mock--case"><div class="mock-bar"><i></i><i></i><i></i><b>{bar}</b></div>'
         f'<div class="shot"><img src="assets/img/{folder}/{shots[0][0]}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div>'
-        '<ul class="shots">' + ''.join(
+        f'<ul class="shots shots--{len(shots)}">' + ''.join(
             f'<li><button type="button" class="shot-thumb" data-lb="{i}" aria-label="Open screenshot: {label}">'
             f'<img src="assets/img/{folder}/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
             for i, (f, label, _) in enumerate(shots)) + '</ul>'
@@ -416,74 +416,114 @@ home += footer()
 write('index.html', home)
 
 # ---------------- WORK ----------------
+CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+EXT = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
 def store_links(play, ios):
-    links = [(u, t) for u, t in ((play, 'Google Play'), (ios, 'App Store')) if u]
+    return [(u, t) for u, t in ((play, 'Google Play'), (ios, 'App Store')) if u]
+
+
+def accent(colour):
+    return f'--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}'
+
+
+# (id, number, category, colour, badge, title, summary, facts, highlights, stack, mock, links)
+WORK = [
+    ('aimyadvance', '01', 'CRM · Lending', 'amber', 'AI powered', 'AI My Advance CRM',
+     'A lending CRM where every deal moves from submission to funded, with AI help for underwriters.',
+     [('Company', 'SimpleCode AI'), ('Role', 'Frontend team lead'), ('App', 'Funder app')],
+     ['Deal pipeline, offers and send-to-funder flows',
+      'AI suggestions with live feedback in underwriting forms',
+      'Template emails with configurable BCC recipients'],
+     ['Next.js', 'TypeScript', 'REST APIs', 'AI'], 'kanban', []),
+    ('aimyunderwriting', '02', 'CRM · Underwriting', 'pink', 'AI powered', 'AI My Underwriting',
+     'An AI-powered underwriting CRM I designed in Figma and built from a blank page.',
+     [('Company', 'SimpleCode AI'), ('Role', 'Sole designer &amp; frontend dev'), ('Today', 'Merged into AI My Advance')],
+     ['Every screen designed in Figma',
+      'Whole React and TypeScript frontend written from scratch',
+      'AI suggestions, scoring and risk notes for each deal'],
+     ['React', 'Vite', 'TypeScript', 'Figma', 'AI'], 'aimu_case', []),
+    ('haleemabibi', '03', 'Website · Charity', 'mint', 'Live', 'Haleema Bibi Welfare Foundation',
+     'A bilingual website for an SECP-registered welfare charity in Pakistan.',
+     [('Client', 'Freelance'), ('Role', 'Everything, end to end'), ('Languages', 'English &amp; Urdu')],
+     ['Design, build, domain, hosting and SEO',
+      'Zakat calculator, gallery, donate and 10+ pages',
+      'Node.js, Express and MongoDB backend'],
+     ['React', 'Vite', 'Node.js', 'MongoDB', 'Vercel'], 'haleema_case',
+     [('https://www.haleemabibifoundation.org', 'Visit the live site')]),
+    ('playfootball', '04', 'Mobile · Booking', 'blue', 'Live', 'Playfootball Me',
+     'A football booking app for iOS and Android, with a web portal for venue owners.',
+     [('Company', 'Focusteck'), ('Platforms', 'iOS &amp; Android'), ('Payments', 'Hyperpay')],
+     ['One React Native codebase, released to both stores',
+      'Secure in-app card payments with the Hyperpay SDK',
+      'React portal for bookings, availability and payments'],
+     ['React Native', 'React', 'Hyperpay', 'AWS', 'Strapi'], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS)),
+]
+
+# (id, category, colour, title, one line, stack, mock, links)
+MORE = [
+    ('rjlaws', 'Mobile', 'blue', 'RJ Laws &amp; Sons', 'Cross-platform app released on the App Store and Play Store.',
+     ['React Native', 'iOS', 'Android'], 'phone', store_links(RJLAWS_PLAY, RJLAWS_IOS)),
+    ('dropshipping', 'Automation', 'amber', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.',
+     ['React', 'Node.js', 'MongoDB', 'APIs'], 'table', []),
+    ('inventory', 'Internal tool', 'mint', 'Inventory management', 'Internal web app the team uses to track and manage stock.',
+     ['React', 'Node.js'], 'kanban', []),
+]
+
+
+def link_btns(links, cls='wk-links'):
     if not links:
         return ''
-    return '<p class="store-links">' + ''.join(
-        f'<a class="btn-x btn-line" href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in links) + '</p>'
+    return f'<p class="{cls}">' + ''.join(
+        f'<a class="wk-link" href="{u}" target="_blank" rel="noopener">{t}{EXT}</a>' for u, t in links) + '</p>'
 
 
-def case(id_, title, text, rows, mock, extra=''):
-    dl = ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in rows)
-    return f'''<article class="case" id="{id_}">
-  <div class="case-text"><h2>{title}</h2><p class="lede">{text}</p><dl>{dl}</dl>{extra}</div>
-  <div>{MOCKS[mock].replace(' data-id="' + mock + '"', '')}</div>
+def work_case(c):
+    id_, num, cat, colour, badge, title, summary, facts, points, stack, mock, links = c
+    kind = 'ai' if badge.startswith('AI') else 'live'
+    return f'''<article class="wk" id="{id_}" style="{accent(colour)}">
+  <div class="wk-text">
+    <div class="wk-top"><span class="wk-num">{num}</span><span class="wk-cat">{cat}</span><span class="pc-badge pc-badge--{kind}">{badge}</span></div>
+    <h2>{title}</h2>
+    <p class="wk-sum">{summary}</p>
+    <ul class="wk-facts">{''.join(f'<li><span>{k}</span><b>{v}</b></li>' for k, v in facts)}</ul>
+    <ul class="wk-points">{''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in points)}</ul>
+    <ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>
+    {link_btns(links)}
+  </div>
+  <div class="wk-visual">{MOCKS[mock].replace(' data-id="' + mock + '"', '')}</div>
 </article>
 '''
 
+
+def more_card(c):
+    id_, cat, colour, title, line, stack, mock, links = c
+    return f'''<article class="mcard" id="{id_}" style="{accent(colour)}">
+  <div class="mcard-prev" aria-hidden="true">{MOCKS[mock].replace(' data-id="' + mock + '"', '')}</div>
+  <div class="mcard-body"><span class="wk-cat">{cat}</span><h3>{title}</h3><p>{line}</p>
+  <ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>{link_btns(links)}</div>
+</article>
+'''
+
+
+index = ''.join(f'<li><a href="#{c[0]}" style="{accent(c[3])}"><i>{c[1]}</i>{c[5]}</a></li>' for c in WORK) + \
+        '<li><a href="#more" class="wk-index-more"><i>+3</i>More projects</a></li>'
+
 work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, AI My Underwriting, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
 work += nav('projects.html')
-work += f'''<section class="page-head"><div class="wrap">
+work += f'''<section class="page-head page-head--work"><div class="wrap">
   <h1>{lines('Live apps, on the web', 'and in the stores.')}</h1>
-  <p class="lede" data-fade>Six projects from my work at SimpleCode AI, Focusteck and my own clients: an AI-assisted lending CRM, a charity website I built and launched end to end, two mobile apps on both stores, and the tools that run an online store.</p>
+  <p class="lede" data-fade>Seven projects, from AI-powered CRMs to apps live on both stores.</p>
+  <ul class="wk-index" data-fade>{index}</ul>
 </div></section>
-<section class="pb-5"><div class="wrap">
-{case('aimyadvance', 'AI My Advance CRM',
-      'A CRM for a merchant cash advance lender, where every deal moves from submission to funded and AI suggestions help underwriters decide faster.',
-      [('Company', 'SimpleCode AI'),
-       ('My role', 'Software engineer and frontend team lead.'),
-       ('Apps', 'AI My Advance is a group of apps. I work on the funder app, which AI My Underwriting was merged into.'),
-       ('What I built', 'Deal pipeline views, offer generation, send-to-funder flows and template-based outbound email with configurable BCC recipients. AI recommendations inside the CRM, with real-time feedback in underwriting forms and suggestion logic driven by underwriting rules and application data.'),
-       ('Stack', 'Next.js, TypeScript, REST APIs, AI services')], 'kanban')}
-{case('aimyunderwriting', 'AI My Underwriting',
-      'An AI-powered underwriting CRM that I took from a blank page to a finished product: I designed every screen in Figma and wrote every line of the frontend myself. I built it before moving on to AI My Advance, and it was later merged into the AI My Advance funder app.',
-      [('Company', 'SimpleCode AI'),
-       ('My role', 'Sole designer and frontend developer.'),
-       ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch, including the screens where AI helps underwriters review deals.'),
-       ('What happened next', 'The whole project, AI features included, was merged into the AI My Advance funder app.'),
-       ('Stack', 'React, Vite, TypeScript, Figma, AI services')], 'aimu_case')}
-{case('haleemabibi', 'Haleema Bibi Welfare Foundation',
-      'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
-      [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
-       ('My role', 'Everything, from scratch: design, coding, domain purchase, deployment, SEO and ongoing maintenance.'),
-       ('What I built', 'A fast, bilingual English and Urdu site with home, about, team, services, gallery, zakat, donate, contact, FAQ and policy pages, plus a photo slider and video gallery. Behind it, a Node.js and Express backend with a MongoDB database.'),
-       ('SEO', 'Google-ready structured data, sitemap, robots.txt, canonical URLs and social share previews.'),
-       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'haleema_case',
-      '<p class="store-links"><a class="btn-x btn-line" href="https://www.haleemabibifoundation.org" target="_blank" rel="noopener">Visit the live site</a></p>')}
-{case('playfootball', 'Playfootball Me',
-      'A football match booking app built in React Native and live on iOS and Android, with in-app payments through Hyperpay, plus a web portal where facility owners manage bookings, availability and payments.',
-      [('Company', 'Focusteck'),
-       ('Platforms', 'iOS and Android from one React Native codebase, with several releases on each store'),
-       ('What I built', 'The React Native app, the React.js owner portal, and secure in-app payments with the Hyperpay Mobile SDK.'),
-       ('Payments', 'Hyperpay Mobile SDK for card payments inside the app'),
-       ('Stack', 'React Native (iOS and Android), React, Hyperpay, AWS, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
-{case('rjlaws', 'RJ Laws &amp; Sons',
-      'A mobile app built with React Native and published on both the Play Store and the App Store.',
-      [('Company', 'Focusteck'),
-       ('What I built', 'The cross-platform mobile app, from development to store releases.'),
-       ('Stack', 'React Native, GitHub')], 'phone', store_links(RJLAWS_PLAY, RJLAWS_IOS))}
-{case('dropshipping', 'Dropshipping automation tool',
-      'A React dashboard that keeps products and orders in sync between AliExpress and Walmart, so the store runs without copy-and-paste.',
-      [('Company', 'Focusteck'),
-       ('What I built', 'The full MERN app: dashboard, Node and Express backend, and integrations with the AliExpress and Walmart APIs.'),
-       ('Stack', 'React, Node.js, Express, MongoDB, REST APIs')], 'table')}
-{case('inventory', 'Inventory management system',
-      'An internal web app that streamlined how the team tracks and manages stock.',
-      [('Company', 'Focusteck'),
-       ('What I built', 'A full-stack React web application for internal operations.'),
-       ('Stack', 'React, Node.js')], 'kanban')}
-  <div class="note mt-4"><p>Some details, names and figures are withheld under client agreements. I am happy to walk through how any of these were built on a call.</p></div>
+<section class="wk-list"><div class="wrap">
+{''.join(work_case(c) for c in WORK)}
+  <div class="wk-more" id="more">
+    <div class="wk-more-head"><h2>More projects</h2><p>Smaller builds from my time at Focusteck.</p></div>
+    <div class="mgrid">{''.join(more_card(c) for c in MORE)}</div>
+  </div>
+  <p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>
 </div></section>
 '''
 work += footer()
