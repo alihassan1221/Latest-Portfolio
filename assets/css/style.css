@@ -597,3 +597,6 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 991px) { .sf-top > .sf-col:last-child { grid-column: 1 / -1; } .sf-col li { overflow-wrap: normal; } }
 @media (max-width: 575px) { .cta-contacts a { white-space: normal; overflow-wrap: anywhere; } .cta-contacts li { padding: .85rem .7rem; gap: .75rem; } }
 .hf-cap small { display: block; margin-top: 2px; font-size: .58rem; font-weight: 500; color: var(--mute); }
+/* Scroll cue sits in the middle so the floating buttons never cover it */
+.hero-meta .wrap { position: relative; }
+.hero-meta .scroll-cue { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); flex-direction: column-reverse; gap: .45rem; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
