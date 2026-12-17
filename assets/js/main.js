@@ -79,7 +79,7 @@
       el.textContent = '0';
       ScrollTrigger.create({
         trigger: el, start: 'top 92%', once: true,
-        onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', delay: .25, onUpdate: () => (el.textContent = Math.round(o.v)) })
+        onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', delay: el.closest('.hero') ? 1.3 : .25, onUpdate: () => (el.textContent = Math.round(o.v)) })
       });
     });
 
@@ -125,6 +125,26 @@
     // Slow parallax on the hero copy as you leave it.
     const heroCopy = $('.hero .wrap');
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---- hero: the highlighted word cycles through what I build ---- */
+  const rot = $('.rot');
+  if (rot) {
+    const word = $('.rot-w', rot);
+    const words = rot.dataset.words.split('|');
+    let i = 0;
+    const next = () => {
+      i = (i + 1) % words.length;
+      if (hasGsap && !reduced) {
+        gsap.timeline()
+          .to(word, { yPercent: -110, opacity: 0, duration: .45, ease: 'power3.in' })
+          .add(() => { word.textContent = words[i]; })
+          .fromTo(word, { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: 'power3.out' });
+      } else {
+        word.textContent = words[i];
+      }
+    };
+    setTimeout(() => setInterval(() => { if (!document.hidden) next(); }, 2600), 1800);
   }
 
   /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */

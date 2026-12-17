@@ -244,12 +244,20 @@ home += f'''<section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-canvas-holder" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
-    <div class="row"><div class="col-lg-7">
-      <h1>{lines('I build the', 'systems', 'businesses', 'run on.')}</h1>
-      <p class="lede" data-fade>I'm {NAME}, a full-stack software engineer and frontend team lead. I build CRMs and web apps in React, TypeScript and Node, and mobile apps in React Native, from an AI-assisted lending CRM to booking apps live on the App Store and Play Store.</p>
+    <div class="row"><div class="col-lg-9 col-xl-8">
+      <h1 aria-label="I build CRMs, web apps, mobile apps, booking systems and automations businesses run on.">{lines('I build <span class="rot" aria-hidden="true" data-words="CRMs|web apps|mobile apps|booking systems|automations"><span class="rot-w">CRMs</span></span>', 'businesses run on.')}</h1>
+      <p class="lede" data-fade>Full-stack engineer shipping web and mobile apps that work from day one.</p>
       <div class="hero-actions" data-fade>
         <a class="btn-x btn-signal" href="contact.html">Start a project</a>
         <a class="btn-x btn-line" href="projects.html">See the work</a>
+      </div>
+      <div class="hero-trust" data-fade>
+        <ul class="ht-stats">
+          <li><b><span data-count="3">3</span><i>+</i></b>years</li>
+          <li><b><span data-count="5">5</span><i>+</i></b>live apps</li>
+          <li><b><span data-count="4">4</span></b>clients</li>
+        </ul>
+        <p class="ht-with"><span>Worked with</span><strong>SimpleCode AI</strong><strong>Focusteck</strong><strong>SeeBiz</strong></p>
       </div>
     </div></div>
   </div>
