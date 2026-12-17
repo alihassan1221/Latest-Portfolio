@@ -789,20 +789,20 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
 </div></section>
 <section class="pb-5"><div class="wrap"><div class="ct-grid">
   <div class="ct-card ct-form">
-    <div class="ct-card-head"><h2>Project details</h2></div>
+    <div class="ct-card-head"><h2>Project details</h2><span class="req-note"><span class="req">*</span> Required</span></div>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="post" data-email="{EMAIL}" novalidate>
       <input type="hidden" name="access_key" value="{FORM_KEY}">
       <input type="hidden" name="subject" value="New project enquiry from the portfolio">
       <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
-      <div class="row g-3">
-        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
-        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
+      <fieldset class="ct-fields"><div class="row g-3">
+        <div class="col-md-6 field"><label for="name">Your name<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+        <div class="col-md-6 field"><label for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
         <div class="col-md-6 field"><label for="type">Project type</label>
           <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
         <div class="col-md-6 field"><label for="budget">Budget</label>
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
-        <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
-      </div>
+        <div class="col-12 field"><label for="message">About the project<span class="req" aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
+      </div></fieldset>
       <div class="ct-submit"><button class="btn-x btn-signal btn-send" type="submit"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Send message</span>{ARROW}</button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>

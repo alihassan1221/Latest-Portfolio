@@ -365,6 +365,11 @@
     const busy = on => {
       btn.disabled = on;
       btn.classList.toggle('is-loading', on);
+      // Lock every field (and the custom dropdown buttons) while the message is on its way.
+      form.querySelector('.ct-fields').disabled = on;
+      form.querySelectorAll('.dd-btn').forEach(d => { d.disabled = on; });
+      form.classList.toggle('is-sending', on);
+      form.setAttribute('aria-busy', on ? 'true' : 'false');
       btn.setAttribute('aria-busy', on ? 'true' : 'false');
       $('.btn-label', btn).textContent = on ? 'Sending…' : 'Send message';
     };

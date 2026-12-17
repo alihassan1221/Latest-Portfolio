@@ -910,3 +910,22 @@ body.is-leaving { opacity: 0; }
 .toast-x--err .toast-bar { animation-duration: 8s; }
 @keyframes toast-bar { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .toast-x { transition: none; } .toast-bar { animation: none; } }
+
+/* Contact form: required marks, locked while sending */
+.ct-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.req { margin-left: .2rem; color: #ff6b6b; font-weight: 700; }
+.req-note { color: var(--mute); font-size: .85rem; white-space: nowrap; }
+.req-note .req { margin: 0; }
+.ct-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ct-fields:disabled .form-control, .ct-form .dd-btn:disabled { opacity: .55; cursor: not-allowed; }
+.ct-form .dd-btn:disabled { pointer-events: none; }
+
+/* Contact: side panel matches the form's height on wide screens */
+@media (min-width: 992px) {
+  .ct-grid { align-items: stretch; }
+  .ct-side { display: flex; flex-direction: column; }
+  .ct-wa { flex: 1 1 auto; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 1.5rem; }
+  .ct-wa b { font-size: 1.45rem; }
+  .ct-links { flex: 1 1 auto; }
+  .ct-link { justify-content: space-between; }
+}
