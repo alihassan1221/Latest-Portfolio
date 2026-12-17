@@ -15,7 +15,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=357c28c4">
+<link rel="stylesheet" href="assets/css/style.css?v=9da3c420">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ali Hassan","jobTitle":"Full-stack software engineer","worksFor":{"@type":"Organization","name":"SimpleCode AI"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Engineering and Technology"},"url":"https://yourdomain.com","sameAs":["https://www.linkedin.com/in/alihassan-dev","https://github.com/alihassan1221"]}</script>
 </head>
 <body id="top">
@@ -31,40 +31,52 @@
   </div>
 </header>
 <main id="main">
-<section class="page-head"><div class="wrap">
+<section class="page-head page-head--work"><div class="wrap">
+  <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Replies within one working day</span></p>
   <h1><span class="line"><span>Tell me what you</span></span><span class="line"><span>need built.</span></span></h1>
-  <p class="lede" data-fade>A few lines is enough. I reply within one working day.</p>
+  <p class="lede" data-fade>A few lines is enough. Use the form, or reach me directly.</p>
 </div></section>
-<section class="section--tight pb-5"><div class="wrap"><div class="row g-5">
-  <div class="col-lg-7">
+<section class="pb-5"><div class="wrap"><div class="ct-grid">
+  <div class="ct-card ct-form">
+    <div class="ct-card-head"><h2>Project details</h2><span class="req-note"><span class="req">*</span> Required</span></div>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="post" data-email="alihassan.pk.dev@gmail.com" novalidate>
-      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+      <input type="hidden" name="access_key" value="deaf06ff-2de8-4d51-952a-a75ba90a5825">
       <input type="hidden" name="subject" value="New project enquiry from the portfolio">
       <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
-      <div class="row g-3">
-        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" required></div>
-        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="ct-fields"><div class="row g-3">
+        <div class="col-md-6 field"><label for="name">Your name<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+        <div class="col-md-6 field"><label for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
         <div class="col-md-6 field"><label for="type">Project type</label>
           <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
         <div class="col-md-6 field"><label for="budget">Budget</label>
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
-        <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
-      </div>
-      <button class="btn-x btn-signal" type="submit">Send message</button>
+        <div class="col-12 field"><label for="message">About the project<span class="req" aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
+      </div></fieldset>
+      <div class="ct-submit"><button class="btn-x btn-signal btn-send" type="submit"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Send message</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <div class="col-lg-4 offset-lg-1">
-    <ul class="contact-list">
-      <li><span>Email</span><a class="link-u" href="mailto:alihassan.pk.dev@gmail.com">alihassan.pk.dev@gmail.com</a></li>
-      <li><span>Upwork</span><a class="link-u" href="https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share" target="_blank" rel="noopener">View profile</a></li>
-      <li><span>WhatsApp</span><a class="link-u wa-link" href="https://wa.me/447553365242" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>+44 7553 365242</a></li>
-      <li><span>LinkedIn</span><a class="link-u" href="https://www.linkedin.com/in/alihassan-dev" target="_blank" rel="noopener">Connect</a></li>
-      <li><span>GitHub</span><a class="link-u" href="https://github.com/alihassan1221" target="_blank" rel="noopener">See code</a></li>
-      <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>
-    </ul>
-  </div>
+  <aside class="ct-side">
+    <a class="ct-wa" href="https://wa.me/447553365242" target="_blank" rel="noopener">
+      <span class="ct-wa-ic"><svg class="wa-ic" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+      <span><small>Prefer to chat?</small><b>Chat on WhatsApp</b><em>+44 7553 365242</em></span>
+    </a>
+    <div class="ct-card ct-mail" style="--ac: rgb(255, 181, 71); --ac-rgb: 255, 181, 71">
+      <span class="how-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="ct-mail-txt"><small>Email</small><a href="mailto:alihassan.pk.dev@gmail.com">alihassan.pk.dev@gmail.com</a></span>
+      <button class="cc-copy" type="button" data-copy="alihassan.pk.dev@gmail.com">Copy</button>
+    </div>
+    <div class="ct-links"><a class="ct-link" href="https://www.linkedin.com/in/alihassan-dev" target="_blank" rel="noopener" style="--ac: rgb(122, 162, 255); --ac-rgb: 122, 162, 255"><span class="how-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16v16H4zM8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>LinkedIn</small>alihassan-dev</span></a><a class="ct-link" href="https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share" target="_blank" rel="noopener" style="--ac: rgb(86, 214, 196); --ac-rgb: 86, 214, 196"><span class="how-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>Upwork</small>View profile</span></a><a class="ct-link" href="https://github.com/alihassan1221" target="_blank" rel="noopener" style="--ac: rgb(255, 122, 182); --ac-rgb: 255, 122, 182"><span class="how-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><small>GitHub</small>See code</span></a></div>
+    <div class="ct-card ct-time" style="--ac: rgb(86, 214, 196); --ac-rgb: 86, 214, 196">
+      <span class="how-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><small>My local time · UTC+5</small><b data-local-time>Remote, worldwide</b></span>
+    </div>
+  </aside>
 </div></div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal"><span class="line"><span>What happens next</span></span></h2><p></p></div>
+  <ol class="ct-next"><li style="--ac: rgb(255, 181, 71); --ac-rgb: 255, 181, 71"><span class="pr-num">1</span><div><h3>I reply</h3><p>Within one working day, with any questions.</p></div></li><li style="--ac: rgb(86, 214, 196); --ac-rgb: 86, 214, 196"><span class="pr-num">2</span><div><h3>We talk</h3><p>A short call at a time that suits you.</p></div></li><li style="--ac: rgb(122, 162, 255); --ac-rgb: 122, 162, 255"><span class="pr-num">3</span><div><h3>You get a plan</h3><p>Written scope, milestones and a price.</p></div></li></ol>
+</div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -81,8 +93,7 @@
       </ul></div>
       <div class="sf-col"><h3>Contact</h3><ul>
         <li><a href="mailto:alihassan.pk.dev@gmail.com">alihassan.pk.dev@gmail.com</a></li>
-        <li><a class="wa-link" href="https://wa.me/447553365242" rel="noopener" target="_blank"><svg class="wa-ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>+44 7553 365242</a></li>
-        <li>Daska, Pakistan</li>
+        <li><a href="https://wa.me/447553365242" rel="noopener" target="_blank">+44 7553 365242</a></li>
       </ul></div>
     </div>
     <div class="sf-bottom">
@@ -96,6 +107,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js?v=dc9f5ccc"></script>
+<script src="assets/js/main.js?v=251d47ed"></script>
 </body>
 </html>

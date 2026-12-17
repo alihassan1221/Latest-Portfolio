@@ -64,7 +64,7 @@
     }));
 
     // Ledger rows, steps, cases etc. settle in as a group.
-    const groups = '.ledger-row, .rows > li, .steps li, .wk, .mcard, .xp, .how, .skc, .edu, .skills > div, .facts > div, .contact-list li';
+    const groups = '.ledger-row, .rows > li, .steps li, .process li, .ct-next li, .sv, .wk, .mcard, .xp, .how, .skc, .edu, .skills > div, .facts > div, .contact-list li';
     const items = $$(groups);
     gsap.set(items, { opacity: 0, y: 24 });
     ScrollTrigger.batch(items, {
@@ -110,7 +110,7 @@
 
     // Buttons lean toward the pointer a little.
     if (window.matchMedia('(hover: hover)').matches) {
-      $$('.btn-signal').forEach(b => {
+      $$('.btn-signal:not(.btn-send)').forEach(b => {
         const xTo = gsap.quickTo(b, 'x', { duration: .4, ease: 'power3' });
         const yTo = gsap.quickTo(b, 'y', { duration: .4, ease: 'power3' });
         b.addEventListener('pointermove', e => {
@@ -138,6 +138,18 @@
       window.location.href = 'mailto:' + btn.dataset.copy;
     }
   }));
+
+  /* ---- contact page: Ali's local time in Pakistan ---- */
+  const localTime = $('[data-local-time]');
+  if (localTime) {
+    const tick = () => {
+      try {
+        localTime.textContent = 'It’s ' + new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Karachi' }).format(new Date()) + ' here';
+      } catch (e) { /* keep the static text */ }
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
 
   /* ---- auto-scroll speed: tall full-page captures 15s, shorter screens 11s ---- */
   $$('.shot img').forEach(img => {
@@ -318,11 +330,49 @@
     sync();
   });
 
+  /* ---- toast: short message in the top corner, gone after a few seconds ---- */
+  const toast = (title, text, kind = 'ok') => {
+    let wrap = $('.toasts');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'toasts';
+      wrap.setAttribute('role', 'status');
+      wrap.setAttribute('aria-live', 'polite');
+      document.body.appendChild(wrap);
+    }
+    const icon = kind === 'ok'
+      ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+      : '<path d="M12 7v6M12 16.5v.01"/>';
+    const el = document.createElement('div');
+    el.className = 'toast-x toast-x--' + kind;
+    el.innerHTML = `<span class="toast-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg></span>`
+      + '<div><b></b><p></p></div><button type="button" class="toast-close" aria-label="Dismiss">&times;</button><i class="toast-bar"></i>';
+    $('b', el).textContent = title;
+    $('p', el).textContent = text;
+    const close = () => { el.classList.add('is-out'); setTimeout(() => el.remove(), 350); };
+    $('.toast-close', el).addEventListener('click', close);
+    wrap.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('is-in'));
+    setTimeout(close, kind === 'ok' ? 5000 : 8000);
+  };
+
   /* ---- contact form ---- */
   const form = $('#contact-form');
   if (form) {
     const msg = $('.form-msg', form);
     const say = (t, cls) => { msg.textContent = t; msg.className = 'form-msg ' + (cls || ''); };
+    const btn = $('button[type=submit]', form);
+    const busy = on => {
+      btn.disabled = on;
+      btn.classList.toggle('is-loading', on);
+      // Lock every field (and the custom dropdown buttons) while the message is on its way.
+      form.querySelector('.ct-fields').disabled = on;
+      form.querySelectorAll('.dd-btn').forEach(d => { d.disabled = on; });
+      form.classList.toggle('is-sending', on);
+      form.setAttribute('aria-busy', on ? 'true' : 'false');
+      btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      $('.btn-label', btn).textContent = on ? 'Sending…' : 'Send message';
+    };
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
@@ -336,15 +386,19 @@
         say('Opening your email app. If nothing opens, write to ' + form.dataset.email + '.', 'ok');
         return;
       }
-      say('Sending…');
+      say('');
+      busy(true);
       try {
         const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         const json = await res.json();
         if (!json.success) throw new Error(json.message);
         form.reset();
-        say('Message sent. I reply within one working day.', 'ok');
+        toast('Message sent', 'Thanks, ' + (data.name || '').split(' ')[0] + '. I reply within one working day.', 'ok');
       } catch {
+        toast('Message not sent', 'Please try again, or email ' + form.dataset.email + '.', 'err');
         say('The message did not send. Email ' + form.dataset.email + ' instead.', 'err');
+      } finally {
+        busy(false);
       }
     });
   }

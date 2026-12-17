@@ -30,7 +30,7 @@ PLAYFOOTBALL_PLAY = ''
 PLAYFOOTBALL_IOS = ''
 RJLAWS_PLAY = ''
 RJLAWS_IOS = ''
-FORM_KEY = 'YOUR_ACCESS_KEY'  # free key from web3forms.com; until set, the form opens the visitor's email app
+FORM_KEY = 'deaf06ff-2de8-4d51-952a-a75ba90a5825'  # Web3Forms access key (public by design; messages go to the email it was created with)
 # ----------------------------------------------------
 
 MOCKS = {
@@ -183,7 +183,6 @@ def footer(with_cta=True):
         <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
         <li><span class="cc-ic cc-ic--wa">{wa_icon(20)}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
         <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
-        <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
       </ul>
     </div>
   </div>
@@ -206,8 +205,7 @@ def footer(with_cta=True):
       </ul></div>
       <div class="sf-col"><h3>Contact</h3><ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a class="wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{wa_icon(16)}{WHATSAPP_LABEL}</a></li>
-        <li>Daska, Pakistan</li>
+        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
       </ul></div>
     </div>
     <div class="sf-bottom">
@@ -372,7 +370,7 @@ home += f'''<section class="hero">
   </div>
   <div class="hero-meta" data-fade>
     <div class="wrap">
-      <span>Working remotely from Daska, Pakistan (UTC+5)</span>
+      <span>Working remotely with clients worldwide</span>
       <span class="scroll-cue"><b></b>Scroll</span>
     </div>
   </div>
@@ -628,7 +626,6 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
       <p class="lede" data-fade>A full-stack engineer building the web and mobile apps businesses run on.</p>
       <p class="ab-sub" data-fade>3+ years shipping React and React Native to production. I lead a frontend team by day and take on client projects of my own.</p>
       <ul class="ab-chips" data-fade>
-        <li>{ico(AB_ICONS['pin'])}Daska, Pakistan · UTC+5</li>
         <li>{ico(AB_ICONS['globe'])}Remote, worldwide</li>
       </ul>
       <p class="ab-cta" data-fade><a class="btn-x btn-signal" href="contact.html">Start a project</a><a class="btn-x btn-line" href="projects.html">See my work</a></p>
@@ -673,84 +670,164 @@ about += footer()
 write('about.html', about)
 
 # ---------------- SERVICES ----------------
-faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Ongoing or open-ended work is hourly. Either way you get the number before I start.'),
-       ('What do you need from me to start?', 'A short description of what the system should do, who will use it, and any examples you like. If you have a domain, brand files or an existing site, send those too.'),
-       ('Can you work on an existing codebase?', 'Yes. I start by reading it and telling you what I find, then agree what to change before touching anything.'),
-       ('When can we talk?', 'I work remotely from Daska, Pakistan (UTC+5). Most updates are written, and I schedule calls at times that suit your timezone.'),
-       ('Who owns the code?', 'You own what you pay for. You get the repository, deployment details and a short handover guide.')]
+SV_ICONS = {
+    'kanban': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 4v16M15 4v16',
+    'calendar': 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M9 16l2 2 4-4',
+    'plug': 'M7 12l5 5-1.5 1.5a3.5 3.5 0 0 1-5-5zM17 12l-5-5 1.5-1.5a3.5 3.5 0 0 1 5 5zM3 21l2.5-2.5M18.5 5.5L21 3M10 11l-2 2M13 14l-2 2',
+    'phone': 'M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM11 4h2M12 17v.01',
+    'web': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M6.5 6.5h.01M9 6.5h.01M8 13h8M8 16h5',
+    'cloud': 'M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5zM12 11.5v5M9.6 13.8L12 11.5l2.4 2.3',
+    'tag': 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',
+    'link': 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
+    'key': 'M14 10a4 4 0 1 0-3.5 3.97L9 15.5V18h2.5v2.5H14l.5-.5v-2.5l1.6-1.6A4 4 0 0 0 14 10zM15.5 8.5h.01',
+}
+
+# (number, colour, icon, title, one line, stack, proof anchor, proof label)
+SV = [
+    ('01', 'amber', 'kanban', 'CRMs &amp; web apps', 'Pipelines, records, roles and reports shaped around your team, with AI where it helps.',
+     ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'], 'aimyadvance', 'See AI My Advance'),
+    ('02', 'mint', 'calendar', 'Booking &amp; payments', 'Customers book and pay in the app. You run it all from one portal.',
+     ['React Native', 'Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
+    ('03', 'pink', 'plug', 'APIs &amp; automation', 'Connect your tools so orders, products and data sync on their own.',
+     ['Node.js', 'Express', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
+    ('04', 'blue', 'phone', 'iOS &amp; Android apps', 'One React Native codebase, released to both app stores for you.',
+     ['React Native', 'Firebase', 'Xcode'], 'rjlaws', 'See RJ Laws &amp; Sons'),
+    ('05', 'mint', 'web', 'Websites &amp; landing pages', 'Fast, responsive pages built pixel-perfect from your designs.',
+     ['Figma', 'Next.js', 'Tailwind CSS'], 'haleemabibi', 'See Haleema Bibi Foundation'),
+    ('06', 'amber', 'cloud', 'Deployment &amp; going live', 'Hosting, domain, SSL and an end-to-end test once it is live.',
+     ['AWS', 'Firebase', 'Google Cloud'], '', ''),
+]
+
+PROMISES = [('tag', 'amber', 'Fixed price per milestone'), ('link', 'mint', 'Staging link at every step'), ('key', 'blue', 'You own the code')]
+
+STEPS = [('amber', 'Brief', 'A call and a one-page scope: what it does and what done looks like.'),
+         ('mint', 'Plan', 'Milestones, a price for each and a delivery date, agreed up front.'),
+         ('blue', 'Build', 'A staging link at every milestone, so changes stay cheap.'),
+         ('pink', 'Launch', 'I deploy, test the full flow and hand over a short guide.')]
+
+faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Open-ended work is hourly. Either way you get the number before I start.'),
+       ('What do you need from me to start?', 'A short description of what it should do, who will use it, and any examples you like. Send a domain, brand files or an existing site if you have them.'),
+       ('Can you work on an existing codebase?', 'Yes. I read it first, tell you what I find, and agree what to change before touching anything.'),
+       ('When can we talk?', 'I work remotely on UTC+5. Most updates are written, and I schedule calls at times that suit your timezone.'),
+       ('Who owns the code?', 'You own what you pay for: the repository, deployment details and a short handover guide.')]
 acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
 <div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
 
+
+def sv_card(s):
+    num, colour, icon, title, line, stack, anchor, label = s
+    proof = (f'<a class="sv-proof" href="projects.html#{anchor}">{label}{ARROW}</a>' if anchor
+             else '<span class="sv-proof sv-proof--none">Included with every build</span>')
+    return f'''<article class="sv" style="{accent(colour)}">
+  <div class="sv-top"><span class="how-ic">{ico(SV_ICONS[icon], 22)}</span><span class="sv-num">{num}</span></div>
+  <h2>{title}</h2>
+  <p>{line}</p>
+  <ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>
+  {proof}
+</article>'''
+
+
+promise_chips = ''.join(f'<li style="{accent(c)}">{ico(SV_ICONS[i], 16)}{t}</li>' for i, c, t in PROMISES)
+step_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><h3>{t}</h3><p>{d}</p></li>'
+                     for n, (c, t, d) in enumerate(STEPS, 1))
+
 services = head(f'Services | {NAME}', 'Custom CRMs and web apps, booking and payment systems, API integrations and mobile apps for iOS and Android. How I price and run projects.', 'services.html')
 services += nav('services.html')
-services += f'''<section class="page-head"><div class="wrap">
+services += f'''<section class="page-head page-head--work"><div class="wrap">
   <h1>{lines('What I build,', 'and how.')}</h1>
   <p class="lede" data-fade>Software for small teams and growing businesses, delivered in milestones you can see.</p>
+  <ul class="sv-promises" data-fade>{promise_chips}</ul>
 </div></section>
-<section class="section--tight"><div class="wrap">
-  <ul class="rows">
-    <li><h3>Custom CRMs and web apps</h3><p>Pipelines, records, workflows, roles and reporting shaped around how your team works, including AI-assisted features where they help.</p><span class="tags">React, TypeScript, Vite, Redux, TanStack, Node, MongoDB, PostgreSQL</span></li>
-    <li><h3>Booking and payment systems</h3><p>Customers book and pay in the app. You manage bookings, availability and payments from a web portal.</p><span class="tags">React, React Native, Stripe, Hyperpay</span></li>
-    <li><h3>API integrations and automation</h3><p>Connect marketplaces, AI services and your backend so orders, products and data sync without manual work.</p><span class="tags">Node, Express, REST APIs, AWS</span></li>
-    <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase for both platforms, with in-app payments, and releases to the Play Store and App Store handled for you.</p><span class="tags">React Native, Firebase, Hyperpay, Xcode, Android Studio</span></li>
-    <li><h3>Websites and landing pages</h3><p>Pixel-perfect, responsive pages built from your designs, fast and easy to edit later.</p><span class="tags">Figma, Next.js, HTML, CSS, Tailwind CSS</span></li>
-    <li><h3>Deployment and going live</h3><p>I put your web application live: hosting, environment setup, domain and SSL, and a full end-to-end test once it is up.</p><span class="tags">AWS, Firebase, Google Cloud</span></li>
-  </ul>
+<section class="pb-5"><div class="wrap">
+  <div class="svs">{''.join(sv_card(s) for s in SV)}</div>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How a project runs')}</h2><p data-fade>Four steps, in this order.</p></div>
-  <ol class="steps">
-    <li><h3>Brief</h3><p>A call and a one-page written scope: what it does, who uses it, what done looks like.</p></li>
-    <li><h3>Plan</h3><p>Milestones, a price for each and a delivery date, agreed before work starts.</p></li>
-    <li><h3>Build</h3><p>You get a staging link at every milestone, so changes happen while they are cheap.</p></li>
-    <li><h3>Launch</h3><p>I deploy, test the full flow end to end and hand over a short guide so you can run it.</p></li>
-  </ol>
+  <ol class="process">{step_items}</ol>
 </div></section>
 <section class="section pt-0"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p data-fade></p></div>
-  <div class="accordion" id="faq">{acc}</div>
+  <div class="faq-grid">
+    <div class="faq-side">
+      <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p></p></div>
+      <div class="faq-ask">
+        <h3>Still wondering about something?</h3>
+        <p>Send me a message and I will answer it directly.</p>
+        <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(20)}Ask on WhatsApp</a>
+      </div>
+    </div>
+    <div class="accordion faq-list" id="faq">{acc}</div>
+  </div>
 </div></section>
 '''
 services += footer()
 write('services.html', services)
 
 # ---------------- CONTACT ----------------
+CT_ICONS = {
+    'mail': 'M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7',
+    'in': 'M4 4h16v16H4zM8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16',
+    'bag': 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+    'git': 'M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+    'clock': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',
+}
+NEXT = [('amber', 'I reply', 'Within one working day, with any questions.'),
+        ('mint', 'We talk', 'A short call at a time that suits you.'),
+        ('blue', 'You get a plan', 'Written scope, milestones and a price.')]
+
+ct_links = ''.join(
+    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span></a>'
+    for i, c, k, v, u in [('in', 'blue', 'LinkedIn', 'alihassan-dev', LINKEDIN), ('bag', 'mint', 'Upwork', 'View profile', UPWORK), ('git', 'pink', 'GitHub', 'See code', GITHUB)])
+next_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
+                     for n, (c, t, d) in enumerate(NEXT, 1))
+
 contact = head(f'Contact | {NAME}', 'Tell me about your project. I reply within one working day.', 'contact.html')
 contact += nav('contact.html')
-contact += f'''<section class="page-head"><div class="wrap">
+contact += f'''<section class="page-head page-head--work"><div class="wrap">
+  <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Replies within one working day</span></p>
   <h1>{lines('Tell me what you', 'need built.')}</h1>
-  <p class="lede" data-fade>A few lines is enough. I reply within one working day.</p>
+  <p class="lede" data-fade>A few lines is enough. Use the form, or reach me directly.</p>
 </div></section>
-<section class="section--tight pb-5"><div class="wrap"><div class="row g-5">
-  <div class="col-lg-7">
+<section class="pb-5"><div class="wrap"><div class="ct-grid">
+  <div class="ct-card ct-form">
+    <div class="ct-card-head"><h2>Project details</h2><span class="req-note"><span class="req">*</span> Required</span></div>
     <form id="contact-form" action="https://api.web3forms.com/submit" method="post" data-email="{EMAIL}" novalidate>
       <input type="hidden" name="access_key" value="{FORM_KEY}">
       <input type="hidden" name="subject" value="New project enquiry from the portfolio">
       <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
-      <div class="row g-3">
-        <div class="col-md-6 field"><label for="name">Your name</label><input class="form-control" id="name" name="name" autocomplete="name" required></div>
-        <div class="col-md-6 field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="ct-fields"><div class="row g-3">
+        <div class="col-md-6 field"><label for="name">Your name<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
+        <div class="col-md-6 field"><label for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
         <div class="col-md-6 field"><label for="type">Project type</label>
           <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
         <div class="col-md-6 field"><label for="budget">Budget</label>
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
-        <div class="col-12 field"><label for="message">About the project</label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
-      </div>
-      <button class="btn-x btn-signal" type="submit">Send message</button>
+        <div class="col-12 field"><label for="message">About the project<span class="req" aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
+      </div></fieldset>
+      <div class="ct-submit"><button class="btn-x btn-signal btn-send" type="submit"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Send message</span>{ARROW}</button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>
     </form>
   </div>
-  <div class="col-lg-4 offset-lg-1">
-    <ul class="contact-list">
-      <li><span>Email</span><a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></li>
-      <li><span>Upwork</span><a class="link-u" href="{UPWORK}" target="_blank" rel="noopener">View profile</a></li>
-      <li><span>WhatsApp</span><a class="link-u wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(18)}{WHATSAPP_LABEL}</a></li>
-      <li><span>LinkedIn</span><a class="link-u" href="{LINKEDIN}" target="_blank" rel="noopener">Connect</a></li>
-      <li><span>GitHub</span><a class="link-u" href="{GITHUB}" target="_blank" rel="noopener">See code</a></li>
-      <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>
-    </ul>
-  </div>
+  <aside class="ct-side">
+    <a class="ct-wa" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">
+      <span class="ct-wa-ic">{wa_icon(26)}</span>
+      <span><small>Prefer to chat?</small><b>Chat on WhatsApp</b><em>{WHATSAPP_LABEL}</em></span>
+    </a>
+    <div class="ct-card ct-mail" style="{accent('amber')}">
+      <span class="how-ic">{ico(CT_ICONS['mail'], 20)}</span>
+      <span class="ct-mail-txt"><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span>
+      <button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button>
+    </div>
+    <div class="ct-links">{ct_links}</div>
+    <div class="ct-card ct-time" style="{accent('mint')}">
+      <span class="how-ic">{ico(CT_ICONS['clock'], 20)}</span>
+      <span><small>My local time · UTC+5</small><b data-local-time>Remote, worldwide</b></span>
+    </div>
+  </aside>
 </div></div></section>
+<section class="section pt-0"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('What happens next')}</h2><p></p></div>
+  <ol class="ct-next">{next_items}</ol>
+</div></section>
 '''
 contact += footer(with_cta=False)
 write('contact.html', contact)
