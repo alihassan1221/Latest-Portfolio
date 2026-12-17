@@ -622,10 +622,8 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
       <img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager">
       <figcaption><b>Ali Hassan</b><span>Software engineer</span></figcaption>
     </figure>
+    <div class="stats stats--row ab-stats">{stat_cards}</div>
   </div>
-</div></section>
-<section class="section--tight pt-0"><div class="wrap">
-  <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
