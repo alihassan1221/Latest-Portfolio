@@ -139,6 +139,27 @@
     }
   }));
 
+  /* ---- screenshot lightbox (Work page gallery) ---- */
+  $$('.hb-show').forEach(show => {
+    const lb = $('.lb', show);
+    const data = JSON.parse($('.lb-data', lb).textContent);
+    const img = $('.lb-img img', lb), cap = $('.lb-cap', lb), count = $('.lb-count', lb), box = $('.lb-img', lb);
+    let i = 0;
+    const go = n => {
+      i = (n + data.length) % data.length;
+      img.src = data[i].src; img.alt = data[i].cap;
+      cap.textContent = data[i].cap; count.textContent = (i + 1) + ' / ' + data.length;
+      box.scrollTop = 0;
+    };
+    $$('.shot-thumb', show).forEach(b => b.addEventListener('click', () => { go(+b.dataset.lb); lb.showModal(); }));
+    $('.mock--case', show).addEventListener('click', () => { go(0); lb.showModal(); });
+    $('.lb-prev', lb).addEventListener('click', () => go(i - 1));
+    $('.lb-next', lb).addEventListener('click', () => go(i + 1));
+    $('.lb-close', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+  });
+
   /* ---- hero frames: drift a little with the pointer, the front ones more ---- */
   const frames = $('.hero-frames');
   if (frames && !reduced && window.matchMedia('(hover: hover)').matches) {

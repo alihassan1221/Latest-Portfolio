@@ -49,9 +49,35 @@ MOCKS = {
     'dash': '<div class="mock" data-id="dash"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-dash">'
             '<div class="tiles"><span class="s"></span><span class="m"></span><span></span></div>'
             '<div class="chart">' + ''.join(f'<i style="--h:{h}%"></i>' for h in (45, 70, 55, 85, 60, 92, 75)) + '</div></div></div>',
+    'haleema': '<div class="mock mock--shot" data-id="haleema"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+               '<div class="shot"><img src="assets/img/haleema/home.webp" alt="" loading="lazy" decoding="async"></div></div>',
     'phone': '<div class="mock" data-id="phone"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-phone">'
              + '<div><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>' * 2 + '</div></div>',
 }
+
+HALEEMA_SHOTS = [
+    ('home', 'Homepage', 'Homepage with hero slider, impact numbers and community work'),
+    ('about', 'About', 'About page with the journey timeline and SECP registration'),
+    ('services', 'Services', 'Services page listing every programme'),
+    ('gallery', 'Gallery', 'Gallery of field work with category filters'),
+    ('zakat', 'Zakat calculator', 'Zakat calculator that works out what is due'),
+    ('contact', 'Contact', 'Contact page with a working form and map'),
+]
+MOCKS['haleema_case'] = (
+    '<div class="hb-show">'
+    '<div class="mock mock--shot mock--case"><div class="mock-bar"><i></i><i></i><i></i><b>haleemabibifoundation.org</b></div>'
+    '<div class="shot"><img src="assets/img/haleema/home.webp" alt="Haleema Bibi Welfare Foundation homepage, full page" loading="lazy" decoding="async"></div></div>'
+    '<ul class="shots">' + ''.join(
+        f'<li><button type="button" class="shot-thumb" data-lb="{i}" aria-label="Open screenshot: {label}">'
+        f'<img src="assets/img/haleema/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
+        for i, (f, label, _) in enumerate(HALEEMA_SHOTS)) + '</ul>'
+    '<dialog class="lb" aria-label="Screenshot viewer">'
+    '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close">&times;</button></div>'
+    '<div class="lb-img"><img alt=""></div>'
+    '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">&#8249;</button>'
+    '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot">&#8250;</button>'
+    '<script type="application/json" class="lb-data">' + __import__('json').dumps([{'src': f'assets/img/haleema/{f}.webp', 'cap': cap} for f, _, cap in HALEEMA_SHOTS]) + '</script>'
+    '</dialog></div>')
 
 PAGES = [('index.html', 'Home', ''), ('projects.html', 'Work', 'work'), ('about.html', 'About', 'about'),
          ('services.html', 'Services', 'services'), ('contact.html', 'Contact', 'contact')]
@@ -192,7 +218,7 @@ CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 1
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
     ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'dash'),
-    ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'web'),
+    ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
     ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
     ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
     ('dropshipping', '06 · Automation', 'amber', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
@@ -312,7 +338,7 @@ home += f'''<section class="hero">
       </div></div>
       <div class="hf hf-web"><div class="hf-in">
         <div class="hf-bar"><i></i><i></i><i></i><span>Haleema Bibi Foundation</span></div>
-        <div class="hf-body mk-web"><div class="mk-hero"><em class="t"></em><em class="s"></em><em class="b"></em></div><div class="cards"><span></span><span></span><span></span></div></div>
+        <div class="hf-body shot"><img src="assets/img/haleema/home.webp" alt="" decoding="async"></div>
       </div></div>
       <div class="hf hf-phone"><div class="hf-in">
         <div class="hf-notch"></div>
@@ -417,7 +443,7 @@ work += f'''<section class="page-head"><div class="wrap">
        ('My role', 'Everything, from scratch: design, coding, domain purchase, deployment, SEO and ongoing maintenance.'),
        ('What I built', 'A fast, bilingual English and Urdu site with home, about, team, services, gallery, zakat, donate, contact, FAQ and policy pages, plus a photo slider and video gallery. Behind it, a Node.js and Express backend with a MongoDB database.'),
        ('SEO', 'Google-ready structured data, sitemap, robots.txt, canonical URLs and social share previews.'),
-       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'web',
+       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'haleema_case',
       '<p class="store-links"><a class="btn-x btn-line" href="https://www.haleemabibifoundation.org" target="_blank" rel="noopener">Visit the live site</a></p>')}
 {case('playfootball', 'Playfootball Me',
       'A football match booking app built in React Native and live on iOS and Android, with in-app payments through Hyperpay, plus a web portal where facility owners manage bookings, availability and payments.',
