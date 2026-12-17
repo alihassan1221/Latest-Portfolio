@@ -183,7 +183,6 @@ def footer(with_cta=True):
         <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
         <li><span class="cc-ic cc-ic--wa">{wa_icon(20)}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
         <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
-        <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
       </ul>
     </div>
   </div>
@@ -206,8 +205,7 @@ def footer(with_cta=True):
       </ul></div>
       <div class="sf-col"><h3>Contact</h3><ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a class="wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{wa_icon(16)}{WHATSAPP_LABEL}</a></li>
-        <li>Daska, Pakistan</li>
+        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
       </ul></div>
     </div>
     <div class="sf-bottom">
@@ -372,7 +370,7 @@ home += f'''<section class="hero">
   </div>
   <div class="hero-meta" data-fade>
     <div class="wrap">
-      <span>Working remotely from Daska, Pakistan (UTC+5)</span>
+      <span>Working remotely with clients worldwide</span>
       <span class="scroll-cue"><b></b>Scroll</span>
     </div>
   </div>
@@ -628,7 +626,6 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
       <p class="lede" data-fade>A full-stack engineer building the web and mobile apps businesses run on.</p>
       <p class="ab-sub" data-fade>3+ years shipping React and React Native to production. I lead a frontend team by day and take on client projects of my own.</p>
       <ul class="ab-chips" data-fade>
-        <li>{ico(AB_ICONS['pin'])}Daska, Pakistan · UTC+5</li>
         <li>{ico(AB_ICONS['globe'])}Remote, worldwide</li>
       </ul>
       <p class="ab-cta" data-fade><a class="btn-x btn-signal" href="contact.html">Start a project</a><a class="btn-x btn-line" href="projects.html">See my work</a></p>
@@ -711,7 +708,7 @@ STEPS = [('amber', 'Brief', 'A call and a one-page scope: what it does and what 
 faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Open-ended work is hourly. Either way you get the number before I start.'),
        ('What do you need from me to start?', 'A short description of what it should do, who will use it, and any examples you like. Send a domain, brand files or an existing site if you have them.'),
        ('Can you work on an existing codebase?', 'Yes. I read it first, tell you what I find, and agree what to change before touching anything.'),
-       ('When can we talk?', 'I work remotely from Pakistan (UTC+5). Most updates are written, and I schedule calls at times that suit your timezone.'),
+       ('When can we talk?', 'I work remotely on UTC+5. Most updates are written, and I schedule calls at times that suit your timezone.'),
        ('Who owns the code?', 'You own what you pay for: the repository, deployment details and a short handover guide.')]
 acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
 <div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
@@ -823,7 +820,7 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
     <div class="ct-links">{ct_links}</div>
     <div class="ct-card ct-time" style="{accent('mint')}">
       <span class="how-ic">{ico(CT_ICONS['clock'], 20)}</span>
-      <span><small>Daska, Pakistan · UTC+5</small><b data-local-time>Remote, worldwide</b></span>
+      <span><small>My local time · UTC+5</small><b data-local-time>Remote, worldwide</b></span>
     </div>
   </aside>
 </div></div></section>
