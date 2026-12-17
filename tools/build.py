@@ -283,11 +283,10 @@ home += f'''<section class="hero">
       <span class="scroll-cue"><b></b>Scroll</span>
     </div>
   </div>
+  <div class="marquee marquee--hero" aria-label="Technologies I work with">
+    <div class="marquee-track">{marquee_set}{marquee_set}</div>
+  </div>
 </section>
-
-<div class="marquee" aria-label="Technologies I work with">
-  <div class="marquee-track">{marquee_set}{marquee_set}</div>
-</div>
 
 <section class="section">
   <div class="wrap">

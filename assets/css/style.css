@@ -524,3 +524,22 @@ body.is-leaving { opacity: 0; }
   .hf-in { animation: none; }
   .hf-crm .mk-kanban em { animation: none; }
 }
+
+/* ---------- Tech strip inside the hero ---------- */
+.hero { padding-bottom: 11rem; }
+.marquee--hero { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-block: 1.05rem; border-bottom: 0; background: rgba(16, 23, 43, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee--hero .marquee-track span { font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: #aab4d0; padding-inline: 1.3rem; gap: 2.6rem; }
+.marquee--hero .marquee-track span::after { width: .34rem; height: .34rem; }
+.hero .hero-meta { bottom: 5.4rem; }
+.hero .scroll-cue b { height: 1.6rem; }
+@media (max-width: 860px) { .hero { padding-bottom: 9.5rem; } .hero .hero-meta { bottom: 4.6rem; } }
+/* Shorter laptop screens: tighten the hero so the tech strip stays in the first view */
+@media (min-width: 992px) and (max-height: 920px) {
+  .hero { padding-top: 6rem; padding-bottom: 8.6rem; }
+  .hero h1 { font-size: clamp(2.7rem, min(6.4vw, 9.6vh), 5.6rem); margin-bottom: 1.2rem; }
+  .avail { margin-bottom: 1.2rem; }
+  .hero .lede { margin-bottom: 1.6rem; }
+  .hero-trust { margin-top: 1.8rem; padding-top: 1.2rem; gap: 1.1rem; }
+  .marquee--hero { padding-block: .8rem; }
+  .hero .hero-meta { bottom: 4.4rem; }
+}
