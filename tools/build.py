@@ -63,21 +63,37 @@ HALEEMA_SHOTS = [
     ('zakat', 'Zakat calculator', 'Zakat calculator that works out what is due'),
     ('contact', 'Contact', 'Contact page with a working form and map'),
 ]
-MOCKS['haleema_case'] = (
-    '<div class="hb-show">'
-    '<div class="mock mock--shot mock--case"><div class="mock-bar"><i></i><i></i><i></i><b>haleemabibifoundation.org</b></div>'
-    '<div class="shot"><img src="assets/img/haleema/home.webp" alt="Haleema Bibi Welfare Foundation homepage, full page" loading="lazy" decoding="async"></div></div>'
-    '<ul class="shots">' + ''.join(
-        f'<li><button type="button" class="shot-thumb" data-lb="{i}" aria-label="Open screenshot: {label}">'
-        f'<img src="assets/img/haleema/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
-        for i, (f, label, _) in enumerate(HALEEMA_SHOTS)) + '</ul>'
-    '<dialog class="lb" aria-label="Screenshot viewer">'
-    '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close">&times;</button></div>'
-    '<div class="lb-img"><img alt=""></div>'
-    '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">&#8249;</button>'
-    '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot">&#8250;</button>'
-    '<script type="application/json" class="lb-data">' + __import__('json').dumps([{'src': f'assets/img/haleema/{f}.webp', 'cap': cap} for f, _, cap in HALEEMA_SHOTS]) + '</script>'
-    '</dialog></div>')
+AIMU_SHOTS = [
+    ('dashboard', 'Dashboard', 'Dashboard with quick actions, pipeline status and monthly workload'),
+    ('applications', 'Applications', 'Underwriting applications with scores, grades, sorting and column controls'),
+    ('overview', 'Deal overview', 'Deal overview: outcome, risk score, latest AI suggestion and key factors'),
+    ('ai-suggestions', 'AI suggestions', 'AI suggestions with offer terms, notes, strengths and top risks'),
+]
+
+
+def gallery(folder, bar, shots, alt):
+    import json
+    return (
+        '<div class="hb-show">'
+        f'<div class="mock mock--shot mock--case"><div class="mock-bar"><i></i><i></i><i></i><b>{bar}</b></div>'
+        f'<div class="shot"><img src="assets/img/{folder}/{shots[0][0]}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div>'
+        '<ul class="shots">' + ''.join(
+            f'<li><button type="button" class="shot-thumb" data-lb="{i}" aria-label="Open screenshot: {label}">'
+            f'<img src="assets/img/{folder}/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
+            for i, (f, label, _) in enumerate(shots)) + '</ul>'
+        '<dialog class="lb" aria-label="Screenshot viewer">'
+        '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close">&times;</button></div>'
+        '<div class="lb-img"><img alt=""></div>'
+        '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">&#8249;</button>'
+        '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot">&#8250;</button>'
+        '<script type="application/json" class="lb-data">' + json.dumps([{'src': f'assets/img/{folder}/{f}.webp', 'cap': cap} for f, _, cap in shots]) + '</script>'
+        '</dialog></div>')
+
+
+MOCKS['haleema_case'] = gallery('haleema', 'haleemabibifoundation.org', HALEEMA_SHOTS, 'Haleema Bibi Welfare Foundation homepage, full page')
+MOCKS['aimu_case'] = gallery('aimyunderwriting', 'AI My Underwriting', AIMU_SHOTS, 'AI My Underwriting dashboard')
+MOCKS['aimu'] = ('<div class="mock mock--shot" data-id="aimu"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+                 '<div class="shot"><img src="assets/img/aimyunderwriting/dashboard.webp" alt="" loading="lazy" decoding="async"></div></div>')
 
 PAGES = [('index.html', 'Home', ''), ('projects.html', 'Work', 'work'), ('about.html', 'About', 'about'),
          ('services.html', 'Services', 'services'), ('contact.html', 'Contact', 'contact')]
@@ -217,7 +233,7 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
-    ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'dash'),
+    ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'aimu'),
     ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
     ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
     ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
@@ -436,7 +452,7 @@ work += f'''<section class="page-head"><div class="wrap">
        ('My role', 'Sole designer and frontend developer.'),
        ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch, including the screens where AI helps underwriters review deals.'),
        ('What happened next', 'The whole project, AI features included, was merged into the AI My Advance funder app.'),
-       ('Stack', 'React, Vite, TypeScript, Figma, AI services')], 'dash')}
+       ('Stack', 'React, Vite, TypeScript, Figma, AI services')], 'aimu_case')}
 {case('haleemabibi', 'Haleema Bibi Welfare Foundation',
       'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
       [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
