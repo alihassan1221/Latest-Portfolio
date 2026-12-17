@@ -149,11 +149,18 @@ def nav(current):
 
 FI = {
     'mail': '<path d="M3 6.5h18v11H3z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
-    'chat': '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 9 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
     'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/>',
     'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
 }
+WA_D = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
+
+
+def wa_icon(size=20):
+    """The standard WhatsApp logo, used everywhere the number appears."""
+    return f'<svg class="wa-ic" viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor" aria-hidden="true"><path d="{WA_D}"/></svg>'
+
+
 def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
@@ -169,12 +176,12 @@ def footer(with_cta=True):
         <p class="cta-lede" data-fade>Tell me what you need built. I'll come back with questions, a rough plan and a timeline.</p>
         <div class="cta-actions" data-fade>
           <a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a>
-          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{fi('chat')}Chat on WhatsApp</a>
+          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(20)}Chat on WhatsApp</a>
         </div>
       </div>
       <ul class="cta-contacts">
         <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
-        <li><span class="cc-ic">{fi('chat')}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
+        <li><span class="cc-ic cc-ic--wa">{wa_icon(20)}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
         <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
         <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
       </ul>
@@ -199,7 +206,7 @@ def footer(with_cta=True):
       </ul></div>
       <div class="sf-col"><h3>Contact</h3><ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
+        <li><a class="wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{wa_icon(16)}{WHATSAPP_LABEL}</a></li>
         <li>Daska, Pakistan</li>
       </ul></div>
     </div>
@@ -210,7 +217,7 @@ def footer(with_cta=True):
   </div>
 </footer>
 <a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-<a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="{WA_D}"/></svg></a>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/bootstrap.bundle.min.js"></script>
@@ -530,70 +537,136 @@ work += footer()
 write('projects.html', work)
 
 # ---------------- ABOUT ----------------
-skills = [('Languages', ['JavaScript', 'HTML', 'CSS']),
-          ('Frontend and mobile', ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'Redux', 'TanStack', 'Material UI', 'Tailwind CSS']),
-          ('Backend and data', ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Sequelize', 'REST APIs']),
-          ('Deployment and cloud', ['Deploying web apps to production', 'AWS Console', 'Firebase', 'Google Cloud Console', 'Domains and SSL setup']),
-          ('Design and tools', ['Figma to pixel-perfect UI', 'Android Studio', 'Xcode', 'GitHub']),
-          ('Practice', ['Leading a frontend team', 'Code review', 'Payments with Stripe and Hyperpay', 'Publishing to both app stores'])]
-sk = ''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{i}</li>" for i in items)}</ul></div>' for h, items in skills)
+def ico(d, size=18):
+    return (f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-experience = [
-    ('SimpleCode AI', 'Software Engineer and Frontend Team Lead', 'Sep 2025 to present, remote',
-     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code and guide teammates. I designed and built the AI My Underwriting CRM frontend from scratch, then moved on to the AI My Advance funder app, where I built the AI suggestion features.'),
-    ('Focusteck', 'Software Engineer', 'Oct 2023 to Aug 2025',
-     'Built 3 to 4 React Native apps, including RJ Laws &amp; Sons and Playfootball Me, and full-stack React apps including a dropshipping automation tool and an inventory management system. Implemented the Hyperpay Mobile SDK for in-app payments.'),
-    ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 to Sep 2023',
-     'Learned frontend and backend logic, JavaScript problem-solving and design work, and turned designs into pixel-perfect interfaces.'),
-    ('DEV&amp;MARK', 'Frontend Intern', 'May 2022 to Jul 2022',
-     'Turned PSD, PDF and image designs into pixel-perfect, responsive landing pages. Completed the internship on night shifts alongside full-time university studies.'),
+
+AB_ICONS = {
+    'pin': 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5z',
+    'globe': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.7 3.6 5.7 3.6 9s-1.1 6.3-3.6 9c-2.5-2.7-3.6-5.7-3.6-9S9.5 5.7 12 3z',
+    'cap': 'M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6',
+    'note': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',
+    'eye': 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z',
+    'flag': 'M12 3.5l9 16H3zM12 10v4.2M12 17.2v.01',
+}
+
+# (company, role, dates, colour, current, highlights)
+EXPERIENCE = [
+    ('SimpleCode AI', 'Software Engineer &amp; Frontend Team Lead', 'Sep 2025 – Present · Remote', 'amber', True,
+     ['Lead the frontend and manage two projects in parallel',
+      'Designed and built the AI My Underwriting frontend from scratch',
+      'Built the AI suggestion features in the AI My Advance funder app']),
+    ('Focusteck', 'Software Engineer', 'Oct 2023 – Aug 2025', 'blue', False,
+     ['Built 3–4 React Native apps, including Playfootball Me and RJ Laws &amp; Sons',
+      'Full-stack React tools: dropshipping automation and inventory management',
+      'In-app card payments with the Hyperpay Mobile SDK']),
+    ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 – Sep 2023', 'mint', False,
+     ['Frontend and backend logic, JavaScript problem-solving',
+      'Turned designs into pixel-perfect interfaces']),
+    ('DEV&amp;MARK', 'Frontend Intern', 'May 2022 – Jul 2022', 'pink', False,
+     ['Turned PSD and image designs into responsive landing pages',
+      'Worked night shifts alongside full-time university']),
 ]
-exp = ''.join(f'<li><h3>{c}<small>{r}</small></h3><p>{d}</p><span class="tags">{t}</span></li>' for c, r, t, d in experience)
+
+# (group, colour, items)
+SKILLS = [
+    ('Frontend &amp; mobile', 'amber', ['React', 'Next.js', 'TypeScript', 'React Native', 'Vite', 'Redux', 'TanStack', 'Material UI', 'Tailwind CSS']),
+    ('Backend &amp; data', 'mint', ['Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'Sequelize', 'REST APIs']),
+    ('Deploy &amp; cloud', 'blue', ['Production deploys', 'AWS', 'Firebase', 'Google Cloud', 'Domains &amp; SSL']),
+    ('Design &amp; tools', 'pink', ['Figma to UI', 'Android Studio', 'Xcode', 'GitHub']),
+    ('Languages', 'mint', ['JavaScript', 'TypeScript', 'HTML', 'CSS']),
+    ('Practice', 'amber', ['Team leadership', 'Code review', 'Stripe &amp; Hyperpay', 'App Store &amp; Play Store releases']),
+]
+
+HOW = [('note', 'amber', 'I write things down', 'A short summary after every call, so nothing depends on memory.'),
+       ('eye', 'mint', 'I show work early', 'A staging link as soon as there is something to click.'),
+       ('flag', 'pink', 'I flag bad ideas', 'If something will cost you later, I say so now.')]
+
+
+def exp_item(e):
+    company, role, dates, colour, current, points = e
+    now = '<span class="pc-badge pc-badge--live">Now</span>' if current else ''
+    return f'''<li class="xp" style="{accent(colour)}">
+  <span class="xp-dot" aria-hidden="true"></span>
+  <div class="xp-card">
+    <div class="xp-head"><div><h3>{company}{now}</h3><p class="xp-role">{role}</p></div><span class="xp-date">{dates}</span></div>
+    <ul class="wk-points">{''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in points)}</ul>
+  </div>
+</li>'''
+
+
+skill_cards = ''.join(
+    f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
+    for g, c, items in SKILLS)
+how_cards = ''.join(
+    f'<li class="how" style="{accent(c)}"><span class="how-ic">{ico(AB_ICONS[i], 20)}</span><h3>{t}</h3><p>{d}</p></li>'
+    for i, c, t, d in HOW)
+
+# Animated tech orbit for the middle of the About hero (wide screens only).
+ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint')]
+ORBIT_OUTER = [('Next.js', 'pink'), ('React Native', 'blue'), ('MongoDB', 'mint'), ('Figma', 'pink'), ('AWS', 'amber')]
+
+
+def orbit_ring(items, cls):
+    step = 360 / len(items)
+    return (f'<div class="ob-ring {cls}">' + ''.join(
+        f'<span style="--a: {i * step:.0f}deg; {accent(c)}"><b><i>{t}</i></b></span>' for i, (t, c) in enumerate(items)) + '</div>')
+
+
+orbit = ('<div class="ab-orbit" aria-hidden="true"><div class="ob-glow"></div>'
+         + orbit_ring(ORBIT_OUTER, 'ob-ring--outer') + orbit_ring(ORBIT_INNER, 'ob-ring--inner')
+         + '<div class="ob-core"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>')
 
 about = head(f'About | {NAME}', 'Full-stack software engineer and frontend team lead with 3+ years of experience in React, React Native and Node. Computer Science graduate of UET.', 'about.html')
 about += nav('about.html')
-about += f'''<section class="page-head"><div class="wrap">
-  <h1>{lines('Hello, I&rsquo;m Ali.')}</h1>
-  <p class="lede" data-fade>I&rsquo;m a full-stack software engineer who builds for the web and for phones, with a focus on performance and clean code.</p>
-</div></section>
-<section class="section--tight"><div class="wrap">
-  <div class="row g-5">
-    <div class="col-lg-6">
-      <p data-fade>I have spent more than three years building production software with React for the web and React Native for mobile. I have built 5+ live applications and delivered 4 client projects end to end, from booking apps on both app stores to dashboards that automate an online store.</p>
-      <p data-fade>Today I am a software engineer and frontend team lead at SimpleCode AI, where I manage two projects in parallel and work with backend developers and stakeholders to keep delivery on schedule. I also take on projects of my own. I work remotely from Daska, Sialkot District, Pakistan, keep updates written, and schedule calls at times that suit you.</p>
-      <div class="facts mt-5">
-        <div><strong>3+</strong><span>years building production software</span></div>
-        <div><strong>5+</strong><span>live web and mobile apps</span></div>
-        <div><strong>4</strong><span>client projects built and handed over</span></div>
-        <div><strong>Lead</strong><span>frontend team lead, two projects at once</span></div>
-      </div>
+about += f'''<section class="page-head ab-hero"><div class="wrap">
+  <div class="ab-grid">
+    <div class="ab-intro">
+      <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
+      <h1>{lines('Hello, I&rsquo;m Ali.')}</h1>
+      <p class="lede" data-fade>A full-stack engineer building the web and mobile apps businesses run on.</p>
+      <p class="ab-sub" data-fade>3+ years shipping React and React Native to production. I lead a frontend team by day and take on client projects of my own.</p>
+      <ul class="ab-chips" data-fade>
+        <li>{ico(AB_ICONS['pin'])}Daska, Pakistan · UTC+5</li>
+        <li>{ico(AB_ICONS['globe'])}Remote, worldwide</li>
+      </ul>
+      <p class="ab-cta" data-fade><a class="btn-x btn-signal" href="contact.html">Start a project</a><a class="btn-x btn-line" href="projects.html">See my work</a></p>
     </div>
-    <div class="col-lg-4 offset-lg-1">
-      <figure class="portrait" data-fade><img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager"><figcaption>Ali Hassan, software engineer</figcaption></figure>
-    </div>
+    {orbit}
+    <figure class="ab-photo" data-fade>
+      <img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager">
+      <figcaption><b>Ali Hassan</b><span>Software engineer</span></figcaption>
+    </figure>
   </div>
+</div></section>
+<section class="section--tight pt-0"><div class="wrap">
+  <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
-  <ul class="rows timeline">{exp}</ul>
-</div></section>
-<section class="section pt-0" id="education"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p data-fade></p></div>
-  <ul class="rows timeline">
-    <li><h3>University of Engineering and Technology<small>Bachelor&rsquo;s in Computer Science</small></h3><p>GPA 3.19 / 4.0</p><span class="tags">2019 to 2023</span></li>
-  </ul>
+  <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
 </div></section>
 <section class="section pt-0"><div class="wrap">
+  <div class="ab-two">
+    <div>
+      <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p></p></div>
+      <div class="edu" style="{accent('blue')}">
+        <span class="how-ic">{ico(AB_ICONS['cap'], 22)}</span>
+        <h3>BSc Computer Science</h3>
+        <p>University of Engineering and Technology</p>
+        <ul class="wk-stack"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p></p></div>
+      <ul class="hows">{how_cards}</ul>
+    </div>
+  </div>
+</div></section>
+<section class="section pt-0" id="skills"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('What I work with')}</h2><p data-fade>The tools I use most, grouped by what they are for.</p></div>
-  <div class="skills">{sk}</div>
-</div></section>
-<section class="section pt-0"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits that keep projects calm.</p></div>
-  <ul class="rows">
-    <li><h3>I write things down</h3><p>After each call you get a short summary of what we agreed, so nothing depends on memory.</p><span class="tags"></span></li>
-    <li><h3>I show work early</h3><p>You get a staging link as soon as there is something to click, and again at every milestone.</p><span class="tags"></span></li>
-    <li><h3>I say when something is a bad idea</h3><p>If a requirement will cost you time or money later, I tell you now and suggest an alternative.</p><span class="tags"></span></li>
-  </ul>
+  <div class="skcs">{skill_cards}</div>
 </div></section>
 '''
 about += footer()
@@ -671,7 +744,7 @@ contact += f'''<section class="page-head"><div class="wrap">
     <ul class="contact-list">
       <li><span>Email</span><a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li><span>Upwork</span><a class="link-u" href="{UPWORK}" target="_blank" rel="noopener">View profile</a></li>
-      <li><span>WhatsApp</span><a class="link-u" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></li>
+      <li><span>WhatsApp</span><a class="link-u wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(18)}{WHATSAPP_LABEL}</a></li>
       <li><span>LinkedIn</span><a class="link-u" href="{LINKEDIN}" target="_blank" rel="noopener">Connect</a></li>
       <li><span>GitHub</span><a class="link-u" href="{GITHUB}" target="_blank" rel="noopener">See code</a></li>
       <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>
