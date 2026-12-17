@@ -51,8 +51,8 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .lede { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.55; color: #c3cbe2; max-width: 52ch; }
 .muted { color: var(--mute); }
 .wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: var(--pad); }
-.section { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
-.section--tight { padding-block: clamp(3rem, 6vw, 5rem); }
+.section { padding-block: clamp(3.2rem, 6vw, 5.5rem); }
+.section--tight { padding-block: clamp(2.5rem, 4.5vw, 4rem); }
 
 /* ---------- Motion helpers (only hide things when JS is running) ---------- */
 .line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
@@ -545,7 +545,7 @@ body.is-leaving { opacity: 0; }
 }
 
 /* ---------- Closing call to action ---------- */
-.cta-wrap { padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem); }
+.cta-wrap { padding-block: 0 clamp(3.2rem, 6vw, 5.5rem); }
 .cta-card { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 2.4rem; padding: clamp(1.8rem, 5vw, 4rem); border-radius: 28px; border: 1px solid rgba(255, 181, 71, .22);
   background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .16), transparent 60%), radial-gradient(55% 90% at 100% 100%, rgba(86, 214, 196, .14), transparent 60%), var(--ink-2); }
 .cta-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; background-image: linear-gradient(rgba(150, 170, 220, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 170, 220, .06) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(80% 80% at 30% 40%, #000, transparent); mask-image: radial-gradient(80% 80% at 30% 40%, #000, transparent); }
