@@ -143,6 +143,36 @@ STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript',
          'Tailwind CSS', 'Material UI', 'Firebase', 'AWS', 'Stripe', 'Hyperpay', 'REST APIs', 'Figma', 'GitHub']
 marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 
+# ---------------- HOME: project cards ----------------
+# (anchor, number and category, colour, badge, title, one short line or '', tags, preview)
+CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
+CARDS = [
+    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
+    ('haleemabibi', '02 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', '', ['MERN', 'Vercel', 'SEO'], 'web'),
+    ('playfootball', '03 · Mobile', 'blue', 'Live', 'Playfootball Me', '', ['React Native', 'Hyperpay'], 'cal'),
+    ('rjlaws', '04 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', '', ['React Native', 'iOS', 'Android'], 'phone'),
+    ('dropshipping', '05 · Automation', 'pink', '', 'Dropshipping automation', '', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
+]
+ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def project_card(i, c):
+    anchor, cat, colour, badge, title, line, tags, mock = c
+    kind = 'ai' if badge.startswith('AI') else 'live'
+    badge_html = f'<span class="pc-badge pc-badge--{kind}">{badge}</span>' if badge else ''
+    line_html = f'<p class="pc-desc">{line}</p>' if line else ''
+    tag_html = ''.join(f'<li>{t}</li>' for t in tags)
+    preview = MOCKS[mock].replace(f' data-id="{mock}"', '')
+    return (f'<a class="pcard{" pcard--feat" if i == 0 else ""}" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span>'
+            f'<div class="pc-preview" aria-hidden="true">{preview}</div>'
+            f'<div class="pc-body"><div class="pc-meta"><span class="pc-cat">{cat}</span>{badge_html}</div>'
+            f'<h3 class="pc-title">{title}<span class="pc-arrow">{ARROW}</span></h3>{line_html}'
+            f'<ul class="pc-tags">{tag_html}</ul></div></a>')
+
+
+project_cards = ''.join(project_card(i, c) for i, c in enumerate(CARDS))
+
 # ---------------- HOME ----------------
 home = head(f'{NAME} | Full-stack software engineer for web and mobile apps',
             'Full-stack software engineer and frontend team lead. CRMs and web apps in React, TypeScript and Node, plus React Native mobile apps. 5+ live applications. Available for remote projects.', 'index.html')
@@ -177,38 +207,11 @@ home += f'''<section class="hero">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">{lines('Selected work')}</h2>
-      <p data-fade>Live web and mobile apps for lenders, sports facilities and online sellers.</p>
+      <p data-fade>Five projects I built and shipped. Three are live right now.</p>
     </div>
-    <div class="ledger">
-      <a class="ledger-row" href="projects.html#aimyadvance" data-mock="kanban">
-        <h3>AI My Advance CRM</h3>
-        <p class="what">A lending CRM with deal pipeline, offers, funder emails and AI suggestions in underwriting.</p>
-        <span class="tags">Next.js, TypeScript, AI</span>
-      </a>
-      <a class="ledger-row" href="projects.html#haleemabibi" data-mock="web">
-        <h3>Haleema Bibi Foundation</h3>
-        <p class="what">A full-stack, bilingual English and Urdu website for a welfare charity, built from scratch and taken live.</p>
-        <span class="tags">MERN, Vercel, SEO</span>
-      </a>
-      <a class="ledger-row" href="projects.html#playfootball" data-mock="cal">
-        <h3>Playfootball Me</h3>
-        <p class="what">Football match booking app on iOS and Android, plus a web portal for facility owners.</p>
-        <span class="tags">React Native, React, Hyperpay</span>
-      </a>
-      <a class="ledger-row" href="projects.html#rjlaws" data-mock="phone">
-        <h3>RJ Laws &amp; Sons</h3>
-        <p class="what">Mobile app live on the Play Store and App Store.</p>
-        <span class="tags">React Native</span>
-      </a>
-      <a class="ledger-row" href="projects.html#dropshipping" data-mock="table">
-        <h3>Dropshipping automation</h3>
-        <p class="what">Syncs products and orders between AliExpress and Walmart, cutting manual work.</p>
-        <span class="tags">MERN, Walmart and AliExpress APIs</span>
-      </a>
-    </div>
+    <div class="pgrid">{project_cards}</div>
     <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
   </div>
-  <div class="peek" aria-hidden="true">{MOCKS['kanban']}{MOCKS['table']}{MOCKS['cal']}{MOCKS['phone']}{MOCKS['web']}</div>
 </section>
 
 <section class="section pt-0">

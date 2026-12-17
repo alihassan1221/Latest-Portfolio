@@ -72,6 +72,16 @@
       onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true })
     });
 
+    // Project cards rise in one after another, with a slight scale.
+    const cards = $$('.pcard');
+    if (cards.length) {
+      gsap.set(cards, { opacity: 0, y: 48, scale: .97 });
+      ScrollTrigger.batch(cards, {
+        start: 'top 90%', once: true,
+        onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1.05, stagger: .12, ease: 'power4.out', clearProps: 'transform' })
+      });
+    }
+
     // Section copy that isn't in the hero
     $$('main [data-fade]').filter(el => !intro || !intro.contains(el)).forEach(el => {
       gsap.set(el, { opacity: 0, y: 16 });
@@ -95,6 +105,22 @@
     // Slow parallax on the hero copy as you leave it.
     const heroCopy = $('.hero .wrap');
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */
+  const pcards = $$('.pcard');
+  if (pcards.length) {
+    if (window.matchMedia('(hover: hover)').matches) {
+      pcards.forEach(card => card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }));
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-in', en.isIntersecting)), { threshold: .15 });
+      pcards.forEach(c => io.observe(c));
+    } else pcards.forEach(c => c.classList.add('is-in'));
   }
 
   /* ---- floating project preview on ledger rows ---- */
