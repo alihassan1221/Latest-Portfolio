@@ -285,7 +285,7 @@ body.is-leaving { opacity: 0; }
 .portrait { margin: 0; }
 .portrait img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line-strong); }
 .portrait figcaption { margin-top: .8rem; color: var(--mute); font-size: .95rem; }
-.wa-float { --glow: 37, 211, 102; position: fixed; right: clamp(1rem, 2.5vw, 1.8rem); bottom: clamp(1rem, 2.5vw, 1.8rem); z-index: 70; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .3s var(--ease), box-shadow .3s; }
+.wa-float { --glow: 37, 211, 102; position: fixed; right: clamp(1rem, 2.5vw, 1.8rem); bottom: clamp(1.8rem, 4vw, 3rem); z-index: 70; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #25d366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .3s var(--ease), box-shadow .3s; }
 .wa-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 14px 36px rgba(var(--glow), .35); }
 .wa-float:focus-visible { outline-color: #fff; }
 .wa-float::before, .wa-float::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; z-index: -1; animation: wa-ring 2.4s cubic-bezier(.2, .6, .3, 1) infinite; }
@@ -293,7 +293,7 @@ body.is-leaving { opacity: 0; }
 .wa-float { isolation: isolate; animation: wa-glow 2.4s ease-in-out infinite; }
 @keyframes wa-ring { 0% { transform: scale(1); opacity: .28; } 100% { transform: scale(1.45); opacity: 0; } }
 @keyframes wa-glow { 0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 8px rgba(var(--glow), .2); } 50% { box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 16px 2px rgba(var(--glow), .35); } }
-.wa-float.li-float { --glow: 10, 102, 194; background: #0a66c2; bottom: calc(clamp(1rem, 2.5vw, 1.8rem) + 4.6rem); }
+.wa-float.li-float { --glow: 10, 102, 194; background: #0a66c2; bottom: calc(clamp(1.8rem, 4vw, 3rem) + 4.6rem); }
 .li-float, .li-float::before, .li-float::after { animation-delay: .6s; }
 .li-float::after { animation-delay: 1.8s; }
 @media (prefers-reduced-motion: reduce) {
