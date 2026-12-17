@@ -603,6 +603,21 @@ how_cards = ''.join(
     f'<li class="how" style="{accent(c)}"><span class="how-ic">{ico(AB_ICONS[i], 20)}</span><h3>{t}</h3><p>{d}</p></li>'
     for i, c, t, d in HOW)
 
+# Animated tech orbit for the middle of the About hero (wide screens only).
+ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint')]
+ORBIT_OUTER = [('Next.js', 'pink'), ('React Native', 'blue'), ('MongoDB', 'mint'), ('Figma', 'pink'), ('AWS', 'amber')]
+
+
+def orbit_ring(items, cls):
+    step = 360 / len(items)
+    return (f'<div class="ob-ring {cls}">' + ''.join(
+        f'<span style="--a: {i * step:.0f}deg; {accent(c)}"><b><i>{t}</i></b></span>' for i, (t, c) in enumerate(items)) + '</div>')
+
+
+orbit = ('<div class="ab-orbit" aria-hidden="true"><div class="ob-glow"></div>'
+         + orbit_ring(ORBIT_OUTER, 'ob-ring--outer') + orbit_ring(ORBIT_INNER, 'ob-ring--inner')
+         + '<div class="ob-core"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>')
+
 about = head(f'About | {NAME}', 'Full-stack software engineer and frontend team lead with 3+ years of experience in React, React Native and Node. Computer Science graduate of UET.', 'about.html')
 about += nav('about.html')
 about += f'''<section class="page-head ab-hero"><div class="wrap">
@@ -618,12 +633,15 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
       </ul>
       <p class="ab-cta" data-fade><a class="btn-x btn-signal" href="contact.html">Start a project</a><a class="btn-x btn-line" href="projects.html">See my work</a></p>
     </div>
+    {orbit}
     <figure class="ab-photo" data-fade>
       <img src="assets/img/ali.jpg?v={PHOTO_V}" width="720" height="900" alt="Portrait of Ali Hassan" loading="eager">
       <figcaption><b>Ali Hassan</b><span>Software engineer</span></figcaption>
     </figure>
-    <div class="stats stats--row ab-stats">{stat_cards}</div>
   </div>
+</div></section>
+<section class="section--tight pt-0"><div class="wrap">
+  <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
