@@ -191,7 +191,7 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
-    ('aimyunderwriting', '02 · CRM', 'pink', '', 'AI My Underwriting', 'Underwriting CRM I designed in Figma and coded from scratch.', ['React', 'Vite', 'TypeScript', 'Figma'], 'dash'),
+    ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'dash'),
     ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'web'),
     ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
     ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
@@ -401,15 +401,16 @@ work += f'''<section class="page-head"><div class="wrap">
       'A CRM for a merchant cash advance lender, where every deal moves from submission to funded and AI suggestions help underwriters decide faster.',
       [('Company', 'SimpleCode AI'),
        ('My role', 'Software engineer and frontend team lead.'),
-       ('Apps', 'AI My Advance is a group of apps. I work on the funder app, which now also holds the AI My Underwriting data.'),
+       ('Apps', 'AI My Advance is a group of apps. I work on the funder app, which AI My Underwriting was merged into.'),
        ('What I built', 'Deal pipeline views, offer generation, send-to-funder flows and template-based outbound email with configurable BCC recipients. AI recommendations inside the CRM, with real-time feedback in underwriting forms and suggestion logic driven by underwriting rules and application data.'),
        ('Stack', 'Next.js, TypeScript, REST APIs, AI services')], 'kanban')}
 {case('aimyunderwriting', 'AI My Underwriting',
-      'An underwriting CRM that I took from a blank page to a finished product: I designed every screen in Figma and wrote every line of the frontend myself. I built it before moving on to AI My Advance.',
+      'An AI-powered underwriting CRM that I took from a blank page to a finished product: I designed every screen in Figma and wrote every line of the frontend myself. I built it before moving on to AI My Advance, and it was later merged into the AI My Advance funder app.',
       [('Company', 'SimpleCode AI'),
        ('My role', 'Sole designer and frontend developer.'),
-       ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch. Its data later moved into the AI My Advance funder app, but it was built and shipped as a project of its own.'),
-       ('Stack', 'React, Vite, TypeScript, Figma')], 'dash')}
+       ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch, including the screens where AI helps underwriters review deals.'),
+       ('What happened next', 'The whole project, AI features included, was merged into the AI My Advance funder app.'),
+       ('Stack', 'React, Vite, TypeScript, Figma, AI services')], 'dash')}
 {case('haleemabibi', 'Haleema Bibi Welfare Foundation',
       'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
       [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
