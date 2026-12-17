@@ -246,7 +246,7 @@ home += f'''<section class="hero">
   <div class="wrap">
     <div class="row"><div class="col-lg-9 col-xl-8">
       <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
-      <h1 aria-label="I build CRMs, web apps, mobile apps, booking systems and automations businesses run on.">{lines('I build <span class="rot" aria-hidden="true" data-words="CRMs|web apps|mobile apps|booking systems|automations"><span class="rot-w">CRMs</span></span>', 'businesses run on.')}</h1>
+      <h1>{lines('I build the <span class="rot"><span class="rot-w">systems</span></span>', 'businesses run on.')}</h1>
       <p class="lede" data-fade>Full-stack engineer shipping web and mobile apps that work from day one.</p>
       <div class="hero-actions" data-fade>
         <a class="btn-x btn-signal" href="contact.html">Start a project</a>
