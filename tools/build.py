@@ -149,11 +149,18 @@ def nav(current):
 
 FI = {
     'mail': '<path d="M3 6.5h18v11H3z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
-    'chat': '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 9 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
     'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/>',
     'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
 }
+WA_D = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
+
+
+def wa_icon(size=20):
+    """The standard WhatsApp logo, used everywhere the number appears."""
+    return f'<svg class="wa-ic" viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor" aria-hidden="true"><path d="{WA_D}"/></svg>'
+
+
 def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
@@ -169,12 +176,12 @@ def footer(with_cta=True):
         <p class="cta-lede" data-fade>Tell me what you need built. I'll come back with questions, a rough plan and a timeline.</p>
         <div class="cta-actions" data-fade>
           <a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a>
-          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{fi('chat')}Chat on WhatsApp</a>
+          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(20)}Chat on WhatsApp</a>
         </div>
       </div>
       <ul class="cta-contacts">
         <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
-        <li><span class="cc-ic">{fi('chat')}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
+        <li><span class="cc-ic cc-ic--wa">{wa_icon(20)}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
         <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
         <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
       </ul>
@@ -199,7 +206,7 @@ def footer(with_cta=True):
       </ul></div>
       <div class="sf-col"><h3>Contact</h3><ul>
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
+        <li><a class="wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{wa_icon(16)}{WHATSAPP_LABEL}</a></li>
         <li>Daska, Pakistan</li>
       </ul></div>
     </div>
@@ -210,7 +217,7 @@ def footer(with_cta=True):
   </div>
 </footer>
 <a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-<a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="{WA_D}"/></svg></a>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/bootstrap.bundle.min.js"></script>
@@ -721,7 +728,7 @@ contact += f'''<section class="page-head"><div class="wrap">
     <ul class="contact-list">
       <li><span>Email</span><a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li><span>Upwork</span><a class="link-u" href="{UPWORK}" target="_blank" rel="noopener">View profile</a></li>
-      <li><span>WhatsApp</span><a class="link-u" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></li>
+      <li><span>WhatsApp</span><a class="link-u wa-link" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(18)}{WHATSAPP_LABEL}</a></li>
       <li><span>LinkedIn</span><a class="link-u" href="{LINKEDIN}" target="_blank" rel="noopener">Connect</a></li>
       <li><span>GitHub</span><a class="link-u" href="{GITHUB}" target="_blank" rel="noopener">See code</a></li>
       <li><span>Based in</span><b class="fw-normal">Daska, Sialkot District, Pakistan (UTC+5)</b></li>

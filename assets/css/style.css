@@ -768,3 +768,8 @@ body.is-leaving { opacity: 0; }
 @media (min-width: 1100px) { .skcs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .skc { padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(var(--ac-rgb), .07), transparent 60%); }
 .skc h3 { margin: 0 0 .9rem; color: var(--ac); font-family: var(--body); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+
+/* WhatsApp: one logo, in WhatsApp green, wherever the number appears */
+.wa-ic { flex: none; color: #25d366; }
+.cta-contacts li .cc-ic.cc-ic--wa { color: #25d366; background: rgba(37, 211, 102, .1); border-color: rgba(37, 211, 102, .25); }
+.wa-link { display: inline-flex; align-items: center; gap: .45rem; }
