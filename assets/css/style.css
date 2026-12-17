@@ -600,3 +600,20 @@ body.is-leaving { opacity: 0; }
 /* Scroll cue sits in the middle so the floating buttons never cover it */
 .hero-meta .wrap { position: relative; }
 .hero-meta .scroll-cue { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); flex-direction: column-reverse; gap: .45rem; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Dashboard preview (AI My Underwriting) */
+.mk-dash { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.mk-dash .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mk-dash .tiles span { height: 34px; border-radius: 7px; background: var(--ink-3); border-left: 3px solid var(--mute); }
+.mk-dash .tiles span.s { border-color: var(--signal); } .mk-dash .tiles span.m { border-color: var(--mint); }
+.mk-dash .chart { flex: 1; min-height: 60px; display: flex; align-items: flex-end; gap: 7px; padding: 10px; border-radius: 8px; background: rgba(255, 255, 255, .03); }
+.mk-dash .chart i { flex: 1; height: var(--h); border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, rgba(255, 122, 182, .85), rgba(255, 122, 182, .25)); transform-origin: bottom; }
+.mk-dash .chart i:nth-child(2n) { background: linear-gradient(180deg, rgba(86, 214, 196, .8), rgba(86, 214, 196, .2)); }
+.pc-preview .mk-dash .chart i { animation: pc-grow 2.8s ease-in-out infinite alternate; }
+.pc-preview .mk-dash .chart i:nth-child(2) { animation-delay: -.4s; } .pc-preview .mk-dash .chart i:nth-child(3) { animation-delay: -.8s; } .pc-preview .mk-dash .chart i:nth-child(4) { animation-delay: -1.2s; } .pc-preview .mk-dash .chart i:nth-child(5) { animation-delay: -1.6s; } .pc-preview .mk-dash .chart i:nth-child(6) { animation-delay: -2s; } .pc-preview .mk-dash .chart i:nth-child(7) { animation-delay: -2.4s; }
+@keyframes pc-grow { from { transform: scaleY(.6); } to { transform: scaleY(1); } }
+.pcard:not(.is-in) .mk-dash .chart i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .pc-preview .mk-dash .chart i { animation: none; } }
+
+/* Six cards: featured + two beside it, then three across */
+@media (min-width: 992px) { .pgrid > .pcard:nth-child(n+4) { grid-column: span 4; } }

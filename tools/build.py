@@ -46,6 +46,9 @@ MOCKS = {
     'web': '<div class="mock" data-id="web"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-web">'
            '<div class="mk-hero"><em class="t"></em><em class="s"></em><em class="b"></em></div>'
            '<div class="cards"><span></span><span></span><span></span></div></div></div>',
+    'dash': '<div class="mock" data-id="dash"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-dash">'
+            '<div class="tiles"><span class="s"></span><span class="m"></span><span></span></div>'
+            '<div class="chart">' + ''.join(f'<i style="--h:{h}%"></i>' for h in (45, 70, 55, 85, 60, 92, 75)) + '</div></div></div>',
     'phone': '<div class="mock" data-id="phone"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-phone">'
              + '<div><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>' * 2 + '</div></div>',
 }
@@ -188,10 +191,11 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
-    ('haleemabibi', '02 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'web'),
-    ('playfootball', '03 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
-    ('rjlaws', '04 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
-    ('dropshipping', '05 · Automation', 'pink', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
+    ('aimyunderwriting', '02 · CRM', 'pink', '', 'AI My Underwriting', 'Underwriting CRM I designed in Figma and coded from scratch.', ['React', 'Vite', 'TypeScript', 'Figma'], 'dash'),
+    ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'web'),
+    ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
+    ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
+    ('dropshipping', '06 · Automation', 'amber', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
 ]
 ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -332,7 +336,7 @@ home += f'''<section class="hero">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">{lines('Selected work')}</h2>
-      <p data-fade>Five projects I built and shipped. Three are live right now.</p>
+      <p data-fade>Six projects I built and shipped. Three are live right now.</p>
     </div>
     <div class="pgrid">{project_cards}</div>
     <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
@@ -386,7 +390,7 @@ def case(id_, title, text, rows, mock, extra=''):
 </article>
 '''
 
-work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
+work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, AI My Underwriting, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
 work += nav('projects.html')
 work += f'''<section class="page-head"><div class="wrap">
   <h1>{lines('Live apps, on the web', 'and in the stores.')}</h1>
@@ -397,8 +401,15 @@ work += f'''<section class="page-head"><div class="wrap">
       'A CRM for a merchant cash advance lender, where every deal moves from submission to funded and AI suggestions help underwriters decide faster.',
       [('Company', 'SimpleCode AI'),
        ('My role', 'Software engineer and frontend team lead.'),
+       ('Apps', 'AI My Advance is a group of apps. I work on the funder app, which now also holds the AI My Underwriting data.'),
        ('What I built', 'Deal pipeline views, offer generation, send-to-funder flows and template-based outbound email with configurable BCC recipients. AI recommendations inside the CRM, with real-time feedback in underwriting forms and suggestion logic driven by underwriting rules and application data.'),
        ('Stack', 'Next.js, TypeScript, REST APIs, AI services')], 'kanban')}
+{case('aimyunderwriting', 'AI My Underwriting',
+      'An underwriting CRM that I took from a blank page to a finished product: I designed every screen in Figma and wrote every line of the frontend myself. I built it before moving on to AI My Advance.',
+      [('Company', 'SimpleCode AI'),
+       ('My role', 'Sole designer and frontend developer.'),
+       ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch. Its data later moved into the AI My Advance funder app, but it was built and shipped as a project of its own.'),
+       ('Stack', 'React, Vite, TypeScript, Figma')], 'dash')}
 {case('haleemabibi', 'Haleema Bibi Welfare Foundation',
       'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
       [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
@@ -446,7 +457,7 @@ sk = ''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{i}</li>" for i in items)}</u
 
 experience = [
     ('SimpleCode AI', 'Software Engineer and Frontend Team Lead', 'Sep 2025 to present, remote',
-     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code, guide teammates, and built the AI suggestion features in the AI My Advance CRM.'),
+     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code and guide teammates. I designed and built the AI My Underwriting CRM frontend from scratch, then moved on to the AI My Advance funder app, where I built the AI suggestion features.'),
     ('Focusteck', 'Software Engineer', 'Oct 2023 to Aug 2025',
      'Built 3 to 4 React Native apps, including RJ Laws &amp; Sons and Playfootball Me, and full-stack React apps including a dropshipping automation tool and an inventory management system. Implemented the Hyperpay Mobile SDK for in-app payments.'),
     ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 to Sep 2023',
