@@ -80,7 +80,7 @@ def head(title, desc, fname):
 <link rel="stylesheet" href="assets/css/style.css?v={CSS_V}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"{NAME}","jobTitle":"Full-stack software engineer","worksFor":{{"@type":"Organization","name":"SimpleCode AI"}},"alumniOf":{{"@type":"CollegeOrUniversity","name":"University of Engineering and Technology"}},"url":"{SITE}","sameAs":["{LINKEDIN}","{GITHUB}"]}}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -102,26 +102,66 @@ def nav(current):
 '''
 
 
+FI = {
+    'mail': '<path d="M3 6.5h18v11H3z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+    'chat': '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 9 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
+    'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/>',
+    'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
+}
+def fi(name):
+    return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
+
+
 def footer(with_cta=True):
-    cta = f'''<section class="cta-band section">
+    cta = f'''<section class="cta-wrap">
   <div class="wrap">
-    <h2 class="reveal">{lines('Have a system that needs building?')}</h2>
-    <a class="btn-x btn-signal" href="contact.html">Start a project</a>
-    <p class="muted mt-4 mb-0">Or write to <a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <div class="cta-card">
+      <img class="cta-mark" src="assets/img/logo.svg?v={LOGO_V}" width="48" height="48" alt="" aria-hidden="true">
+      <div class="cta-main">
+        <p class="eyebrow-x" data-fade>Let's work together</p>
+        <h2 class="reveal">{lines('Have a system that', '<em class="hl">needs building?</em>')}</h2>
+        <p class="cta-lede" data-fade>Tell me what you need built. I'll come back with questions, a rough plan and a timeline.</p>
+        <div class="cta-actions" data-fade>
+          <a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a>
+          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{fi('chat')}Chat on WhatsApp</a>
+        </div>
+      </div>
+      <ul class="cta-contacts">
+        <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
+        <li><span class="cc-ic">{fi('chat')}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
+        <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
+        <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 ''' if with_cta else ''
+    pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     return f'''{cta}</main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span data-year>2026</span> {NAME}</span>
-    <ul>
-      <li><a href="{UPWORK}" rel="noopener" target="_blank">Upwork</a></li>
-      <li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></li>
-      <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">WhatsApp</a></li>
-      <li><a href="mailto:{EMAIL}">Email</a></li>
-    </ul>
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a class="brand" href="index.html" aria-label="{NAME}, home"><img class="brand-logo" src="assets/img/logo.svg?v={LOGO_V}" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">{NAME}</span><span class="brand-tag">Software engineer</span></span></a>
+        <p>Full-stack engineer building CRMs, web apps and mobile apps for businesses.</p>
+      </div>
+      <nav class="sf-col" aria-label="Footer"><h3>Pages</h3><ul>{pages}</ul></nav>
+      <div class="sf-col"><h3>Find me on</h3><ul>
+        <li><a href="{UPWORK}" rel="noopener" target="_blank">Upwork</a></li>
+        <li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></li>
+      </ul></div>
+      <div class="sf-col"><h3>Contact</h3><ul>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
+        <li>Daska, Pakistan</li>
+      </ul></div>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> {NAME}. All rights reserved.</span>
+      <a class="sf-top-btn" href="#top">Back to top{fi('up')}</a>
+    </div>
   </div>
 </footer>
 <a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>

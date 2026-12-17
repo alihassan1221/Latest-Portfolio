@@ -127,6 +127,18 @@
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
+  /* ---- copy-to-clipboard buttons (email in the closing panel) ---- */
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-done');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+    } catch (e) {
+      window.location.href = 'mailto:' + btn.dataset.copy;
+    }
+  }));
+
   /* ---- hero frames: drift a little with the pointer, the front ones more ---- */
   const frames = $('.hero-frames');
   if (frames && !reduced && window.matchMedia('(hover: hover)').matches) {
