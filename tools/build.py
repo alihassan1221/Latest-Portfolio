@@ -46,9 +46,54 @@ MOCKS = {
     'web': '<div class="mock" data-id="web"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-web">'
            '<div class="mk-hero"><em class="t"></em><em class="s"></em><em class="b"></em></div>'
            '<div class="cards"><span></span><span></span><span></span></div></div></div>',
+    'dash': '<div class="mock" data-id="dash"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-dash">'
+            '<div class="tiles"><span class="s"></span><span class="m"></span><span></span></div>'
+            '<div class="chart">' + ''.join(f'<i style="--h:{h}%"></i>' for h in (45, 70, 55, 85, 60, 92, 75)) + '</div></div></div>',
+    'haleema': '<div class="mock mock--shot" data-id="haleema"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+               '<div class="shot"><img src="assets/img/haleema/home.webp" alt="" loading="lazy" decoding="async"></div></div>',
     'phone': '<div class="mock" data-id="phone"><div class="mock-bar"><i></i><i></i><i></i><b></b></div><div class="mk-phone">'
              + '<div><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>' * 2 + '</div></div>',
 }
+
+HALEEMA_SHOTS = [
+    ('home', 'Homepage', 'Homepage with hero slider, impact numbers and community work'),
+    ('about', 'About', 'About page with the journey timeline and SECP registration'),
+    ('services', 'Services', 'Services page listing every programme'),
+    ('gallery', 'Gallery', 'Gallery of field work with category filters'),
+    ('zakat', 'Zakat calculator', 'Zakat calculator that works out what is due'),
+    ('contact', 'Contact', 'Contact page with a working form and map'),
+]
+AIMU_SHOTS = [
+    ('dashboard', 'Dashboard', 'Dashboard with quick actions, pipeline status and monthly workload'),
+    ('applications', 'Applications', 'Underwriting applications with scores, grades, sorting and column controls'),
+    ('overview', 'Deal overview', 'Deal overview: outcome, risk score, latest AI suggestion and key factors'),
+    ('ai-suggestions', 'AI suggestions', 'AI suggestions with offer terms, notes, strengths and top risks'),
+]
+
+
+def gallery(folder, bar, shots, alt):
+    import json
+    return (
+        '<div class="hb-show">'
+        f'<div class="mock mock--shot mock--case"><div class="mock-bar"><i></i><i></i><i></i><b>{bar}</b></div>'
+        f'<div class="shot"><img src="assets/img/{folder}/{shots[0][0]}.webp" alt="{alt}" loading="lazy" decoding="async"></div></div>'
+        '<ul class="shots">' + ''.join(
+            f'<li><button type="button" class="shot-thumb" data-lb="{i}" aria-label="Open screenshot: {label}">'
+            f'<img src="assets/img/{folder}/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
+            for i, (f, label, _) in enumerate(shots)) + '</ul>'
+        '<dialog class="lb" aria-label="Screenshot viewer">'
+        '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
+        '<div class="lb-img"><img alt=""></div>'
+        '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+        '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
+        '<script type="application/json" class="lb-data">' + json.dumps([{'src': f'assets/img/{folder}/{f}.webp', 'cap': cap} for f, _, cap in shots]) + '</script>'
+        '</dialog></div>')
+
+
+MOCKS['haleema_case'] = gallery('haleema', 'haleemabibifoundation.org', HALEEMA_SHOTS, 'Haleema Bibi Welfare Foundation homepage, full page')
+MOCKS['aimu_case'] = gallery('aimyunderwriting', 'AI My Underwriting', AIMU_SHOTS, 'AI My Underwriting dashboard')
+MOCKS['aimu'] = ('<div class="mock mock--shot" data-id="aimu"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+                 '<div class="shot"><img src="assets/img/aimyunderwriting/dashboard.webp" alt="" loading="lazy" decoding="async"></div></div>')
 
 PAGES = [('index.html', 'Home', ''), ('projects.html', 'Work', 'work'), ('about.html', 'About', 'about'),
          ('services.html', 'Services', 'services'), ('contact.html', 'Contact', 'contact')]
@@ -80,7 +125,7 @@ def head(title, desc, fname):
 <link rel="stylesheet" href="assets/css/style.css?v={CSS_V}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"{NAME}","jobTitle":"Full-stack software engineer","worksFor":{{"@type":"Organization","name":"SimpleCode AI"}},"alumniOf":{{"@type":"CollegeOrUniversity","name":"University of Engineering and Technology"}},"url":"{SITE}","sameAs":["{LINKEDIN}","{GITHUB}"]}}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
@@ -102,26 +147,66 @@ def nav(current):
 '''
 
 
+FI = {
+    'mail': '<path d="M3 6.5h18v11H3z"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+    'chat': '<path d="M4 18.5 5.3 15A7.5 7.5 0 1 1 9 18.6z"/><path d="M9 10.5h6M9 13.5h4"/>',
+    'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    'in': '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M11.5 10.5V16"/>',
+    'up': '<path d="M12 19V5M6 11l6-6 6 6"/>',
+}
+def fi(name):
+    return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
+
+
 def footer(with_cta=True):
-    cta = f'''<section class="cta-band section">
+    cta = f'''<section class="cta-wrap">
   <div class="wrap">
-    <h2 class="reveal">{lines('Have a system that', 'needs building?')}</h2>
-    <a class="btn-x btn-signal" href="contact.html">Start a project</a>
-    <p class="muted mt-4 mb-0">Or write to <a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <div class="cta-card">
+      <img class="cta-mark" src="assets/img/logo.svg?v={LOGO_V}" width="48" height="48" alt="" aria-hidden="true">
+      <div class="cta-main">
+        <p class="eyebrow-x" data-fade>Let's work together</p>
+        <h2 class="reveal">{lines('Have a system that', '<em class="hl">needs building?</em>')}</h2>
+        <p class="cta-lede" data-fade>Tell me what you need built. I'll come back with questions, a rough plan and a timeline.</p>
+        <div class="cta-actions" data-fade>
+          <a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a>
+          <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{fi('chat')}Chat on WhatsApp</a>
+        </div>
+      </div>
+      <ul class="cta-contacts">
+        <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
+        <li><span class="cc-ic">{fi('chat')}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
+        <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
+        <li><span class="cc-ic">{fi('pin')}</span><span><small>Based in</small>Daska, Pakistan (UTC+5)</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 ''' if with_cta else ''
+    pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
     return f'''{cta}</main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>&copy; <span data-year>2026</span> {NAME}</span>
-    <ul>
-      <li><a href="{UPWORK}" rel="noopener" target="_blank">Upwork</a></li>
-      <li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></li>
-      <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">WhatsApp</a></li>
-      <li><a href="mailto:{EMAIL}">Email</a></li>
-    </ul>
+    <div class="sf-top">
+      <div class="sf-brand">
+        <a class="brand" href="index.html" aria-label="{NAME}, home"><img class="brand-logo" src="assets/img/logo.svg?v={LOGO_V}" width="40" height="40" alt=""><span class="brand-text"><span class="brand-name">{NAME}</span><span class="brand-tag">Software engineer</span></span></a>
+        <p>Full-stack engineer building CRMs, web apps and mobile apps for businesses.</p>
+      </div>
+      <nav class="sf-col" aria-label="Footer"><h3>Pages</h3><ul>{pages}</ul></nav>
+      <div class="sf-col"><h3>Find me on</h3><ul>
+        <li><a href="{UPWORK}" rel="noopener" target="_blank">Upwork</a></li>
+        <li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="{GITHUB}" rel="noopener" target="_blank">GitHub</a></li>
+      </ul></div>
+      <div class="sf-col"><h3>Contact</h3><ul>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li><a href="https://wa.me/{WHATSAPP_NUMBER}" rel="noopener" target="_blank">{WHATSAPP_LABEL}</a></li>
+        <li>Daska, Pakistan</li>
+      </ul></div>
+    </div>
+    <div class="sf-bottom">
+      <span>&copy; <span data-year>2026</span> {NAME}. All rights reserved.</span>
+      <a class="sf-top-btn" href="#top">Back to top{fi('up')}</a>
+    </div>
   </div>
 </footer>
 <a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
@@ -143,6 +228,100 @@ STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript',
          'Tailwind CSS', 'Material UI', 'Firebase', 'AWS', 'Stripe', 'Hyperpay', 'REST APIs', 'Figma', 'GitHub']
 marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 
+# ---------------- HOME: project cards ----------------
+# (anchor, number and category, colour, badge, title, one short line or '', tags, preview)
+CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
+CARDS = [
+    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
+    ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'aimu'),
+    ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
+    ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
+    ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
+    ('dropshipping', '06 · Automation', 'amber', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
+]
+ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def project_card(i, c):
+    anchor, cat, colour, badge, title, line, tags, mock = c
+    kind = 'ai' if badge.startswith('AI') else 'live'
+    badge_html = f'<span class="pc-badge pc-badge--{kind}">{badge}</span>' if badge else ''
+    line_html = f'<p class="pc-desc">{line}</p>' if line else ''
+    tag_html = ''.join(f'<li>{t}</li>' for t in tags)
+    preview = MOCKS[mock].replace(f' data-id="{mock}"', '')
+    return (f'<a class="pcard{" pcard--feat" if i == 0 else ""}" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span>'
+            f'<div class="pc-preview" aria-hidden="true">{preview}</div>'
+            f'<div class="pc-body"><div class="pc-meta"><span class="pc-cat">{cat}</span>{badge_html}</div>'
+            f'<h3 class="pc-title">{title}<span class="pc-arrow">{ARROW}</span></h3>{line_html}'
+            f'<ul class="pc-tags">{tag_html}</ul></div></a>')
+
+
+project_cards = ''.join(project_card(i, c) for i, c in enumerate(CARDS))
+
+# ---------------- HOME: service cards ----------------
+# Line icons; each draws itself when the card comes into view.
+ICONS = {
+    'kanban': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 4v16M15 4v16M5.5 8h1.5M11.5 8h1.5M17.5 8h1.5',
+    'calendar': 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M9 16l2 2 4-4',
+    'plug': 'M7 12l5 5-1.5 1.5a3.5 3.5 0 0 1-5-5zM17 12l-5-5 1.5-1.5a3.5 3.5 0 0 1 5 5zM3 21l2.5-2.5M18.5 5.5L21 3M10 11l-2 2M13 14l-2 2',
+    'phone': 'M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM11 4h2M12 17v.01',
+}
+# (number, colour, icon, title, one line, tags, proof project anchor, proof label)
+SERVICES = [
+    ('01', 'amber', 'kanban', 'CRMs and internal tools', 'Pipelines and reports built around your team.', ['Next.js', 'Node'], 'aimyadvance', 'See AI My Advance'),
+    ('02', 'mint', 'calendar', 'Booking and payments', 'Bookings, checkout and every record stored.', ['Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
+    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
+    ('04', 'blue', 'phone', 'iOS and Android apps', 'One codebase, live on both app stores.', ['React Native', 'Firebase'], 'rjlaws', 'See RJ Laws &amp; Sons'),
+]
+
+
+def service_card(s):
+    num, colour, icon, title, line, tags, anchor, proof = s
+    tag_html = ''.join(f'<li>{t}</li>' for t in tags)
+    svg = (f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path pathLength="1" d="{ICONS[icon]}" fill="none" '
+           f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return (f'<div class="scard" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span>'
+            f'<div class="sc-top"><span class="sc-icon">{svg}</span><span class="sc-num">{num}</span></div>'
+            f'<h3 class="sc-title">{title}</h3><p class="sc-desc">{line}</p>'
+            f'<ul class="pc-tags">{tag_html}</ul>'
+            f'<a class="sc-proof" href="projects.html#{anchor}">{proof}<span aria-hidden="true">{ARROW}</span></a></div>')
+
+
+service_cards = ''.join(service_card(s) for s in SERVICES)
+
+# ---------------- HOME: how I work, habits and stats ----------------
+CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+HABITS = ['Plan written down', 'Progress shown early', 'Honest about bad ideas']
+habit_chips = ''.join(f'<li><span class="hb-check">{CHECK}</span>{h}</li>' for h in HABITS)
+
+ICONS.update({
+    'clock': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3 2',
+    'apps': 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    'done': 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8.5 12.5l2.5 2.5 4.5-5',
+    'parallel': 'M7 20V4M4 7l3-3 3 3M17 4v16M14 17l3 3 3-3',
+})
+# (number to count to, suffix, label, colour, icon)
+STATS = [
+    (3, '+', 'Years building production software', 'amber', 'clock'),
+    (5, '+', 'Live web and mobile apps', 'mint', 'apps'),
+    (4, '', 'Client projects built and handed over', 'blue', 'done'),
+    (2, '', 'Projects led in parallel', 'pink', 'parallel'),
+]
+
+
+def stat_card(s):
+    n, suffix, label, colour, icon = s
+    svg = (f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path pathLength="1" d="{ICONS[icon]}" fill="none" '
+           f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return (f'<div class="stat" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span><span class="sc-icon">{svg}</span>'
+            f'<p class="stat-num"><span data-count="{n}">{n}</span><b>{suffix}</b></p><p class="stat-label">{label}</p></div>')
+
+
+stat_cards = ''.join(stat_card(s) for s in STATS)
+
 # ---------------- HOME ----------------
 home = head(f'{NAME} | Full-stack software engineer for web and mobile apps',
             'Full-stack software engineer and frontend team lead. CRMs and web apps in React, TypeScript and Node, plus React Native mobile apps. 5+ live applications. Available for remote projects.', 'index.html')
@@ -151,97 +330,84 @@ home += f'''<section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-canvas-holder" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
-    <div class="row"><div class="col-lg-7">
-      <h1>{lines('I build the', 'systems', 'businesses', 'run on.')}</h1>
-      <p class="lede" data-fade>I'm {NAME}, a full-stack software engineer and frontend team lead. I build CRMs and web apps in React, TypeScript and Node, and mobile apps in React Native, from an AI-assisted lending CRM to booking apps live on the App Store and Play Store.</p>
+    <div class="row"><div class="col-lg-9 col-xl-7">
+      <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
+      <h1>{lines('I build the <span class="rot"><span class="rot-w">systems</span></span>', 'businesses run on.')}</h1>
+      <p class="lede" data-fade>Full-stack engineer shipping web and mobile apps that work from day one.</p>
       <div class="hero-actions" data-fade>
         <a class="btn-x btn-signal" href="contact.html">Start a project</a>
         <a class="btn-x btn-line" href="projects.html">See the work</a>
       </div>
+      <div class="hero-trust" data-fade>
+        <ul class="ht-stats">
+          <li><b><span data-count="3">3</span><i>+</i></b>years</li>
+          <li><b><span data-count="5">5</span><i>+</i></b>live apps</li>
+          <li><b><span data-count="4">4</span></b>clients</li>
+        </ul>
+        <p class="ht-with"><span>Worked with</span><strong>SimpleCode AI</strong><strong>Focusteck</strong><strong>SeeBiz</strong></p>
+      </div>
     </div></div>
+    <div class="hero-frames" aria-hidden="true">
+      <div class="hf hf-crm"><div class="hf-in">
+        <div class="hf-bar"><i></i><i></i><i></i><span>AI My Advance</span><b>CRM</b></div>
+        <div class="hf-body mk-kanban"><div><em class="s"></em><em></em><em class="m"></em></div><div><em class="m"></em><em class="s"></em></div><div><em></em><em class="m"></em><em></em></div><div><em class="s"></em></div></div>
+      </div></div>
+      <div class="hf hf-web"><div class="hf-in">
+        <div class="hf-bar"><i></i><i></i><i></i><span>Haleema Bibi Foundation</span></div>
+        <div class="hf-body shot"><img src="assets/img/haleema/home.webp" alt="" decoding="async"></div>
+      </div></div>
+      <div class="hf hf-phone"><div class="hf-in">
+        <div class="hf-notch"></div>
+        <div class="hf-body"><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>
+        <span class="hf-cap">Playfootball Me<small>iOS &amp; Android · Hyperpay</small></span>
+      </div></div>
+    </div>
   </div>
   <div class="hero-meta" data-fade>
     <div class="wrap">
-      <span class="status"><i></i>Open to new projects</span>
       <span>Working remotely from Daska, Pakistan (UTC+5)</span>
       <span class="scroll-cue"><b></b>Scroll</span>
     </div>
   </div>
+  <div class="marquee marquee--hero" aria-label="Technologies I work with">
+    <div class="marquee-track">{marquee_set}{marquee_set}</div>
+  </div>
 </section>
-
-<div class="marquee" aria-label="Technologies I work with">
-  <div class="marquee-track">{marquee_set}{marquee_set}</div>
-</div>
 
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">{lines('Selected work')}</h2>
-      <p data-fade>Live web and mobile apps for lenders, sports facilities and online sellers.</p>
+      <p data-fade>Six projects I built and shipped. Three are live right now.</p>
     </div>
-    <div class="ledger">
-      <a class="ledger-row" href="projects.html#aimyadvance" data-mock="kanban">
-        <h3>AI My Advance CRM</h3>
-        <p class="what">A lending CRM with deal pipeline, offers, funder emails and AI suggestions in underwriting.</p>
-        <span class="tags">Next.js, TypeScript, AI</span>
-      </a>
-      <a class="ledger-row" href="projects.html#haleemabibi" data-mock="web">
-        <h3>Haleema Bibi Foundation</h3>
-        <p class="what">A full-stack, bilingual English and Urdu website for a welfare charity, built from scratch and taken live.</p>
-        <span class="tags">MERN, Vercel, SEO</span>
-      </a>
-      <a class="ledger-row" href="projects.html#playfootball" data-mock="cal">
-        <h3>Playfootball Me</h3>
-        <p class="what">Football match booking app on iOS and Android, plus a web portal for facility owners.</p>
-        <span class="tags">React Native, React, Hyperpay</span>
-      </a>
-      <a class="ledger-row" href="projects.html#rjlaws" data-mock="phone">
-        <h3>RJ Laws &amp; Sons</h3>
-        <p class="what">Mobile app live on the Play Store and App Store.</p>
-        <span class="tags">React Native</span>
-      </a>
-      <a class="ledger-row" href="projects.html#dropshipping" data-mock="table">
-        <h3>Dropshipping automation</h3>
-        <p class="what">Syncs products and orders between AliExpress and Walmart, cutting manual work.</p>
-        <span class="tags">MERN, Walmart and AliExpress APIs</span>
-      </a>
-    </div>
+    <div class="pgrid">{project_cards}</div>
     <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
   </div>
-  <div class="peek" aria-hidden="true">{MOCKS['kanban']}{MOCKS['table']}{MOCKS['cal']}{MOCKS['phone']}{MOCKS['web']}</div>
 </section>
 
 <section class="section pt-0">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="reveal">{lines('What I can take', 'off your plate')}</h2>
-      <p data-fade>Four kinds of work I do well. If your project sits between two of them, that is usually fine.</p>
+      <h2 class="reveal">{lines('What I can build for you')}</h2>
+      <p data-fade>Four things I do best.</p>
     </div>
-    <ul class="rows">
-      <li><h3>Custom CRMs and internal tools</h3><p>Pipelines, records, roles and reporting shaped around how your team works, with AI features where they help.</p><span class="tags">Next.js, React, TypeScript, Node</span></li>
-      <li><h3>Booking and payment systems</h3><p>Availability, bookings, checkout and confirmations, with every record stored.</p><span class="tags">React, Node, Stripe, Hyperpay</span></li>
-      <li><h3>API integrations and automation</h3><p>Connect lending workflows, marketplaces and AI services so manual work disappears.</p><span class="tags">Node, Express, REST APIs</span></li>
-      <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase, shipped to both stores, with payments and releases handled.</p><span class="tags">React Native, Firebase, Hyperpay</span></li>
-    </ul>
+    <div class="sgrid">{service_cards}</div>
     <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
   </div>
 </section>
 
 <section class="section pt-0">
   <div class="wrap">
-    <div class="rule mb-5"></div>
-    <div class="row g-5 align-items-start">
-      <div class="col-lg-6"><h2 class="reveal">{lines('Clear scope.', 'Working software', 'at every milestone.')}</h2></div>
-      <div class="col-lg-5 offset-lg-1">
-        <p data-fade>At SimpleCode AI I lead the frontend and run two projects in parallel, working with backend developers and stakeholders to keep delivery on schedule. I bring the same habits to client projects: I write the plan down, show progress early, and say so when something is a bad idea.</p>
-        <div class="facts mt-4" data-fade>
-          <div><strong>3+</strong><span>years building production software</span></div>
-          <div><strong>5+</strong><span>live web and mobile apps</span></div>
-          <div><strong>4</strong><span>client projects built and handed over</span></div>
-          <div><strong>2</strong><span>projects led in parallel</span></div>
-        </div>
-        <p data-fade><a class="link-u" href="about.html">More about me</a></p>
+    <div class="proof">
+      <div class="proof-head">
+        <h2 class="reveal">{lines('Clear scope. <em class="hl">Working software</em> at every milestone.')}</h2>
+        <p class="proof-lede" data-fade>I lead the frontend at SimpleCode AI. Your project gets the same habits:</p>
       </div>
+      <div class="proof-copy">
+        <ul class="habits">{habit_chips}</ul>
+        <a class="btn-x btn-line proof-cta" href="about.html">More about me<span aria-hidden="true">{ARROW}</span></a>
+      </div>
+      <div class="stats">{stat_cards}</div>
     </div>
   </div>
 </section>
@@ -266,7 +432,7 @@ def case(id_, title, text, rows, mock, extra=''):
 </article>
 '''
 
-work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
+work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, AI My Underwriting, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
 work += nav('projects.html')
 work += f'''<section class="page-head"><div class="wrap">
   <h1>{lines('Live apps, on the web', 'and in the stores.')}</h1>
@@ -277,21 +443,31 @@ work += f'''<section class="page-head"><div class="wrap">
       'A CRM for a merchant cash advance lender, where every deal moves from submission to funded and AI suggestions help underwriters decide faster.',
       [('Company', 'SimpleCode AI'),
        ('My role', 'Software engineer and frontend team lead.'),
+       ('Apps', 'AI My Advance is a group of apps. I work on the funder app, which AI My Underwriting was merged into.'),
        ('What I built', 'Deal pipeline views, offer generation, send-to-funder flows and template-based outbound email with configurable BCC recipients. AI recommendations inside the CRM, with real-time feedback in underwriting forms and suggestion logic driven by underwriting rules and application data.'),
        ('Stack', 'Next.js, TypeScript, REST APIs, AI services')], 'kanban')}
+{case('aimyunderwriting', 'AI My Underwriting',
+      'An AI-powered underwriting CRM that I took from a blank page to a finished product: I designed every screen in Figma and wrote every line of the frontend myself. I built it before moving on to AI My Advance, and it was later merged into the AI My Advance funder app.',
+      [('Company', 'SimpleCode AI'),
+       ('My role', 'Sole designer and frontend developer.'),
+       ('What I built', 'The full Figma design, then the complete frontend in React and TypeScript, built from scratch, including the screens where AI helps underwriters review deals.'),
+       ('What happened next', 'The whole project, AI features included, was merged into the AI My Advance funder app.'),
+       ('Stack', 'React, Vite, TypeScript, Figma, AI services')], 'aimu_case')}
 {case('haleemabibi', 'Haleema Bibi Welfare Foundation',
       'The website of an SECP-licensed welfare charity in Pakistan that provides food, education support and emergency relief to families in need.',
       [('Client', 'Haleema Bibi Welfare Foundation, freelance project'),
        ('My role', 'Everything, from scratch: design, coding, domain purchase, deployment, SEO and ongoing maintenance.'),
        ('What I built', 'A fast, bilingual English and Urdu site with home, about, team, services, gallery, zakat, donate, contact, FAQ and policy pages, plus a photo slider and video gallery. Behind it, a Node.js and Express backend with a MongoDB database.'),
        ('SEO', 'Google-ready structured data, sitemap, robots.txt, canonical URLs and social share previews.'),
-       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'web',
+       ('Stack', 'React, Vite, Node.js, Express.js, MongoDB, Vercel, GitHub')], 'haleema_case',
       '<p class="store-links"><a class="btn-x btn-line" href="https://www.haleemabibifoundation.org" target="_blank" rel="noopener">Visit the live site</a></p>')}
 {case('playfootball', 'Playfootball Me',
-      'A football match booking app with multiple releases on iOS and Android, plus a web portal where facility owners manage bookings, availability and payments.',
+      'A football match booking app built in React Native and live on iOS and Android, with in-app payments through Hyperpay, plus a web portal where facility owners manage bookings, availability and payments.',
       [('Company', 'Focusteck'),
+       ('Platforms', 'iOS and Android from one React Native codebase, with several releases on each store'),
        ('What I built', 'The React Native app, the React.js owner portal, and secure in-app payments with the Hyperpay Mobile SDK.'),
-       ('Stack', 'React Native, React, AWS, Hyperpay, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
+       ('Payments', 'Hyperpay Mobile SDK for card payments inside the app'),
+       ('Stack', 'React Native (iOS and Android), React, Hyperpay, AWS, Strapi')], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS))}
 {case('rjlaws', 'RJ Laws &amp; Sons',
       'A mobile app built with React Native and published on both the Play Store and the App Store.',
       [('Company', 'Focusteck'),
@@ -324,7 +500,7 @@ sk = ''.join(f'<div><h3>{h}</h3><ul>{"".join(f"<li>{i}</li>" for i in items)}</u
 
 experience = [
     ('SimpleCode AI', 'Software Engineer and Frontend Team Lead', 'Sep 2025 to present, remote',
-     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code, guide teammates, and built the AI suggestion features in the AI My Advance CRM.'),
+     'Underwriting and accounting software (formerly K9 Bookkeeping). I lead the frontend for one project, manage two projects in parallel, review code and guide teammates. I designed and built the AI My Underwriting CRM frontend from scratch, then moved on to the AI My Advance funder app, where I built the AI suggestion features.'),
     ('Focusteck', 'Software Engineer', 'Oct 2023 to Aug 2025',
      'Built 3 to 4 React Native apps, including RJ Laws &amp; Sons and Playfootball Me, and full-stack React apps including a dropshipping automation tool and an inventory management system. Implemented the Hyperpay Mobile SDK for in-app payments.'),
     ('SeeBiz', 'Software Engineer Trainee', 'Jul 2023 to Sep 2023',

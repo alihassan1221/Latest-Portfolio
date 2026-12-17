@@ -72,6 +72,36 @@
       onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true })
     });
 
+    // Project cards rise in one after another, with a slight scale.
+    // Numbers count up from 0 the first time they come into view.
+    $$('[data-count]').forEach(el => {
+      const end = +el.dataset.count, o = { v: 0 };
+      el.textContent = '0';
+      ScrollTrigger.create({
+        trigger: el, start: 'top 92%', once: true,
+        onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', delay: el.closest('.hero') ? 1.3 : .25, onUpdate: () => (el.textContent = Math.round(o.v)) })
+      });
+    });
+
+    // Habit chips pop in one after another.
+    const habits = $$('.habits li');
+    if (habits.length) {
+      gsap.set(habits, { opacity: 0, y: 14, scale: .94 });
+      ScrollTrigger.create({
+        trigger: '.habits', start: 'top 92%', once: true,
+        onEnter: () => gsap.to(habits, { opacity: 1, y: 0, scale: 1, duration: .7, stagger: .12, ease: 'back.out(1.6)' })
+      });
+    }
+
+    const cards = $$('.pcard, .scard, .stat');
+    if (cards.length) {
+      gsap.set(cards, { opacity: 0, y: 48, scale: .97 });
+      ScrollTrigger.batch(cards, {
+        start: 'top 90%', once: true,
+        onEnter: batch => gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 1.05, stagger: .12, ease: 'power4.out', clearProps: 'transform' })
+      });
+    }
+
     // Section copy that isn't in the hero
     $$('main [data-fade]').filter(el => !intro || !intro.contains(el)).forEach(el => {
       gsap.set(el, { opacity: 0, y: 16 });
@@ -95,6 +125,73 @@
     // Slow parallax on the hero copy as you leave it.
     const heroCopy = $('.hero .wrap');
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---- copy-to-clipboard buttons (email in the closing panel) ---- */
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-done');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+    } catch (e) {
+      window.location.href = 'mailto:' + btn.dataset.copy;
+    }
+  }));
+
+  /* ---- auto-scroll speed: tall full-page captures 15s, shorter screens 11s ---- */
+  $$('.shot img').forEach(img => {
+    const set = () => { if (img.naturalHeight / img.naturalWidth > 1.5) img.style.setProperty('--dur', '15s'); };
+    img.complete && img.naturalWidth ? set() : img.addEventListener('load', set, { once: true });
+  });
+
+  /* ---- screenshot lightbox (Work page gallery) ---- */
+  $$('.hb-show').forEach(show => {
+    const lb = $('.lb', show);
+    const data = JSON.parse($('.lb-data', lb).textContent);
+    const img = $('.lb-img img', lb), cap = $('.lb-cap', lb), count = $('.lb-count', lb), box = $('.lb-img', lb);
+    let i = 0;
+    const go = n => {
+      i = (n + data.length) % data.length;
+      img.src = data[i].src; img.alt = data[i].cap;
+      cap.textContent = data[i].cap; count.textContent = (i + 1) + ' / ' + data.length;
+      box.scrollTop = 0;
+    };
+    $$('.shot-thumb', show).forEach(b => b.addEventListener('click', () => { go(+b.dataset.lb); lb.showModal(); }));
+    $('.mock--case', show).addEventListener('click', () => { go(0); lb.showModal(); });
+    $('.lb-prev', lb).addEventListener('click', () => go(i - 1));
+    $('.lb-next', lb).addEventListener('click', () => go(i + 1));
+    $('.lb-close', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); if (e.key === 'ArrowRight') go(i + 1); });
+  });
+
+  /* ---- hero frames: drift a little with the pointer, the front ones more ---- */
+  const frames = $('.hero-frames');
+  if (frames && !reduced && window.matchMedia('(hover: hover)').matches) {
+    const hero = $('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      frames.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      frames.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => { frames.style.setProperty('--px', 0); frames.style.setProperty('--py', 0); });
+  }
+
+  /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */
+  const pcards = $$('.pcard, .scard, .stat, .proof');
+  if (pcards.length) {
+    if (window.matchMedia('(hover: hover)').matches) {
+      pcards.forEach(card => card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }));
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-in', en.isIntersecting)), { threshold: .15 });
+      pcards.forEach(c => io.observe(c));
+    } else pcards.forEach(c => c.classList.add('is-in'));
   }
 
   /* ---- floating project preview on ledger rows ---- */
