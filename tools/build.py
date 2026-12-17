@@ -105,7 +105,7 @@ def nav(current):
 def footer(with_cta=True):
     cta = f'''<section class="cta-band section">
   <div class="wrap">
-    <h2 class="reveal">{lines('Have a system that', 'needs building?')}</h2>
+    <h2 class="reveal">{lines('Have a system that needs building?')}</h2>
     <a class="btn-x btn-signal" href="contact.html">Start a project</a>
     <p class="muted mt-4 mb-0">Or write to <a class="link-u" href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
@@ -280,7 +280,7 @@ home += f'''<section class="hero">
 <section class="section pt-0">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="reveal">{lines('What I can', 'build for you')}</h2>
+      <h2 class="reveal">{lines('What I can build for you')}</h2>
       <p data-fade>Four things I do best.</p>
     </div>
     <div class="sgrid">{service_cards}</div>
@@ -291,9 +291,11 @@ home += f'''<section class="hero">
 <section class="section pt-0">
   <div class="wrap">
     <div class="proof">
-      <div class="proof-copy">
-        <h2 class="reveal">{lines('Clear scope.', '<em class="hl">Working software</em>', 'at every milestone.')}</h2>
+      <div class="proof-head">
+        <h2 class="reveal">{lines('Clear scope. <em class="hl">Working software</em> at every milestone.')}</h2>
         <p class="proof-lede" data-fade>I lead the frontend at SimpleCode AI. Your project gets the same habits:</p>
+      </div>
+      <div class="proof-copy">
         <ul class="habits">{habit_chips}</ul>
         <a class="btn-x btn-line proof-cta" href="about.html">More about me<span aria-hidden="true">{ARROW}</span></a>
       </div>
