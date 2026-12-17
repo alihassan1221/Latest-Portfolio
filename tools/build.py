@@ -239,7 +239,7 @@ def write(fname, html):
     (OUT / fname).write_text(html, encoding='utf-8')
 
 
-STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript', 'Node.js', 'Express', 'Redux', 'TanStack', 'MongoDB', 'PostgreSQL',
+STACK = ['React', 'Next.js', 'TypeScript', 'Vite', 'React Native', 'JavaScript', 'Node.js', 'Express.js', 'Redux', 'TanStack', 'MongoDB', 'PostgreSQL',
          'Tailwind CSS', 'Material UI', 'Firebase', 'AWS', 'Stripe', 'Hyperpay', 'REST APIs', 'Figma', 'GitHub']
 marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 
@@ -286,7 +286,7 @@ ICONS = {
 SERVICES = [
     ('01', 'amber', 'kanban', 'CRMs and internal tools', 'Pipelines and reports built around your team.', ['Next.js', 'Node'], 'aimyadvance', 'See AI My Advance'),
     ('02', 'mint', 'calendar', 'Booking and payments', 'Bookings, checkout and every record stored.', ['Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
-    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
+    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express.js', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
     ('04', 'blue', 'phone', 'iOS and Android apps', 'One codebase, live on both app stores.', ['React Native', 'Firebase'], 'rjlaws', 'See RJ Laws &amp; Sons'),
 ]
 
@@ -464,7 +464,7 @@ WORK = [
      [('Client', 'Freelance'), ('Role', 'Everything, end to end'), ('Languages', 'English &amp; Urdu')],
      ['Design, build, domain, hosting and SEO',
       'Zakat calculator, gallery, donate and 10+ pages',
-      'Node.js, Express and MongoDB backend'],
+      'Node.js, Express.js and MongoDB backend'],
      ['React', 'Vite', 'Node.js', 'MongoDB', 'Vercel'], 'haleema_case',
      [('https://www.haleemabibifoundation.org', 'Visit the live site')]),
     ('playfootball', '04', 'Mobile · Booking', 'blue', 'Live', 'Playfootball Me',
@@ -699,7 +699,7 @@ SV = [
     ('02', 'mint', 'calendar', 'Booking &amp; payments', 'Customers book and pay in the app. You run it all from one portal.',
      ['React Native', 'Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
     ('03', 'pink', 'plug', 'APIs &amp; automation', 'Connect your tools so orders, products and data sync on their own.',
-     ['Node.js', 'Express', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
+     ['Node.js', 'Express.js', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
     ('04', 'blue', 'phone', 'iOS &amp; Android apps', 'One React Native codebase, released to both app stores for you.',
      ['React Native', 'Firebase', 'Xcode'], 'rjlaws', 'See RJ Laws &amp; Sons'),
     ('05', 'mint', 'web', 'Websites &amp; landing pages', 'Fast, responsive pages built pixel-perfect from your designs.',
