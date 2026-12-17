@@ -793,3 +793,48 @@ body.is-leaving { opacity: 0; }
 .wa-ic { flex: none; color: #25d366; }
 .cta-contacts li .cc-ic.cc-ic--wa { color: #25d366; background: rgba(37, 211, 102, .1); border-color: rgba(37, 211, 102, .25); }
 .wa-link { display: inline-flex; align-items: center; gap: .45rem; }
+
+/* ---------------- Services page ---------------- */
+.sv-promises { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; margin: 1.8rem 0 0; padding: 0; }
+.sv-promises li { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem .5rem .75rem; border: 1px solid rgba(var(--ac-rgb), .3); border-radius: 99px; background: rgba(var(--ac-rgb), .07); color: var(--text); font-size: .9rem; font-weight: 500; }
+.sv-promises svg { color: var(--ac); }
+
+.svs { display: grid; gap: 1.1rem; }
+@media (min-width: 768px) { .svs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .svs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sv { position: relative; display: flex; flex-direction: column; gap: .8rem; padding: 1.6rem; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: radial-gradient(120% 80% at 0% 0%, rgba(var(--ac-rgb), .1), transparent 55%), rgba(255, 255, 255, .015); transition: border-color .3s, transform .3s var(--ease); }
+.sv::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--ac), transparent 70%); }
+.sv:hover { border-color: rgba(var(--ac-rgb), .4); transform: translateY(-4px); }
+.sv-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .3rem; }
+.sv-num { color: rgba(var(--ac-rgb), .55); font: 700 1.6rem/1 var(--display); letter-spacing: -.03em; }
+.sv h2 { margin: 0; color: #fff; font-size: clamp(1.35rem, 1.8vw, 1.6rem); }
+.sv p { margin: 0; color: #b9c2d9; font-size: .97rem; }
+.sv .wk-stack { margin-top: .2rem; }
+.sv-proof { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--ac); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.sv-proof svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.sv-proof:hover { color: var(--ac); }
+.sv-proof:hover svg { transform: translateX(4px); }
+.sv-proof--none { color: var(--mute); font-weight: 500; }
+
+.process { position: relative; display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 768px) { .process { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) {
+  .process { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+  .process::before { content: ""; position: absolute; left: 1.75rem; right: calc((100% - 4.2rem) / 4 - 1.75rem); top: 1.75rem; height: 2px; background: linear-gradient(90deg, rgb(255, 181, 71), rgb(86, 214, 196), rgb(122, 162, 255), rgb(255, 122, 182)); opacity: .45; }
+}
+.process li { position: relative; padding: 0 0 .4rem; }
+.pr-num { position: relative; z-index: 1; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-bottom: 1.1rem; border: 2px solid var(--ac); border-radius: 50%; background: var(--ink); color: var(--ac); font: 700 1.25rem/1 var(--display); box-shadow: 0 0 0 6px rgba(var(--ac-rgb), .1); }
+.process h3 { margin: 0 0 .4rem; color: #fff; font-size: 1.3rem; }
+.process p { max-width: 30ch; margin: 0; color: #b9c2d9; font-size: .95rem; }
+
+.faq-grid { display: grid; gap: 2rem; }
+@media (min-width: 992px) { .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; align-items: start; } .faq-side { position: sticky; top: 7rem; } }
+.faq-ask { padding: 1.5rem; border: 1px solid rgba(37, 211, 102, .25); border-radius: 20px; background: linear-gradient(160deg, rgba(37, 211, 102, .08), rgba(255, 255, 255, .01) 60%); }
+.faq-ask h3 { margin: 0 0 .4rem; color: #fff; font-size: 1.15rem; }
+.faq-ask p { margin: 0 0 1.1rem; color: #b9c2d9; font-size: .95rem; }
+.faq-ask .btn-x { display: inline-flex; align-items: center; gap: .5rem; }
+.faq-list { display: grid; gap: .7rem; }
+.faq-list .accordion-item, .faq-list .accordion-item:first-child { overflow: hidden; border: 1px solid var(--line); border-radius: 16px !important; background: rgba(255, 255, 255, .02); transition: border-color .3s; }
+.faq-list .accordion-item:has(.accordion-button:not(.collapsed)) { border-color: rgba(255, 181, 71, .4); background: rgba(255, 181, 71, .04); }
+.faq-list .accordion-button { padding: 1.15rem 1.3rem; font-size: 1.1rem; border-radius: 16px !important; }
+.faq-list .accordion-body { padding: 0 1.3rem 1.3rem; color: #b9c2d9; }

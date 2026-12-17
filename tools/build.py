@@ -673,42 +673,93 @@ about += footer()
 write('about.html', about)
 
 # ---------------- SERVICES ----------------
-faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Ongoing or open-ended work is hourly. Either way you get the number before I start.'),
-       ('What do you need from me to start?', 'A short description of what the system should do, who will use it, and any examples you like. If you have a domain, brand files or an existing site, send those too.'),
-       ('Can you work on an existing codebase?', 'Yes. I start by reading it and telling you what I find, then agree what to change before touching anything.'),
-       ('When can we talk?', 'I work remotely from Daska, Pakistan (UTC+5). Most updates are written, and I schedule calls at times that suit your timezone.'),
-       ('Who owns the code?', 'You own what you pay for. You get the repository, deployment details and a short handover guide.')]
+SV_ICONS = {
+    'kanban': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 4v16M15 4v16',
+    'calendar': 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M9 16l2 2 4-4',
+    'plug': 'M7 12l5 5-1.5 1.5a3.5 3.5 0 0 1-5-5zM17 12l-5-5 1.5-1.5a3.5 3.5 0 0 1 5 5zM3 21l2.5-2.5M18.5 5.5L21 3M10 11l-2 2M13 14l-2 2',
+    'phone': 'M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM11 4h2M12 17v.01',
+    'web': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M6.5 6.5h.01M9 6.5h.01M8 13h8M8 16h5',
+    'cloud': 'M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5zM12 11.5v5M9.6 13.8L12 11.5l2.4 2.3',
+    'tag': 'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',
+    'link': 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
+    'key': 'M14 10a4 4 0 1 0-3.5 3.97L9 15.5V18h2.5v2.5H14l.5-.5v-2.5l1.6-1.6A4 4 0 0 0 14 10zM15.5 8.5h.01',
+}
+
+# (number, colour, icon, title, one line, stack, proof anchor, proof label)
+SV = [
+    ('01', 'amber', 'kanban', 'CRMs &amp; web apps', 'Pipelines, records, roles and reports shaped around your team, with AI where it helps.',
+     ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL'], 'aimyadvance', 'See AI My Advance'),
+    ('02', 'mint', 'calendar', 'Booking &amp; payments', 'Customers book and pay in the app. You run it all from one portal.',
+     ['React Native', 'Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
+    ('03', 'pink', 'plug', 'APIs &amp; automation', 'Connect your tools so orders, products and data sync on their own.',
+     ['Node.js', 'Express', 'REST APIs', 'AWS'], 'dropshipping', 'See the dropshipping tool'),
+    ('04', 'blue', 'phone', 'iOS &amp; Android apps', 'One React Native codebase, released to both app stores for you.',
+     ['React Native', 'Firebase', 'Xcode'], 'rjlaws', 'See RJ Laws &amp; Sons'),
+    ('05', 'mint', 'web', 'Websites &amp; landing pages', 'Fast, responsive pages built pixel-perfect from your designs.',
+     ['Figma', 'Next.js', 'Tailwind CSS'], 'haleemabibi', 'See Haleema Bibi Foundation'),
+    ('06', 'amber', 'cloud', 'Deployment &amp; going live', 'Hosting, domain, SSL and an end-to-end test once it is live.',
+     ['AWS', 'Firebase', 'Google Cloud'], '', ''),
+]
+
+PROMISES = [('tag', 'amber', 'Fixed price per milestone'), ('link', 'mint', 'Staging link at every step'), ('key', 'blue', 'You own the code')]
+
+STEPS = [('amber', 'Brief', 'A call and a one-page scope: what it does and what done looks like.'),
+         ('mint', 'Plan', 'Milestones, a price for each and a delivery date, agreed up front.'),
+         ('blue', 'Build', 'A staging link at every milestone, so changes stay cheap.'),
+         ('pink', 'Launch', 'I deploy, test the full flow and hand over a short guide.')]
+
+faq = [('How do you price a project?', 'Defined scope is a fixed price, split into milestones you approve one at a time. Open-ended work is hourly. Either way you get the number before I start.'),
+       ('What do you need from me to start?', 'A short description of what it should do, who will use it, and any examples you like. Send a domain, brand files or an existing site if you have them.'),
+       ('Can you work on an existing codebase?', 'Yes. I read it first, tell you what I find, and agree what to change before touching anything.'),
+       ('When can we talk?', 'I work remotely from Pakistan (UTC+5). Most updates are written, and I schedule calls at times that suit your timezone.'),
+       ('Who owns the code?', 'You own what you pay for: the repository, deployment details and a short handover guide.')]
 acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
 <div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
 
+
+def sv_card(s):
+    num, colour, icon, title, line, stack, anchor, label = s
+    proof = (f'<a class="sv-proof" href="projects.html#{anchor}">{label}{ARROW}</a>' if anchor
+             else '<span class="sv-proof sv-proof--none">Included with every build</span>')
+    return f'''<article class="sv" style="{accent(colour)}">
+  <div class="sv-top"><span class="how-ic">{ico(SV_ICONS[icon], 22)}</span><span class="sv-num">{num}</span></div>
+  <h2>{title}</h2>
+  <p>{line}</p>
+  <ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>
+  {proof}
+</article>'''
+
+
+promise_chips = ''.join(f'<li style="{accent(c)}">{ico(SV_ICONS[i], 16)}{t}</li>' for i, c, t in PROMISES)
+step_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><h3>{t}</h3><p>{d}</p></li>'
+                     for n, (c, t, d) in enumerate(STEPS, 1))
+
 services = head(f'Services | {NAME}', 'Custom CRMs and web apps, booking and payment systems, API integrations and mobile apps for iOS and Android. How I price and run projects.', 'services.html')
 services += nav('services.html')
-services += f'''<section class="page-head"><div class="wrap">
+services += f'''<section class="page-head page-head--work"><div class="wrap">
   <h1>{lines('What I build,', 'and how.')}</h1>
   <p class="lede" data-fade>Software for small teams and growing businesses, delivered in milestones you can see.</p>
+  <ul class="sv-promises" data-fade>{promise_chips}</ul>
 </div></section>
-<section class="section--tight"><div class="wrap">
-  <ul class="rows">
-    <li><h3>Custom CRMs and web apps</h3><p>Pipelines, records, workflows, roles and reporting shaped around how your team works, including AI-assisted features where they help.</p><span class="tags">React, TypeScript, Vite, Redux, TanStack, Node, MongoDB, PostgreSQL</span></li>
-    <li><h3>Booking and payment systems</h3><p>Customers book and pay in the app. You manage bookings, availability and payments from a web portal.</p><span class="tags">React, React Native, Stripe, Hyperpay</span></li>
-    <li><h3>API integrations and automation</h3><p>Connect marketplaces, AI services and your backend so orders, products and data sync without manual work.</p><span class="tags">Node, Express, REST APIs, AWS</span></li>
-    <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase for both platforms, with in-app payments, and releases to the Play Store and App Store handled for you.</p><span class="tags">React Native, Firebase, Hyperpay, Xcode, Android Studio</span></li>
-    <li><h3>Websites and landing pages</h3><p>Pixel-perfect, responsive pages built from your designs, fast and easy to edit later.</p><span class="tags">Figma, Next.js, HTML, CSS, Tailwind CSS</span></li>
-    <li><h3>Deployment and going live</h3><p>I put your web application live: hosting, environment setup, domain and SSL, and a full end-to-end test once it is up.</p><span class="tags">AWS, Firebase, Google Cloud</span></li>
-  </ul>
+<section class="pb-5"><div class="wrap">
+  <div class="svs">{''.join(sv_card(s) for s in SV)}</div>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How a project runs')}</h2><p data-fade>Four steps, in this order.</p></div>
-  <ol class="steps">
-    <li><h3>Brief</h3><p>A call and a one-page written scope: what it does, who uses it, what done looks like.</p></li>
-    <li><h3>Plan</h3><p>Milestones, a price for each and a delivery date, agreed before work starts.</p></li>
-    <li><h3>Build</h3><p>You get a staging link at every milestone, so changes happen while they are cheap.</p></li>
-    <li><h3>Launch</h3><p>I deploy, test the full flow end to end and hand over a short guide so you can run it.</p></li>
-  </ol>
+  <ol class="process">{step_items}</ol>
 </div></section>
 <section class="section pt-0"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p data-fade></p></div>
-  <div class="accordion" id="faq">{acc}</div>
+  <div class="faq-grid">
+    <div class="faq-side">
+      <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p></p></div>
+      <div class="faq-ask">
+        <h3>Still wondering about something?</h3>
+        <p>Send me a message and I will answer it directly.</p>
+        <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(20)}Ask on WhatsApp</a>
+      </div>
+    </div>
+    <div class="accordion faq-list" id="faq">{acc}</div>
+  </div>
 </div></section>
 '''
 services += footer()
