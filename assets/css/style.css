@@ -475,3 +475,12 @@ body.is-leaving { opacity: 0; }
 .ht-with strong { color: #dfe4f2; font-weight: 600; font-size: .98rem; }
 .ht-with strong + strong::before { content: "·"; color: var(--line-strong); margin-right: .9rem; }
 @media (max-width: 575px) { .ht-stats { gap: 1.4rem; } .ht-stats b { font-size: 1.45rem; } }
+
+/* Hero availability line */
+.avail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0 0 1.6rem; padding: .45rem 1rem .45rem .8rem; border-radius: 99px; border: 1px solid rgba(255, 181, 71, .35); background: rgba(255, 181, 71, .07); color: #f4f6fb; font-size: .92rem; font-weight: 500; }
+.avail i { position: relative; width: .55rem; height: .55rem; border-radius: 50%; background: var(--signal); }
+.avail i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--signal); animation: avail-ping 2s var(--ease) infinite; }
+.avail span { color: var(--mute); padding-left: .55rem; border-left: 1px solid var(--line-strong); }
+@keyframes avail-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (max-width: 420px) { .avail span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .avail i::after { animation: none; } }
