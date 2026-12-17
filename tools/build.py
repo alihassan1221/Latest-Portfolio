@@ -30,7 +30,7 @@ PLAYFOOTBALL_PLAY = ''
 PLAYFOOTBALL_IOS = ''
 RJLAWS_PLAY = ''
 RJLAWS_IOS = ''
-FORM_KEY = 'YOUR_ACCESS_KEY'  # free key from web3forms.com; until set, the form opens the visitor's email app
+FORM_KEY = 'deaf06ff-2de8-4d51-952a-a75ba90a5825'  # Web3Forms access key (public by design; messages go to the email it was created with)
 # ----------------------------------------------------
 
 MOCKS = {
