@@ -244,7 +244,7 @@ home += f'''<section class="hero">
   <div class="hero-glow"></div>
   <div class="hero-canvas-holder" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
-    <div class="row"><div class="col-lg-9 col-xl-8">
+    <div class="row"><div class="col-lg-9 col-xl-7">
       <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
       <h1>{lines('I build the <span class="rot"><span class="rot-w">systems</span></span>', 'businesses run on.')}</h1>
       <p class="lede" data-fade>Full-stack engineer shipping web and mobile apps that work from day one.</p>
@@ -261,10 +261,24 @@ home += f'''<section class="hero">
         <p class="ht-with"><span>Worked with</span><strong>SimpleCode AI</strong><strong>Focusteck</strong><strong>SeeBiz</strong></p>
       </div>
     </div></div>
+    <div class="hero-frames" aria-hidden="true">
+      <div class="hf hf-crm"><div class="hf-in">
+        <div class="hf-bar"><i></i><i></i><i></i><span>AI My Advance</span><b>CRM</b></div>
+        <div class="hf-body mk-kanban"><div><em class="s"></em><em></em><em class="m"></em></div><div><em class="m"></em><em class="s"></em></div><div><em></em><em class="m"></em><em></em></div><div><em class="s"></em></div></div>
+      </div></div>
+      <div class="hf hf-web"><div class="hf-in">
+        <div class="hf-bar"><i></i><i></i><i></i><span>Haleema Bibi Foundation</span></div>
+        <div class="hf-body mk-web"><div class="mk-hero"><em class="t"></em><em class="s"></em><em class="b"></em></div><div class="cards"><span></span><span></span><span></span></div></div>
+      </div></div>
+      <div class="hf hf-phone"><div class="hf-in">
+        <div class="hf-notch"></div>
+        <div class="hf-body"><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>
+        <span class="hf-cap">Playfootball Me</span>
+      </div></div>
+    </div>
   </div>
   <div class="hero-meta" data-fade>
     <div class="wrap">
-      <span class="status"><i></i>Open to new projects</span>
       <span>Working remotely from Daska, Pakistan (UTC+5)</span>
       <span class="scroll-cue"><b></b>Scroll</span>
     </div>

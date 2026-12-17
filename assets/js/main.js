@@ -127,6 +127,18 @@
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
+  /* ---- hero frames: drift a little with the pointer, the front ones more ---- */
+  const frames = $('.hero-frames');
+  if (frames && !reduced && window.matchMedia('(hover: hover)').matches) {
+    const hero = $('.hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      frames.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+      frames.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', () => { frames.style.setProperty('--px', 0); frames.style.setProperty('--py', 0); });
+  }
+
   /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */
   const pcards = $$('.pcard, .scard, .stat, .proof');
   if (pcards.length) {
