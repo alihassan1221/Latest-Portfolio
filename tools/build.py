@@ -173,6 +173,38 @@ def project_card(i, c):
 
 project_cards = ''.join(project_card(i, c) for i, c in enumerate(CARDS))
 
+# ---------------- HOME: service cards ----------------
+# Line icons; each draws itself when the card comes into view.
+ICONS = {
+    'kanban': 'M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 4v16M15 4v16M5.5 8h1.5M11.5 8h1.5M17.5 8h1.5',
+    'calendar': 'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 3v4M8 3v4M4 11h16M9 16l2 2 4-4',
+    'plug': 'M7 12l5 5-1.5 1.5a3.5 3.5 0 0 1-5-5zM17 12l-5-5 1.5-1.5a3.5 3.5 0 0 1 5 5zM3 21l2.5-2.5M18.5 5.5L21 3M10 11l-2 2M13 14l-2 2',
+    'phone': 'M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM11 4h2M12 17v.01',
+}
+# (number, colour, icon, title, one line, tags, proof project anchor, proof label)
+SERVICES = [
+    ('01', 'amber', 'kanban', 'CRMs and internal tools', 'Pipelines and reports built around your team.', ['Next.js', 'Node'], 'aimyadvance', 'See AI My Advance'),
+    ('02', 'mint', 'calendar', 'Booking and payments', 'Bookings, checkout and every record stored.', ['Stripe', 'Hyperpay'], 'playfootball', 'See Playfootball Me'),
+    ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
+    ('04', 'blue', 'phone', 'iOS and Android apps', 'One codebase, live on both app stores.', ['React Native', 'Firebase'], 'rjlaws', 'See RJ Laws &amp; Sons'),
+]
+
+
+def service_card(s):
+    num, colour, icon, title, line, tags, anchor, proof = s
+    tag_html = ''.join(f'<li>{t}</li>' for t in tags)
+    svg = (f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path pathLength="1" d="{ICONS[icon]}" fill="none" '
+           f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    return (f'<div class="scard" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+            f'<span class="pc-spot" aria-hidden="true"></span>'
+            f'<div class="sc-top"><span class="sc-icon">{svg}</span><span class="sc-num">{num}</span></div>'
+            f'<h3 class="sc-title">{title}</h3><p class="sc-desc">{line}</p>'
+            f'<ul class="pc-tags">{tag_html}</ul>'
+            f'<a class="sc-proof" href="projects.html#{anchor}">{proof}<span aria-hidden="true">{ARROW}</span></a></div>')
+
+
+service_cards = ''.join(service_card(s) for s in SERVICES)
+
 # ---------------- HOME ----------------
 home = head(f'{NAME} | Full-stack software engineer for web and mobile apps',
             'Full-stack software engineer and frontend team lead. CRMs and web apps in React, TypeScript and Node, plus React Native mobile apps. 5+ live applications. Available for remote projects.', 'index.html')
@@ -217,15 +249,10 @@ home += f'''<section class="hero">
 <section class="section pt-0">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="reveal">{lines('What I can take', 'off your plate')}</h2>
-      <p data-fade>Four kinds of work I do well. If your project sits between two of them, that is usually fine.</p>
+      <h2 class="reveal">{lines('What I can', 'build for you')}</h2>
+      <p data-fade>Four things I do best.</p>
     </div>
-    <ul class="rows">
-      <li><h3>Custom CRMs and internal tools</h3><p>Pipelines, records, roles and reporting shaped around how your team works, with AI features where they help.</p><span class="tags">Next.js, React, TypeScript, Node</span></li>
-      <li><h3>Booking and payment systems</h3><p>Availability, bookings, checkout and confirmations, with every record stored.</p><span class="tags">React, Node, Stripe, Hyperpay</span></li>
-      <li><h3>API integrations and automation</h3><p>Connect lending workflows, marketplaces and AI services so manual work disappears.</p><span class="tags">Node, Express, REST APIs</span></li>
-      <li><h3>Mobile apps for iOS and Android</h3><p>One React Native codebase, shipped to both stores, with payments and releases handled.</p><span class="tags">React Native, Firebase, Hyperpay</span></li>
-    </ul>
+    <div class="sgrid">{service_cards}</div>
     <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
   </div>
 </section>

@@ -384,3 +384,32 @@ body.is-leaving { opacity: 0; }
   .pcard:hover .pc-preview .mock, .pcard:hover .pc-arrow { transform: none; }
   .pc-preview *, .pc-badge--live::before { animation: none !important; }
 }
+
+/* ---------- What I can build for you: service cards (home) ---------- */
+.sgrid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .sgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .sgrid { grid-template-columns: repeat(4, 1fr); gap: 1.1rem; } }
+.scard { --mx: 50%; --my: 50%; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: .85rem; padding: 1.4rem 1.4rem 1.3rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: 18px; transition: transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease); }
+.scard::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--ac), transparent 80%); opacity: .7; }
+.scard:hover, .scard:focus-within { transform: translateY(-6px); border-color: rgba(var(--ac-rgb), .55); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 10px 40px rgba(var(--ac-rgb), .12); }
+.scard:hover .pc-spot { opacity: 1; }
+.sc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .4rem; }
+.sc-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; color: var(--ac); background: rgba(var(--ac-rgb), .13); border: 1px solid rgba(var(--ac-rgb), .25); transition: transform .5s var(--ease); }
+.sc-icon svg { width: 1.55rem; height: 1.55rem; }
+.sc-icon path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .scard .sc-icon path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1) .2s; }
+.js .scard.is-in .sc-icon path { stroke-dashoffset: 0; }
+.scard:hover .sc-icon { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+.sc-num { font-family: var(--display); font-weight: 700; font-size: 1.6rem; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(var(--ac-rgb), .45); }
+.sc-title { margin: 0; font-size: clamp(1.25rem, 1.8vw, 1.45rem); letter-spacing: -.03em; }
+.sc-desc { margin: 0; color: #aab4d0; font-size: .98rem; }
+.sc-proof { margin-top: auto; padding-top: .6rem; display: inline-flex; align-items: center; gap: .45rem; color: var(--ac); font-weight: 600; font-size: .92rem; }
+.sc-proof svg { width: 1.05rem; height: 1.05rem; transition: transform .4s var(--ease); }
+.sc-proof:hover svg, .scard:hover .sc-proof svg { transform: translateX(5px); }
+.sc-proof:hover { text-decoration: underline; text-underline-offset: 4px; }
+.scard:hover .pc-tags li { border-color: rgba(var(--ac-rgb), .4); }
+@media (prefers-reduced-motion: reduce) {
+  .scard, .sc-icon, .sc-proof svg { transition: none; }
+  .scard:hover, .scard:hover .sc-icon { transform: none; }
+  .js .scard .sc-icon path { stroke-dashoffset: 0; transition: none; }
+}

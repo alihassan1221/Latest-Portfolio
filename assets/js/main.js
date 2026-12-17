@@ -73,7 +73,7 @@
     });
 
     // Project cards rise in one after another, with a slight scale.
-    const cards = $$('.pcard');
+    const cards = $$('.pcard, .scard');
     if (cards.length) {
       gsap.set(cards, { opacity: 0, y: 48, scale: .97 });
       ScrollTrigger.batch(cards, {
@@ -108,7 +108,7 @@
   }
 
   /* ---- project cards: spotlight that follows the pointer, previews animate only while on screen ---- */
-  const pcards = $$('.pcard');
+  const pcards = $$('.pcard, .scard');
   if (pcards.length) {
     if (window.matchMedia('(hover: hover)').matches) {
       pcards.forEach(card => card.addEventListener('pointermove', e => {
