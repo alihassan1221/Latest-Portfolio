@@ -444,7 +444,7 @@ WORK = [
       'Whole React and TypeScript frontend written from scratch',
       'AI suggestions, scoring and risk notes for each deal'],
      ['React', 'Vite', 'TypeScript', 'Figma', 'AI'], 'aimu_case', []),
-    ('haleemabibi', '03', 'Website · Charity', 'mint', 'Live', 'Haleema Bibi Welfare Foundation',
+    ('haleemabibi', '03', 'Website · Charity', 'mint', 'Live', 'Haleema Bibi Foundation',
      'A bilingual website for an SECP-registered welfare charity in Pakistan.',
      [('Client', 'Freelance'), ('Role', 'Everything, end to end'), ('Languages', 'English &amp; Urdu')],
      ['Design, build, domain, hosting and SEO',

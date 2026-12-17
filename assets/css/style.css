@@ -623,15 +623,16 @@ body.is-leaving { opacity: 0; }
 
 
 .hb-show { display: flex; flex-direction: column; gap: .9rem; }
-.mock--case { aspect-ratio: 16 / 11; }
+.mock--case { aspect-ratio: 16 / 10; }
 .mock--case .mock-bar b { width: auto; height: auto; padding: 3px 12px; border-radius: 6px; font: 500 .72rem/1.3 var(--body); color: var(--mute); background: var(--ink-3); }
 
-.shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
-@media (min-width: 1200px) { .shots { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.shot-thumb { display: block; width: 100%; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--ink-2); color: #c3cbe2; cursor: zoom-in; text-align: left; transition: border-color .25s, transform .35s var(--ease); }
-.shot-thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; transition: transform .6s var(--ease); }
-.shot-thumb span { display: block; padding: .4rem .55rem; font-size: .74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.shot-thumb:hover { border-color: var(--mint); transform: translateY(-3px); }
+/* one row, same height whatever the count; extra thumbs scroll sideways */
+.shots { list-style: none; margin: 0; padding: 4px 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(7.5rem, 1fr); gap: .55rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.shots li { scroll-snap-align: start; }
+.shot-thumb { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; background: var(--ink-2); color: #c3cbe2; cursor: zoom-in; text-align: left; transition: border-color .25s, transform .35s var(--ease); }
+.shot-thumb img { display: block; width: 100%; height: 4.6rem; object-fit: cover; object-position: top; transition: transform .6s var(--ease); }
+.shot-thumb span { position: absolute; inset: auto 0 0 0; display: block; padding: 1rem .5rem .3rem; background: linear-gradient(180deg, transparent, rgba(8, 12, 24, .92)); color: #fff; font-size: .7rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shot-thumb:hover { border-color: var(--ac, var(--mint)); transform: translateY(-3px); }
 .shot-thumb:hover img { transform: scale(1.06); }
 
 .lb { width: min(1100px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--ink-2); color: var(--text); overflow: hidden; }
@@ -671,6 +672,8 @@ body.is-leaving { opacity: 0; }
   .wk { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 3.5rem; }
   .wk-visual { order: 0; }
   .wk:nth-of-type(even) .wk-text { order: 2; }
+  .wk:nth-of-type(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .wk { min-height: 38rem; }
   .wk:nth-of-type(even) { background: radial-gradient(110% 75% at 100% 0%, rgba(var(--ac-rgb), .11), transparent 55%), linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .008)); }
   .wk:nth-of-type(even)::before { background: linear-gradient(270deg, var(--ac), transparent 65%); }
 }
@@ -710,5 +713,3 @@ body.is-leaving { opacity: 0; }
 .mcard .wk-stack { margin-top: auto; padding-top: .5rem; }
 .mcard .wk-links { margin-top: .6rem; }
 .wk-note { max-width: none; margin: 2.2rem 0 0; color: var(--mute); font-size: .9rem; text-align: center; }
-.shots.shots--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 575.98px) { .shots.shots--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
