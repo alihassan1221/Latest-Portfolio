@@ -621,7 +621,7 @@ body.is-leaving { opacity: 0; }
 /* ---------- Real screenshots (Haleema Bibi Foundation) ---------- */
 .shot { position: relative; overflow: hidden; border-radius: 8px; min-height: 0; background: #f4f6f2; }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-.shot img { animation: shot-scroll 22s ease-in-out infinite alternate; animation-play-state: paused; }
+.shot img { animation: shot-scroll 11s ease-in-out infinite alternate; animation-play-state: paused; }
 .pcard.is-in .shot img, .hero-frames .shot img, .case .shot img { animation-play-state: running; }
 .mock--case:hover .shot img { animation-play-state: paused; }
 @keyframes shot-scroll { 0%, 8% { object-position: 50% 0%; } 92%, 100% { object-position: 50% 100%; } }
