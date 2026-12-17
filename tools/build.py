@@ -82,10 +82,10 @@ def gallery(folder, bar, shots, alt):
             f'<img src="assets/img/{folder}/{f}.webp" alt="" loading="lazy" decoding="async"><span>{label}</span></button></li>'
             for i, (f, label, _) in enumerate(shots)) + '</ul>'
         '<dialog class="lb" aria-label="Screenshot viewer">'
-        '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close">&times;</button></div>'
+        '<div class="lb-top"><p class="lb-cap"></p><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'
         '<div class="lb-img"><img alt=""></div>'
-        '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot">&#8249;</button>'
-        '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot">&#8250;</button>'
+        '<button type="button" class="lb-nav lb-prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>'
+        '<button type="button" class="lb-nav lb-next" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'
         '<script type="application/json" class="lb-data">' + json.dumps([{'src': f'assets/img/{folder}/{f}.webp', 'cap': cap} for f, _, cap in shots]) + '</script>'
         '</dialog></div>')
 

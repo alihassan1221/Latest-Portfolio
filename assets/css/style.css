@@ -647,13 +647,14 @@ body.is-leaving { opacity: 0; }
 .lb[open] { display: flex; flex-direction: column; animation: lb-in .35s var(--ease); }
 @keyframes lb-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 .lb-top { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem .8rem 1.2rem; border-bottom: 1px solid var(--line); }
-.lb-cap { margin: 0; flex: 1; font-weight: 600; font-size: .95rem; }
-.lb-count { color: var(--mute); font-size: .85rem; font-variant-numeric: tabular-nums; }
-.lb-close { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.lb-cap { margin: 0 auto 0 0; flex: 1 1 0; min-width: 0; max-width: none; font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-count { flex: none; color: var(--mute); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.lb-close { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; transition: border-color .2s, color .2s; }
+.lb-close svg { width: 18px; height: 18px; }
 .lb-close:hover { border-color: var(--signal); color: var(--signal); }
 .lb-img { overflow: auto; flex: 1; background: #f4f6f2; }
 .lb-img img { display: block; width: 100%; height: auto; }
-.lb-nav { position: absolute; top: 50%; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(11, 16, 32, .85); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; transform: translateY(-50%); transition: border-color .2s, color .2s; }
+.lb-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: rgba(11, 16, 32, .85); color: #fff; cursor: pointer; transform: translateY(-50%); transition: border-color .2s, color .2s; }
 .lb-nav:hover { border-color: var(--signal); color: var(--signal); }
 .lb-prev { left: .8rem; } .lb-next { right: .8rem; }
 @media (prefers-reduced-motion: reduce) { .shot img { animation: none; } .lb[open] { animation: none; } }
