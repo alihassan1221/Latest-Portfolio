@@ -389,7 +389,7 @@ home += f'''<section class="hero">
     <div class="hero-frames" aria-hidden="true">
       <div class="hf hf-crm"><div class="hf-in">
         <div class="hf-bar"><i></i><i></i><i></i><span>AI My Advance</span><b>CRM</b></div>
-        <div class="hf-body mk-kanban"><div><em class="s"></em><em></em><em class="m"></em></div><div><em class="m"></em><em class="s"></em></div><div><em></em><em class="m"></em><em></em></div><div><em class="s"></em></div></div>
+        <div class="hf-body shot"><img src="assets/img/aimyadvance/overview.webp" alt="" decoding="async"></div>
       </div></div>
       <div class="hf hf-web"><div class="hf-in">
         <div class="hf-bar"><i></i><i></i><i></i><span>Haleema Bibi Foundation</span></div>
