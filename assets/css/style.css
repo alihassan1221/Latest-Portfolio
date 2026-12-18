@@ -1262,3 +1262,41 @@ body.is-leaving { opacity: 0; }
 }
 .svx-stack i { margin-inline: .45rem; font-style: normal; color: rgba(255, 255, 255, .3); }
 @media (max-width: 575px) { .svx-ic { display: none; } .svx-head { grid-template-columns: 1fr; gap: .9rem; } .svx-card { padding: 1.25rem 1.2rem; } }
+
+/* ---------- Home carousel: project card (browser bar, full-bleed screenshot, name along the bottom) ---------- */
+.pcar .hcard { display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .09); border-radius: 20px; background: #121a2e; box-shadow: 0 24px 50px rgba(0, 0, 0, .38); text-decoration: none; color: inherit; }
+.pcar .hcard::before, .pcar .hcard::after { display: none; }
+.hc-bar { display: flex; align-items: center; gap: 6px; padding: .7rem 1rem; background: #0e1526; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: .78rem; color: var(--mute); }
+.hc-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.hc-bar > span { margin-left: .5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hc-badge { margin-left: auto; flex: none; padding: .2rem .6rem; border-radius: 99px; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(255, 255, 255, .12); color: #d6dcec; }
+.hc-badge--live { display: inline-flex; align-items: center; gap: .4rem; }
+.hc-badge--live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, .18); }
+.hc-badge--ai { color: var(--signal); border-color: rgba(255, 181, 71, .3); }
+.hc-media { position: relative; height: clamp(220px, 26vw, 270px); overflow: hidden; background: #0b1020; }
+.pcar .hc-media.pc-preview { margin: 0; border-radius: 0; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 181, 71, .08), transparent 70%), #0b1020; }
+.pcar .hc-media.pc-preview .mock { inset: 18px 18px -10px; }
+.hc-media--shot img { position: absolute; inset: 0; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 3.5s cubic-bezier(.45, 0, .2, 1); }
+.hc-media::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, rgba(18, 26, 46, .9), transparent); pointer-events: none; z-index: 3; }
+.hc-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.3rem 1.25rem; }
+.hc-name { min-width: 0; }
+.hc-name h3 { margin: 0 0 .3rem; color: #fff; font-family: var(--display); font-size: clamp(1.2rem, 1.7vw, 1.4rem); letter-spacing: -.02em; line-height: 1.15; }
+.hc-name small { display: flex; align-items: center; gap: .55rem; color: var(--mute); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.hc-name small b { color: var(--signal); font-weight: 600; }
+.hc-go { flex: none; display: inline-flex; align-items: center; gap: .45rem; color: var(--signal); font-weight: 500; font-size: .95rem; transition: gap .3s var(--ease); }
+.hc-go svg { width: 1rem; height: 1rem; }
+@media (hover: hover) {
+  .pcar .is-active .hcard:hover { border-color: rgba(255, 181, 71, .35); }
+  .pcar .is-active .hcard:hover .hc-go { gap: .75rem; }
+  /* long screenshots scroll down slowly on hover, like browsing the page */
+  .pcar .is-active .hcard:hover .hc-media--shot img { transform: translateY(calc(-100% + clamp(220px, 26vw, 270px))); }
+}
+@media (prefers-reduced-motion: reduce) { .hc-media--shot img { transition: none; } .pcar .hcard:hover .hc-media--shot img { transform: none; } }
+.hc-bar { height: 2.7rem; padding-block: 0; }
+.hc-foot { min-height: 5.6rem; }
+@media (max-width: 575px) {
+  .hc-foot { min-height: 6.6rem; padding: 1rem 1.1rem 1.1rem; }
+  .hc-go { font-size: 0; gap: 0; width: 2.6rem; height: 2.6rem; justify-content: center; border: 1px solid rgba(255, 181, 71, .35); border-radius: 50%; }
+  .hc-go svg { width: 1.05rem; height: 1.05rem; }
+}
+.pcar .hc-media.pc-preview .mock { inset: 10px 0 0; border: 0; border-radius: 0; background: transparent; }

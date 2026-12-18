@@ -2,6 +2,7 @@
 """Generates the static pages of the portfolio into ../portfolio. Edit the CONFIG and copy below, then re-run."""
 from pathlib import Path
 import hashlib
+import re
 
 OUT = Path(__file__).resolve().parent.parent
 
@@ -330,12 +331,42 @@ def project_card(i, c):
 
 project_cards = ''.join(project_card(i, c) for i, c in enumerate(CARDS))
 
+# Home carousel card: browser-style top bar, big full-bleed screenshot, name and link along the bottom
+HOME_CARD_MEDIA = {
+    'adv': ('Web app', 'assets/img/aimyadvance/overview.webp'),
+    'aimu': ('Web app', 'assets/img/aimyunderwriting/dashboard.webp'),
+    'haleema': ('haleemabibifoundation.org', 'assets/img/haleema/home.webp'),
+    'pf': ('iOS &amp; Android app', None),
+    'phone': ('iOS &amp; Android app', None),
+    'table': ('Automation tool', None),
+}
+
+
+def home_card(i, c):
+    anchor, cat, colour, badge, title, line, tags, mock = c
+    label, img = HOME_CARD_MEDIA[mock]
+    kind = 'ai' if badge.startswith('AI') else 'live'
+    badge_html = f'<span class="hc-badge hc-badge--{kind}">{badge}</span>' if badge else ''
+    if img:
+        media = f'<img src="{img}" alt="" loading="lazy" decoding="async">'
+        media_cls = 'hc-media hc-media--shot'
+    else:
+        # drawn mock: drop its own fake browser bar, the card already has one
+        media = re.sub(r'<div class="mock-bar">.*?</div>', '', MOCKS[mock].replace(f' data-id="{mock}"', ''), count=1)
+        media_cls = 'hc-media pc-preview'
+    num, kind_txt = cat.split(' · ')
+    return (f'<a class="pcard hcard" href="projects.html#{anchor}">'
+            f'<div class="hc-bar" aria-hidden="true"><i></i><i></i><i></i><span>{label}</span>{badge_html}</div>'
+            f'<div class="{media_cls}" aria-hidden="true">{media}</div>'
+            f'<div class="hc-foot"><div class="hc-name"><h3>{title}</h3><small><b>{num}</b>{kind_txt}</small></div>'
+            f'<span class="hc-go">View<span aria-hidden="true">{ARROW}</span></span></div></a>')
+
 # Home: projects as a carousel (swipe on phones, arrow buttons everywhere, side cards peek in)
 CAR_PREV = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 project_carousel = (
     '<div class="pcar">'
     '<div class="pcar-track" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">'
-    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(CARDS)}">{project_card(i, c)}</div>'
+    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(CARDS)}">{home_card(i, c)}</div>'
               for i, c in enumerate(CARDS)) +
     '</div>'
     '<div class="pcar-nav">'
