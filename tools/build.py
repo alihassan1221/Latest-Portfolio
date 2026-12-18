@@ -371,6 +371,7 @@ HOME_CARD_MEDIA = {
     'pf': ('iOS &amp; Android app', None),
     'phone': ('iOS &amp; Android app', None),
     'table': ('Automation tool', None),
+    'kanban': ('Internal tool', None),
 }
 
 
@@ -406,17 +407,21 @@ SEE_ALL = (f'<a class="pcard hcard hcard--all" href="projects.html"><span class=
            f'<span class="hc-all-t">projects in total</span><span class="hc-all-l">CRMs, websites, mobile apps and automation</span>'
            f'<span class="btn-x btn-signal">See all projects<span aria-hidden="true">{ARROW}</span></span></a>')
 car_slides = [home_card(i, c) for i, c in enumerate(HOME_CARDS)] + [SEE_ALL]
-project_carousel = (
-    '<div class="pcar">'
-    '<div class="pcar-track" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">'
-    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(car_slides)}">{c}</div>'
-              for i, c in enumerate(car_slides)) +
-    '</div>'
-    '<div class="pcar-nav">'
-    f'<button type="button" class="pcar-btn pcar-prev" aria-label="Previous project">{CAR_PREV}</button>'
-    f'<span class="pcar-count" aria-live="polite"><b>1</b> / {len(car_slides)}</span>'
-    f'<button type="button" class="pcar-btn pcar-next" aria-label="Next project">{ARROW}</button>'
-    '</div></div>')
+def carousel(slides, cls='pcar', ids=None):
+    return (
+        f'<div class="{cls}">'
+        '<div class="pcar-track" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">'
+        + ''.join(f'<div class="pcar-slide"{f" data-id={chr(34)}{ids[i]}{chr(34)}" if ids else ""} role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(slides)}">{c}</div>'
+                  for i, c in enumerate(slides)) +
+        '</div>'
+        '<div class="pcar-nav">'
+        f'<button type="button" class="pcar-btn pcar-prev" aria-label="Previous project">{CAR_PREV}</button>'
+        f'<span class="pcar-count" aria-live="polite"><b>1</b> / {len(slides)}</span>'
+        f'<button type="button" class="pcar-btn pcar-next" aria-label="Next project">{ARROW}</button>'
+        '</div></div>')
+
+
+project_carousel = carousel(car_slides)
 
 # ---------------- HOME: service cards ----------------
 # Line icons; each draws itself when the card comes into view.
@@ -693,6 +698,32 @@ def more_card(c):
 '''
 
 
+# Phones: the same curved slider as home, all seven projects; the picked project's details sit under it
+WORK_CARDS = CARDS + [('inventory', '07 · Internal tool', 'mint', '', 'Inventory management', '', ['React', 'Node.js'], 'kanban')]
+
+
+def work_detail(id_):
+    w = next((c for c in WORK if c[0] == id_), None)
+    if w:
+        _, num, cat, colour, badge, title, summary, facts, points, stack, mock, links = w
+        body = (f'<p class="wk-sum">{summary}</p>'
+                f'<ul class="wk-facts">{"".join(f"<li><span>{k}</span><b>{v}</b></li>" for k, v in facts)}</ul>'
+                f'<ul class="wk-points">{"".join(f"<li>{CHECK}<span>{p}</span></li>" for p in points)}</ul>')
+    else:
+        m = next(c for c in MORE if c[0] == id_)
+        _, cat, colour, title, line, stack, mock, links = m
+        body = f'<p class="wk-sum">{line}</p>'
+    return (f'<div class="wkd" data-for="{id_}" hidden><h2>{title}</h2>{body}'
+            f'<ul class="wk-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul>{link_btns(links)}</div>')
+
+
+work_ids = [c[0] for c in WORK_CARDS]
+work_mobile = (f'<section class="wk-m"><div class="wrap">'
+               + carousel([home_card(i, c) for i, c in enumerate(WORK_CARDS)], 'pcar pcar--work', work_ids)
+               + f'<div class="wkd-box" aria-live="polite">{"".join(work_detail(i) for i in work_ids)}</div>'
+               + '<p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>'
+               + '</div></section>')
+
 index = ''.join(f'<li><a href="#{c[0]}" style="{accent(c[3])}"><i>{c[1]}</i>{c[5]}</a></li>' for c in WORK) + \
         '<li><a href="#more" class="wk-index-more"><i>+3</i>More projects</a></li>'
 
@@ -703,6 +734,7 @@ work += f'''<section class="page-head page-head--work"><div class="wrap">
   <p class="lede" data-fade>Seven projects, from AI-powered CRMs to apps live on both stores.</p>
   <ul class="wk-index" data-fade>{index}</ul>
 </div></section>
+{work_mobile}
 <section class="wk-list"><div class="wrap">
 {''.join(work_case(c) for c in WORK)}
   <div class="wk-more" id="more">

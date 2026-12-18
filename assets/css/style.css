@@ -971,7 +971,7 @@ body.is-leaving { opacity: 0; }
    Premium look: HOME page (scoped to .page-index; other pages follow later)
    One accent (amber), neutral surfaces, calmer type, more air.
    ===================================================================== */
-.page-index {
+.page-index, .page-projects .wk-m {
   --surface: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), var(--ink-2);
   --edge: rgba(255, 255, 255, .075);
   --edge-hi: rgba(255, 255, 255, .16);
@@ -1504,3 +1504,40 @@ body.is-leaving { opacity: 0; }
   50%, 60% { object-position: 50% 100%; }
   100% { object-position: 50% 0; }
 }
+
+/* =====================================================================
+   Work page on phones: the home slider with all seven projects, and the
+   details of the project in the middle right under it.
+   ===================================================================== */
+.wk-m { display: none; }
+@media (max-width: 767px) {
+  .page-projects .wk-index, .page-projects .wk-list { display: none; }
+  .page-projects .wk-m { display: block; padding-bottom: 2.6rem; }
+  .page-projects .page-head--work { padding-bottom: .4rem; }
+  /* same card look as home */
+  .wk-m .pcard { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important;
+    background: var(--surface); border-color: var(--edge); border-radius: var(--r-md); box-shadow: var(--hi); }
+  .wk-m .pcard::after { height: 1px; opacity: 1; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .14), transparent); }
+  .wk-m .pc-preview { --mint: #4a5578; background: rgba(255, 255, 255, .025); }
+  .wk-m .pc-preview .mock { border-color: rgba(255, 255, 255, .1); }
+  .wk-m .pcar { margin-top: -.6rem; }
+
+  /* details panel */
+  .wkd-box { margin-top: .4rem; border: 1px solid var(--edge); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--hi); padding: 1.3rem 1.15rem 1.25rem; scroll-margin-top: 84px; }
+  .wkd h2 { font-size: 1.35rem; letter-spacing: -.03em; margin: 0 0 .55rem; }
+  .wkd .wk-sum { color: #c3cbe2; font-size: .98rem; line-height: 1.55; margin: 0 0 1rem; }
+  .wkd .wk-facts { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0 0 1rem; padding: 0; list-style: none; border-top: 1px solid var(--edge); }
+  .wkd .wk-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .62rem 0; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; background: none; font-size: .88rem; min-width: 0; }
+  .wkd .wk-facts span { flex: none; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
+  .wkd .wk-facts span { color: var(--mute); }
+  .wkd .wk-facts b { font-weight: 600; text-align: right; }
+  .wkd .wk-points { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .55rem; }
+  .wkd .wk-points li { display: flex; gap: .55rem; align-items: flex-start; font-size: .92rem; color: #c9d0e3; line-height: 1.45; }
+  .wkd .wk-points svg { flex: none; color: var(--signal); margin-top: .18rem; }
+  .wkd .wk-stack { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+  .wkd .wk-stack li { font-size: .78rem; padding: .32rem .62rem; border-radius: 99px; border: 1px solid var(--edge); color: #c9d0e3; background: rgba(255, 255, 255, .03); }
+  .wkd .wk-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 0; }
+  .wkd .wk-links .wk-link { flex: 1 1 auto; justify-content: center; background: var(--signal); color: #140d00; }
+  .wk-m .wk-note { margin-top: 1.4rem; }
+}
+@media (max-width: 767px) { .page-projects .page-head--work h1 { font-size: min(2.25rem, 9.2vw); max-width: none; } }

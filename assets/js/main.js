@@ -254,6 +254,7 @@
       slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); s.classList.toggle('is-before', i < cur); s.classList.toggle('is-after', i > cur); });
       num.textContent = cur + 1;
       prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+      car.dispatchEvent(new CustomEvent('pcar:change', { detail: { index: cur, slide: slides[cur] } }));
     };
     track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', () => { cur = -1; update(); });
@@ -283,7 +284,38 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
     });
+    // open on the project named in the link (projects.html#playfootball), without a slide-in
+    const jump = smooth => {
+      const i = slides.findIndex(s => s.dataset.id && '#' + s.dataset.id === location.hash);
+      if (i < 0 || !car.offsetParent) return;
+      const s = slides[i];
+      if (smooth) go(i); else { track.scrollLeft = s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2; update(); }
+      // the long case studies are hidden on phones, so bring the slider itself into view
+      const sec = car.closest('section') || car;
+      scrollTo({ top: sec.getBoundingClientRect().top + scrollY - 70, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+    };
+    requestAnimationFrame(() => jump(false));
+    addEventListener('hashchange', () => jump(true));
+    car.pcarGo = go;
     update();
+  });
+
+  /* ---- Work page on phones: details of the project in the middle of the slider ---- */
+  $$('.wk-m').forEach(sec => {
+    const car = $('.pcar', sec), box = $('.wkd-box', sec), parts = $$('.wkd', sec);
+    const show = id => parts.forEach(p => {
+      const on = p.dataset.for === id;
+      if (on && p.hidden) { p.hidden = false; if (!reduced) p.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' }); }
+      else if (!on) p.hidden = true;
+    });
+    car.addEventListener('pcar:change', e => show(e.detail.slide.dataset.id));
+    const first = $('.pcar-slide.is-active', car) || $('.pcar-slide', car);
+    if (first) show(first.dataset.id);
+    // tapping the card in the middle jumps down to its details instead of reloading the page
+    $$('.pcar-slide', car).forEach(s => $('a', s).addEventListener('click', e => {
+      if (!s.classList.contains('is-active') || e.defaultPrevented) return;
+      e.preventDefault(); box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }));
   });
 
   /* ---- project screenshots: tell the scroll animation how tall the visible window is ---- */
