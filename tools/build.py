@@ -786,13 +786,17 @@ def show_visual(id_, badge):
             f'<span class="hc-badge hc-badge--{kind}">{badge}</span></div><div class="{cls}">{media}</div></div>')
 
 
+GRID_IC = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" '
+           'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>')
+
+
 def show_vis(id_, badge):
     gal = shot_strip(id_)
     if not gal:
         return f'<div class="wkx-vis">{show_visual(id_, badge)}</div>'
     n = len(GALS[id_][1])
     frame = show_visual(id_, badge).replace('<div class="hcard" aria-hidden="true">', '<div class="hcard wkx-open">', 1)
-    pill = f'<button type="button" class="shot-thumb wkx-all" data-lb="0">View all {n} screens<span aria-hidden="true">{ARROW}</span></button>'
+    pill = f'<button type="button" class="wkx-all">{GRID_IC}View all {n} screens</button>'
     frame = frame[:-len('</div>')] + pill + '</div>'
     return f'<div class="wkx-vis hb-show">{frame}{gal}</div>'
 
