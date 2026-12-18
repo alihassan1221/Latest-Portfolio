@@ -286,6 +286,13 @@
     update();
   });
 
+  /* ---- project screenshots: tell the scroll animation how tall the visible window is ---- */
+  const shots = $$('.hc-media--shot');
+  if (shots.length) {
+    const size = () => shots.forEach(m => { if (m.clientHeight) m.style.setProperty('--mh', m.clientHeight + 'px'); });
+    size(); addEventListener('resize', size); addEventListener('load', size);
+  }
+
   /* ---- home services line: fills as you scroll, each dot lights up when its card reaches the middle ---- */
   $$('.svxs').forEach(list => {
     const items = $$('.svx', list);

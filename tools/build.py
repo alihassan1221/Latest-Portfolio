@@ -354,25 +354,35 @@ def home_card(i, c):
         # drawn mock: drop its own fake browser bar, the card already has one
         media = re.sub(r'<div class="mock-bar">.*?</div>', '', MOCKS[mock].replace(f' data-id="{mock}"', ''), count=1)
         media_cls = 'hc-media pc-preview'
-    num, kind_txt = cat.split(' · ')
-    return (f'<a class="pcard hcard" href="projects.html#{anchor}">'
+    kind_txt = cat.split(' · ')[1]
+    num = f'{i + 1:02d}'
+    feat = ' hcard--feat' if i == 0 else ''
+    return (f'<a class="pcard hcard{feat}" href="projects.html#{anchor}">'
             f'<div class="hc-bar" aria-hidden="true"><i></i><i></i><i></i><span>{label}</span>{badge_html}</div>'
-            f'<div class="{media_cls}" aria-hidden="true">{media}</div>'
-            f'<span class="hc-view" aria-hidden="true">View project<span>{ARROW}</span></span>'
+            f'<div class="{media_cls}" aria-hidden="true">{media}'
+            f'<span class="hc-view">View project<span>{ARROW}</span></span></div>'
             f'<div class="hc-foot"><div class="hc-name"><small><b>{num}</b>{kind_txt}</small><h3>{title}</h3></div>'
             f'<ul class="hc-stack">{"".join(f"<li>{t}</li>" for t in tags)}</ul></div></a>')
 
 # Home: projects as a carousel (swipe on phones, arrow buttons everywhere, side cards peek in)
 CAR_PREV = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# Home shows three projects (one CRM, one website, one app); the rest are on the Work page
+HOME_PICKS = ['aimyadvance', 'haleemabibi', 'playfootball']
+HOME_CARDS = [c for c in CARDS if c[0] in HOME_PICKS]
+home_grid = ''.join(home_card(i, c) for i, c in enumerate(HOME_CARDS))
+SEE_ALL = (f'<a class="pcard hcard hcard--all" href="projects.html"><span class="hc-all-n">{len(CARDS)}</span>'
+           f'<span class="hc-all-t">projects in total</span><span class="hc-all-l">CRMs, websites, mobile apps and automation</span>'
+           f'<span class="btn-x btn-signal">See all projects<span aria-hidden="true">{ARROW}</span></span></a>')
+car_slides = [home_card(i, c) for i, c in enumerate(HOME_CARDS)] + [SEE_ALL]
 project_carousel = (
     '<div class="pcar">'
     '<div class="pcar-track" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">'
-    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(CARDS)}">{home_card(i, c)}</div>'
-              for i, c in enumerate(CARDS)) +
+    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(car_slides)}">{c}</div>'
+              for i, c in enumerate(car_slides)) +
     '</div>'
     '<div class="pcar-nav">'
     f'<button type="button" class="pcar-btn pcar-prev" aria-label="Previous project">{CAR_PREV}</button>'
-    f'<span class="pcar-count" aria-live="polite"><b>1</b> / {len(CARDS)}</span>'
+    f'<span class="pcar-count" aria-live="polite"><b>1</b> / {len(car_slides)}</span>'
     f'<button type="button" class="pcar-btn pcar-next" aria-label="Next project">{ARROW}</button>'
     '</div></div>')
 
@@ -519,10 +529,10 @@ home += f'''<section class="hero">
     <div class="sec-head">
       <h2 class="reveal">{lines('Recent work')}</h2>
       <p data-fade>CRMs, websites and mobile apps, built for real businesses.</p>
+      <a class="btn-x btn-line sec-more" href="projects.html" data-fade>View all {len(CARDS)} projects<span aria-hidden="true">{ARROW}</span></a>
     </div>
-    <div class="pgrid home-desk">{project_cards}</div>
+    <div class="hgrid home-desk">{home_grid}</div>
     {project_carousel}
-    <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
   </div>
 </section>
 
