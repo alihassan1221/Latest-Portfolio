@@ -72,6 +72,15 @@ AIMU_SHOTS = [
     ('ai-suggestions', 'AI suggestions', 'AI suggestions with offer terms, notes, strengths and top risks'),
 ]
 
+ADV_SHOTS = [
+    ('overview', 'Deal underwriting', 'Deal underwriting: positions, suggested offer with fees and schedule, daily balance and AI notes'),
+    ('funding', 'Funded deal', 'Funded deal: payment calendar, syndication split, paybacks, fees and transactions'),
+    ('transactions', 'Transactions', 'Transactions across the portfolio, filtered by type and reconciliation'),
+    ('disbursements', 'Reports', 'Disbursement report with totals, monthly chart, status split and rows'),
+    ('bank-statement', 'Bank statements', 'Bank statement processor: daily balance, revenue and debt trends, monthly summary'),
+    ('settings', 'Theme settings', 'App settings: theme presets, custom colours and background patterns'),
+]
+
 
 def gallery(folder, bar, shots, alt):
     import json
@@ -94,6 +103,9 @@ def gallery(folder, bar, shots, alt):
 
 MOCKS['haleema_case'] = gallery('haleema', 'haleemabibifoundation.org', HALEEMA_SHOTS, 'Haleema Bibi Welfare Foundation homepage, full page')
 MOCKS['aimu_case'] = gallery('aimyunderwriting', 'AI My Underwriting', AIMU_SHOTS, 'AI My Underwriting dashboard')
+MOCKS['adv_case'] = gallery('aimyadvance', 'AI My Advance', ADV_SHOTS, 'AI My Advance deal underwriting screen')
+MOCKS['adv'] = ('<div class="mock mock--shot" data-id="adv"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+                '<div class="shot"><img src="assets/img/aimyadvance/overview.webp" alt="" loading="lazy" decoding="async"></div></div>')
 MOCKS['aimu'] = ('<div class="mock mock--shot" data-id="aimu"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
                  '<div class="shot"><img src="assets/img/aimyunderwriting/dashboard.webp" alt="" loading="lazy" decoding="async"></div></div>')
 
@@ -259,7 +271,7 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 # (anchor, number and category, colour, badge, title, one short line or '', tags, preview)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
-    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
+    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'adv'),
     ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'aimu'),
     ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
     ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
@@ -463,7 +475,7 @@ WORK = [
      ['Deal pipeline, offers and send-to-funder flows',
       'AI suggestions with live feedback in underwriting forms',
       'Template emails with configurable BCC recipients'],
-     ['Next.js', 'TypeScript', 'REST APIs', 'AI'], 'kanban', []),
+     ['Next.js', 'TypeScript', 'REST APIs', 'AI'], 'adv_case', []),
     ('aimyunderwriting', '02', 'CRM · Underwriting', 'pink', 'AI powered', 'AI My Underwriting',
      'An AI-powered underwriting CRM I designed in Figma and built from a blank page.',
      [('Company', 'SimpleCode AI'), ('Role', 'Sole designer &amp; frontend dev'), ('Today', 'Merged into AI My Advance')],
