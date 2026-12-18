@@ -127,13 +127,19 @@
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
-  /* ---- phones, home page: "Start a project" button shows once the hero has scrolled out of view ---- */
+  /* ---- phones: "Start a project" button shows the moment the top section (hero or page header) is fully scrolled off ---- */
   const mCta = $('.m-cta');
-  const heroEl = $('.hero');
-  if (mCta && heroEl) {
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => mCta.classList.toggle('is-on', !en.isIntersecting), { threshold: 0 }).observe(heroEl);
-    } else mCta.classList.add('is-on');
+  const topEl = $('.hero') || $('.page-head');
+  if (mCta && topEl) {
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      mCta.classList.toggle('is-on', topEl.getBoundingClientRect().bottom <= 0);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    check();
   }
 
   /* ---- copy-to-clipboard buttons (email in the closing panel) ---- */

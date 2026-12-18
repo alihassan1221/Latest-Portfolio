@@ -176,7 +176,7 @@ def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
 
-def footer(with_cta=True, mobile_cta=False):
+def footer(with_cta=True, mobile_cta=True):
     cta = f'''<section class="cta-wrap">
   <div class="wrap">
     <div class="cta-card">
@@ -200,7 +200,7 @@ def footer(with_cta=True, mobile_cta=False):
 </section>
 ''' if with_cta else ''
     pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    # Phones only: a "Start a project" button pinned to the bottom of the screen (home page).
+    # Phones only: a "Start a project" button pinned to the bottom of the screen (every page but Contact).
     sticky = (f'<div class="m-cta"><a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a></div>\n'
               if mobile_cta else '')
     return f'''{cta}</main>
@@ -431,7 +431,7 @@ home += f'''<section class="hero">
   </div>
 </section>
 '''
-home += footer(mobile_cta=True)
+home += footer()
 write('index.html', home)
 
 # ---------------- WORK ----------------
@@ -843,6 +843,6 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
   <ol class="ct-next">{next_items}</ol>
 </div></section>
 '''
-contact += footer(with_cta=False)
+contact += footer(with_cta=False, mobile_cta=False)
 write('contact.html', contact)
 print('built', [p[0] for p in PAGES])

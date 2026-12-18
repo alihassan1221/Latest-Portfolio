@@ -935,7 +935,7 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 860px) {
   /* compact button (same shape as the others), centred, level with the WhatsApp button so the two never overlap */
   .m-cta { position: fixed; left: 50%; bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + .3rem + env(safe-area-inset-bottom)); z-index: 65; display: block; opacity: 0; visibility: hidden; transform: translate(-50%, 140%); transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
-  .m-cta.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+  .m-cta.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .2s var(--ease), transform .3s var(--ease); }
   .m-cta .btn-x { position: relative; overflow: hidden; isolation: isolate; padding: .75rem 1.3rem; gap: .45rem; font-size: .95rem; white-space: nowrap; box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 8px 26px -10px rgba(255, 181, 71, .6); }
   .m-cta .btn-x svg { width: 1.05rem; height: 1.05rem; }
   /* animation: a light sheen sweeps across, the arrow nudges forward, and a soft amber glow breathes */
