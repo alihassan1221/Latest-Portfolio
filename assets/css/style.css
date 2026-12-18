@@ -1321,3 +1321,13 @@ body.is-leaving { opacity: 0; }
   .hc-name h3 { font-size: 1.08rem; }
   .svx-title p, .svx-points li { font-size: .92rem; }
 }
+
+/* Home: original grids on tablet/desktop, carousel and service list on phones only */
+.page-index .pcar, .page-index .svxs { display: none; }
+@media (max-width: 767px) {
+  .page-index .home-desk { display: none; }
+  .page-index .pcar { display: block; }
+  .page-index .svxs { display: block; }
+}
+/* featured project keeps its bigger card, but its title matches the others */
+.page-index .pcard--feat .pc-title { font-size: clamp(1.3rem, 2vw, 1.6rem); }

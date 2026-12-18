@@ -321,7 +321,7 @@ def project_card(i, c):
     line_html = f'<p class="pc-desc">{line}</p>' if line else ''
     tag_html = ''.join(f'<li>{t}</li>' for t in tags)
     preview = MOCKS[mock].replace(f' data-id="{mock}"', '')
-    return (f'<a class="pcard" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+    return (f'<a class="pcard{" pcard--feat" if i == 0 else ""}" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
             f'<span class="pc-spot" aria-hidden="true"></span>'
             f'<div class="pc-preview" aria-hidden="true">{preview}</div>'
             f'<div class="pc-body"><div class="pc-meta"><span class="pc-cat">{cat}</span>{badge_html}</div>'
@@ -520,6 +520,7 @@ home += f'''<section class="hero">
       <h2 class="reveal">{lines('Recent work')}</h2>
       <p data-fade>CRMs, websites and mobile apps, built for real businesses.</p>
     </div>
+    <div class="pgrid home-desk">{project_cards}</div>
     {project_carousel}
     <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
   </div>
@@ -529,8 +530,9 @@ home += f'''<section class="hero">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">{lines('What I can build for you')}</h2>
-      <p data-fade>Four things I do best, and what each one includes.</p>
+      <p data-fade>Four things I do best.</p>
     </div>
+    <div class="sgrid home-desk">{service_cards}</div>
     <ol class="svxs">{service_rows}</ol>
     <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
   </div>
