@@ -17,7 +17,7 @@ CSS_V = ver('assets/css/style.css')
 # ---------------- Graphite palette ----------------
 # style.css stays the single source. The build writes style-graphite.css from it, swapping the navy-tinted
 # colours for neutral graphite ones (amber accent unchanged). Pages listed in GRAPHITE_PAGES use that copy.
-GRAPHITE_PAGES = {'index.html'}
+GRAPHITE_PAGES = {'index.html', 'projects.html', 'about.html', 'services.html', 'contact.html'}
 GRAPHITE = {
     '#0b1020': '#0a0a0c', '#10172b': '#111114', '#18213a': '#1a1a1f', '#121a2e': '#141417', '#0e1526': '#0f0f12',
     '#0f1628': '#121215', '#e9edf7': '#ededef', '#c3cbe2': '#c8c8cd', '#c9d0e3': '#cbcbd0', '#b9c2d9': '#bdbdc3',
