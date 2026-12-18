@@ -1453,3 +1453,11 @@ body.is-leaving { opacity: 0; }
   .page-index .proof .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-index .proof .habits li { padding: .9rem 1rem; font-size: .92rem; }
 }
+
+/* ---------- Home headings on desktop: calmer sizes, no clipped descenders ---------- */
+@media (min-width: 576px) {
+  .page-index .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); }
+  .page-index .cta-card h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.08; }
+}
+/* heading lines are masked for the reveal animation; give letters like g, y and p room below */
+.page-index .line { padding-bottom: .18em; margin-bottom: -.18em; }
