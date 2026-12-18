@@ -176,7 +176,7 @@ def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
 
-def footer(with_cta=True):
+def footer(with_cta=True, mobile_cta=False):
     cta = f'''<section class="cta-wrap">
   <div class="wrap">
     <div class="cta-card">
@@ -200,6 +200,9 @@ def footer(with_cta=True):
 </section>
 ''' if with_cta else ''
     pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
+    # Phones only: a "Start a project" button pinned to the bottom of the screen (home page).
+    sticky = (f'<div class="m-cta"><a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a></div>\n'
+              if mobile_cta else '')
     return f'''{cta}</main>
 <footer class="site-footer">
   <div class="wrap">
@@ -225,7 +228,7 @@ def footer(with_cta=True):
     </div>
   </div>
 </footer>
-<a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+{sticky}<a class="wa-float li-float" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Connect with Ali on LinkedIn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="#fff"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
 <a class="wa-float" href="https://wa.me/{WHATSAPP_NUMBER}?text=Hi%20Ali%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Ali on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="#fff"><path d="{WA_D}"/></svg></a>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
@@ -428,7 +431,7 @@ home += f'''<section class="hero">
   </div>
 </section>
 '''
-home += footer()
+home += footer(mobile_cta=True)
 write('index.html', home)
 
 # ---------------- WORK ----------------

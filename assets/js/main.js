@@ -127,6 +127,15 @@
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
+  /* ---- phones, home page: "Start a project" button shows once the hero has scrolled out of view ---- */
+  const mCta = $('.m-cta');
+  const heroEl = $('.hero');
+  if (mCta && heroEl) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => mCta.classList.toggle('is-on', !en.isIntersecting), { threshold: 0 }).observe(heroEl);
+    } else mCta.classList.add('is-on');
+  }
+
   /* ---- copy-to-clipboard buttons (email in the closing panel) ---- */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
     try {
