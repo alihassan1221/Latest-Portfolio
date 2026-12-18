@@ -700,7 +700,7 @@ def more_card(c):
 
 # Phones: the same curved slider as home with the five main projects; the picked project's details sit under it,
 # and the two smaller builds follow as a short list
-WORK_CARDS = [c for c in CARDS if c[0] != 'dropshipping']
+WORK_CARDS = CARDS + [('inventory', '07 · Internal tool', 'mint', '', 'Inventory management', '', ['React', 'Node.js'], 'kanban')]
 WORK_SMALL = ['dropshipping', 'inventory']
 WKS_ICON = {'dropshipping': 'plug', 'inventory': 'kanban'}
 
@@ -710,6 +710,22 @@ def small_row(id_):
     return (f'<li class="wks" id="m-{id_}"><span class="wks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="{ICONS[WKS_ICON[id_]]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
             f'<div><small>{cat}</small><h3>{title}</h3><p>{line}</p>'
             f'<ul class="wk-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul></div></li>')
+
+
+# Every real screenshot of a project: a strip of thumbnails that opens the full-screen viewer
+GALS = {'aimyadvance': ('aimyadvance', ADV_SHOTS, False), 'aimyunderwriting': ('aimyunderwriting', AIMU_SHOTS, False),
+        'haleemabibi': ('haleema', HALEEMA_SHOTS, False), 'playfootball': ('playfootball', PF_SHOTS, True)}
+
+
+def shot_strip(id_):
+    if id_ not in GALS:
+        return ''
+    folder, shots, phone = GALS[id_]
+    g = gallery(folder, '', shots, '')
+    strip = g[g.index('<ul class="shots'):g.index('</dialog>') + len('</dialog>')]
+    if phone:
+        strip = strip.replace('<ul class="shots', '<ul class="shots shots--phone', 1).replace('class="lb"', 'class="lb lb--phone"', 1)
+    return strip
 
 
 def work_detail(id_):
@@ -723,6 +739,9 @@ def work_detail(id_):
         m = next(c for c in MORE if c[0] == id_)
         _, cat, colour, title, line, stack, mock, links = m
         body = f'<p class="wk-sum">{line}</p>'
+    gal = shot_strip(id_)
+    if gal:
+        body = body.replace('<ul class="wk-facts">', f'<div class="hb-show wkd-gal"><p class="wkd-label">Screens · tap to open</p>{gal}</div><ul class="wk-facts">', 1)
     return (f'<div class="wkd" data-for="{id_}" hidden><h2>{title}</h2>{body}'
             f'<ul class="wk-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul>{link_btns(links)}</div>')
 
@@ -731,8 +750,6 @@ work_ids = [c[0] for c in WORK_CARDS]
 work_mobile = (f'<section class="wk-m"><div class="wrap">'
                + carousel([home_card(i, c) for i, c in enumerate(WORK_CARDS)], 'pcar pcar--work', work_ids)
                + f'<div class="wkd-box" aria-live="polite">{"".join(work_detail(i) for i in work_ids)}</div>'
-               + f'<div class="wks-wrap"><h2>More projects</h2><p>Smaller builds from my time at Focusteck.</p>'
-               + f'<ul class="wks-list">{"".join(small_row(i) for i in WORK_SMALL)}</ul></div>'
                + '<p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>'
                + '</div></section>')
 
@@ -769,13 +786,24 @@ def show_visual(id_, badge):
             f'<span class="hc-badge hc-badge--{kind}">{badge}</span></div><div class="{cls}">{media}</div></div>')
 
 
+def show_vis(id_, badge):
+    gal = shot_strip(id_)
+    if not gal:
+        return f'<div class="wkx-vis">{show_visual(id_, badge)}</div>'
+    n = len(GALS[id_][1])
+    frame = show_visual(id_, badge).replace('<div class="hcard" aria-hidden="true">', '<div class="hcard wkx-open">', 1)
+    pill = f'<button type="button" class="shot-thumb wkx-all" data-lb="0">View all {n} screens<span aria-hidden="true">{ARROW}</span></button>'
+    frame = frame[:-len('</div>')] + pill + '</div>'
+    return f'<div class="wkx-vis hb-show">{frame}{gal}</div>'
+
+
 def show_panel(c):
     id_, num, cat, colour, badge, title, summary, facts, points, stack, links = c
     pts = f'<ul class="wk-points">{"".join(f"<li>{CHECK}<span>{p}</span></li>" for p in points)}</ul>' if points else ''
     return f'''<article class="wkx-p" id="{id_}">
   <div class="wkx-head"><div class="wk-top"><span class="wk-num">{num}</span><span class="wk-cat">{cat}</span></div>
   <h2>{title}</h2><p class="wk-sum">{summary}</p></div>
-  <div class="wkx-vis">{show_visual(id_, badge)}</div>
+  {show_vis(id_, badge)}
   <div class="wkx-info{' wkx-info--solo' if not points else ''}"><ul class="wk-facts">{''.join(f'<li><span>{k}</span><b>{v}</b></li>' for k, v in facts)}</ul>{pts}</div>
   <div class="wkx-end"><ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>{link_btns(links)}</div>
 </article>
