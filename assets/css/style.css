@@ -1491,3 +1491,6 @@ body.is-leaving { opacity: 0; }
   .page-index .hero::after { background: radial-gradient(70% 38% at 20% 34%, rgba(255, 181, 71, .12), transparent 72%), radial-gradient(60% 30% at 90% 70%, rgba(86, 214, 196, .05), transparent 70%); }
 }
 @media (prefers-reduced-motion: reduce) { .page-index .hero::after { animation: none; } }
+
+/* Screenshot pan never moves the image further than its own bottom edge (no empty strip under it). */
+@keyframes hc-pan { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(min(0px, calc(-100% + var(--mh)))); } 100% { transform: translateY(0); } }

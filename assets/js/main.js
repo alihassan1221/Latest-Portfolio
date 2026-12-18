@@ -289,8 +289,11 @@
   /* ---- project screenshots: tell the scroll animation how tall the visible window is ---- */
   const shots = $$('.hc-media--shot');
   if (shots.length) {
-    const size = () => shots.forEach(m => { if (m.clientHeight) m.style.setProperty('--mh', m.clientHeight + 'px'); });
-    size(); addEventListener('resize', size); addEventListener('load', size);
+    const set = m => { if (m.clientHeight) m.style.setProperty('--mh', m.clientHeight + 'px'); };
+    shots.forEach(set);
+    /* the window's height can change after load (fonts, the cards beside it), so re-measure whenever it does */
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => set(e.target))); shots.forEach(m => ro.observe(m)); }
+    else { const all = () => shots.forEach(set); addEventListener('resize', all); addEventListener('load', all); }
   }
 
   /* ---- home services line: fills as you scroll, each dot lights up when its card reaches the middle ---- */
