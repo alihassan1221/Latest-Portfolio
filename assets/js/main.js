@@ -127,14 +127,17 @@
     if (heroCopy) gsap.to(heroCopy, { yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   }
 
-  /* ---- phones: "Start a project" button shows the moment the top section (hero or page header) is fully scrolled off ---- */
+  /* ---- phones: "Start a project" button shows once the top content has scrolled under the menu bar ---- */
+  // Trigger point: the hero's own buttons (home) or the page title (other pages) sliding under the top menu bar.
   const mCta = $('.m-cta');
-  const topEl = $('.hero') || $('.page-head');
+  const topEl = $('.hero .hero-actions') || $('.page-head h1') || $('.hero') || $('.page-head');
+  const navEl = $('.site-nav');
   if (mCta && topEl) {
     let ticking = false;
     const check = () => {
       ticking = false;
-      mCta.classList.toggle('is-on', topEl.getBoundingClientRect().bottom <= 0);
+      const navH = navEl ? navEl.getBoundingClientRect().bottom : 0;
+      mCta.classList.toggle('is-on', topEl.getBoundingClientRect().bottom <= navH);
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } };
     addEventListener('scroll', onScroll, { passive: true });
