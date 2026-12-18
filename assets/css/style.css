@@ -1064,7 +1064,8 @@ body.is-leaving { opacity: 0; }
 }
 
 /* ---- Home, round 2: quieter hero ---- */
-.page-index .hero { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.page-index .hero { padding-bottom: clamp(7rem, 10vw, 8.5rem); }
+.page-index .marquee--hero { background: rgba(16, 23, 43, .4); border-top-color: var(--edge); }
 /* network sits behind the frames, fades out behind the text */
 .page-index .hero-canvas-holder { -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 70%); mask-image: linear-gradient(90deg, transparent 15%, #000 70%); }
 .page-index .hero-canvas-holder.is-live { opacity: .5; }

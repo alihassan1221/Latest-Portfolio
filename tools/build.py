@@ -404,6 +404,9 @@ home += f'''<section class="hero">
       </div></div>
     </div>
   </div>
+  <div class="marquee marquee--hero" aria-label="Technologies I work with">
+    <div class="marquee-track">{marquee_set}{marquee_set}</div>
+  </div>
 </section>
 
 <section class="section">
