@@ -1164,7 +1164,7 @@ body.is-leaving { opacity: 0; }
 .lb--phone .lb-cap { white-space: normal; font-size: .86rem; line-height: 1.35; }
 
 /* Hero phone: modern full-screen phone (thin even bezel, big rounded corners, Dynamic Island, side buttons) */
-.hf-phone { width: 26%; right: 8%; bottom: -4%; }
+.hf-phone { width: 22%; right: 9%; bottom: -2%; }
 .hf-phone .hf-in { padding: 5px; border-radius: 30px; border: 0; background: linear-gradient(145deg, #5a6378, #262c3a 30%, #1a1f2b 60%, #474f62); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12) inset, 0 40px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(0, 0, 0, .6); }
 .hf-phone .pf-cycle { aspect-ratio: 9 / 19.5; border-radius: 25px; padding-top: 0; box-shadow: 0 0 0 2px #000; }
 /* black status area above the screenshot so the island sits on the app's own black */
