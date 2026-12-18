@@ -14,7 +14,8 @@ def ver(path):
 CSS_V = ver('assets/css/style.css')
 JS_V = ver('assets/js/main.js')
 LOGO_V = ver('assets/img/logo.svg')
-OG_V = ver('assets/img/og.jpg')  # link preview image; regenerate with tools/og.sh
+OG_V = ver('assets/img/og.jpg')
+CV_V = ver('assets/Ali_Hassan_CV.pdf')  # CV download; regenerate with tools/cv.sh  # link preview image; regenerate with tools/og.sh
 PHOTO_V = ver('assets/img/ali.jpg')
 
 # ---------------- CONFIG: edit these ----------------
@@ -24,8 +25,8 @@ SITE = 'https://latest-portfolio-snowy-phi.vercel.app'
 UPWORK = 'https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share'
 LINKEDIN = 'https://www.linkedin.com/in/alihassan-dev'
 GITHUB = 'https://github.com/alihassan1221'
-WHATSAPP_NUMBER = '447553365242'
-WHATSAPP_LABEL = '+44 7553 365242'
+WHATSAPP_NUMBER = '923016244948'
+WHATSAPP_LABEL = '+92 301 6244948'
 # Store links for the mobile apps. Leave '' until you have them; filled links show as buttons on the Work page.
 PLAYFOOTBALL_PLAY = ''
 PLAYFOOTBALL_IOS = ''
@@ -141,6 +142,13 @@ def head(title, desc, fname):
 '''
 
 
+DL_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>'
+
+
+def cv_button(label='Download CV', extra=''):
+    return f'<a class="btn-x btn-line btn-cv{extra}" href="assets/Ali_Hassan_CV.pdf?v={CV_V}" download="Ali_Hassan_CV.pdf" title="Download CV (PDF)" aria-label="{label} (PDF)">{DL_ICON}<span>{label}</span></a>'
+
+
 def nav(current):
     items = ''.join(
         f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
@@ -150,7 +158,7 @@ def nav(current):
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-panel"><span></span><span></span></button>
     <div class="nav-panel" id="nav-panel">
       <ul class="nav-links">{items}</ul>
-      <a class="btn-x btn-line" href="contact.html">Start a project</a>
+      <div class="nav-actions">{cv_button()}<a class="btn-x btn-signal" href="contact.html">Start a project</a></div>
     </div>
   </div>
 </header>
@@ -657,6 +665,7 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
   <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
+  <p class="xps-cv" data-fade>{cv_button('Download full CV')}</p>
 </div></section>
 <section class="section pt-0"><div class="wrap">
   <div class="ab-two">

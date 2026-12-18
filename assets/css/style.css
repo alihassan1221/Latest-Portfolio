@@ -948,3 +948,21 @@ body.is-leaving { opacity: 0; }
 @keyframes mcta-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 @keyframes mcta-glow { 0%, 100% { box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 8px 26px -10px rgba(255, 181, 71, .55); } 50% { box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 0 0 5px rgba(255, 181, 71, .16), 0 10px 32px -6px rgba(255, 181, 71, .75); } }
 @media (prefers-reduced-motion: reduce) { .m-cta, .m-cta.is-on { transition: none; } .m-cta .btn-x, .m-cta .btn-x::before, .m-cta .btn-x svg { animation: none !important; } .m-cta .btn-x::before { display: none; } }
+
+/* ---------- Header actions: Download CV + Start a project ---------- */
+.nav-actions { display: flex; align-items: center; gap: .6rem; }
+.nav-actions .btn-x { padding: .62rem 1.05rem; font-size: .93rem; white-space: nowrap; }
+.btn-cv { gap: .5rem; }
+.btn-cv svg { flex: none; width: 17px; height: 17px; transition: transform .25s var(--ease); }
+.btn-cv:hover svg { transform: translateY(2px); }
+.btn-cv:hover { border-color: var(--signal); color: var(--signal); }
+@media (min-width: 861px) and (max-width: 1120px) {
+  .nav-panel { gap: 1.3rem; }
+  .nav-links { gap: 1.25rem; }
+}
+@media (max-width: 860px) {
+  .nav-actions { flex-direction: column; align-items: stretch; width: 100%; gap: .7rem; }
+  .nav-actions .btn-x { justify-content: center; padding: .9rem 1.2rem; font-size: 1rem; }
+}
+.xps-cv { margin: 1.6rem 0 0; }
+@media (min-width: 861px) and (max-width: 1060px) { .nav-actions .btn-cv { padding-inline: .8rem; } .nav-actions .btn-cv span { display: none; } }
