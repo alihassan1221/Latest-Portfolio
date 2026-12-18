@@ -23,7 +23,7 @@
   /* ---- page transitions ---- */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (!a || reduced || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!a || e.defaultPrevented || reduced || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
     if (!/\.html?$|\/$/.test(url.pathname)) return;
@@ -224,6 +224,39 @@
       pcards.forEach(c => io.observe(c));
     } else pcards.forEach(c => c.classList.add('is-in'));
   }
+
+  /* ---- home projects carousel: swipe or scroll natively, arrow buttons, counter, tap a side card to bring it in ---- */
+  $$('.pcar').forEach(car => {
+    const track = $('.pcar-track', car), slides = $$('.pcar-slide', car);
+    const prev = $('.pcar-prev', car), next = $('.pcar-next', car), num = $('.pcar-count b', car);
+    let cur = -1, ticking = false;
+    const go = i => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      const s = slides[i];
+      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    const update = () => {
+      ticking = false;
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (best === cur) return;
+      cur = best;
+      slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); s.classList.toggle('is-before', i < cur); s.classList.toggle('is-after', i > cur); });
+      num.textContent = cur + 1;
+      prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    };
+    track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', () => { cur = -1; update(); });
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    slides.forEach((s, i) => s.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    update();
+  });
 
   /* ---- floating project preview on ledger rows ---- */
   const peek = $('.peek');

@@ -320,7 +320,7 @@ def project_card(i, c):
     line_html = f'<p class="pc-desc">{line}</p>' if line else ''
     tag_html = ''.join(f'<li>{t}</li>' for t in tags)
     preview = MOCKS[mock].replace(f' data-id="{mock}"', '')
-    return (f'<a class="pcard{" pcard--feat" if i == 0 else ""}" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
+    return (f'<a class="pcard" href="projects.html#{anchor}" style="--ac: rgb({CARD_COLOURS[colour]}); --ac-rgb: {CARD_COLOURS[colour]}">'
             f'<span class="pc-spot" aria-hidden="true"></span>'
             f'<div class="pc-preview" aria-hidden="true">{preview}</div>'
             f'<div class="pc-body"><div class="pc-meta"><span class="pc-cat">{cat}</span>{badge_html}</div>'
@@ -329,6 +329,20 @@ def project_card(i, c):
 
 
 project_cards = ''.join(project_card(i, c) for i, c in enumerate(CARDS))
+
+# Home: projects as a carousel (swipe on phones, arrow buttons everywhere, side cards peek in)
+CAR_PREV = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+project_carousel = (
+    '<div class="pcar">'
+    '<div class="pcar-track" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">'
+    + ''.join(f'<div class="pcar-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(CARDS)}">{project_card(i, c)}</div>'
+              for i, c in enumerate(CARDS)) +
+    '</div>'
+    '<div class="pcar-nav">'
+    f'<button type="button" class="pcar-btn pcar-prev" aria-label="Previous project">{CAR_PREV}</button>'
+    f'<span class="pcar-count" aria-live="polite"><b>1</b> / {len(CARDS)}</span>'
+    f'<button type="button" class="pcar-btn pcar-next" aria-label="Next project">{ARROW}</button>'
+    '</div></div>')
 
 # ---------------- HOME: service cards ----------------
 # Line icons; each draws itself when the card comes into view.
@@ -442,10 +456,10 @@ home += f'''<section class="hero">
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="reveal">{lines('Selected work')}</h2>
-      <p data-fade>Six projects I built and shipped. Three are live right now.</p>
+      <h2 class="reveal">{lines('Recent work')}</h2>
+      <p data-fade>CRMs, websites and mobile apps, built for real businesses.</p>
     </div>
-    <div class="pgrid">{project_cards}</div>
+    {project_carousel}
     <p class="mt-4"><a class="link-u" href="projects.html">All projects</a></p>
   </div>
 </section>
