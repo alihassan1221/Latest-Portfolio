@@ -419,14 +419,15 @@ def service_card(s):
             f'<span class="pc-spot" aria-hidden="true"></span>'
             f'<div class="sc-top"><span class="sc-icon">{svg}</span><span class="sc-num">{num}</span></div>'
             f'<h3 class="sc-title">{title}</h3><p class="sc-desc">{line}</p>'
+            f'<ul class="sc-points">{"".join(f"<li>{CHECK}<span>{p}</span></li>" for p in SERVICE_POINTS[num])}</ul>'
             f'<ul class="pc-tags">{tag_html}</ul>'
             f'<a class="sc-proof" href="projects.html#{anchor}">{proof}<span aria-hidden="true">{ARROW}</span></a></div>')
 
 
-service_cards = ''.join(service_card(s) for s in SERVICES)
 
 # ---------------- HOME: how I work, habits and stats ----------------
 CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+service_cards = ''.join(service_card(s) for s in SERVICES)
 
 
 def service_row(s):
@@ -541,10 +542,11 @@ home += f'''<section class="hero">
     <div class="sec-head">
       <h2 class="reveal">{lines('What I can build for you')}</h2>
       <p data-fade>Four things I do best.</p>
+      <a class="btn-x btn-line sec-more" href="services.html" data-fade>How I work<span aria-hidden="true">{ARROW}</span></a>
     </div>
     <div class="sgrid home-desk">{service_cards}</div>
     <ol class="svxs">{service_rows}</ol>
-    <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
+    <p class="mt-4 sec-more-m"><a class="link-u" href="services.html">How I work</a></p>
   </div>
 </section>
 

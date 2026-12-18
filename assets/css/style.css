@@ -1418,3 +1418,13 @@ body.is-leaving { opacity: 0; }
 .hgrid > .hcard { grid-column: auto; }
 @media (min-width: 768px) and (max-width: 991px) { .hgrid > .hcard--feat { grid-column: 1 / -1; } }
 @media (min-width: 992px) { .hgrid > .hcard--feat { grid-row: span 2; } }
+
+/* ---------- Home services on desktop/tablet: what each one includes ---------- */
+.sc-points { display: grid; gap: .5rem; list-style: none; margin: .35rem 0 .2rem; padding: .9rem 0 0; border-top: 1px solid rgba(255, 255, 255, .07); }
+.sc-points li { display: flex; align-items: flex-start; gap: .55rem; color: #c9d0e3; font-size: .9rem; line-height: 1.4; }
+.sc-points svg { flex: none; width: 18px; height: 18px; margin-top: 1px; padding: 3px; border-radius: 50%; background: rgba(255, 181, 71, .12); color: var(--signal); }
+.page-index .scard .pc-tags { margin-top: auto; padding-top: .3rem; }
+.page-index .scard .sc-proof { margin-top: 0; }
+/* "How I work": button beside the heading on desktop, plain link under the list on phones */
+.sec-more-m { display: none; }
+@media (max-width: 767px) { .sec-more-m { display: block; } }
