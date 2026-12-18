@@ -1461,3 +1461,9 @@ body.is-leaving { opacity: 0; }
 }
 /* heading lines are masked for the reveal animation; give letters like g, y and p room below */
 .page-index .line { padding-bottom: .18em; margin-bottom: -.18em; }
+
+/* Highlighted hero word: tight letter-spacing pushes the last letter past the word's box, where the gradient
+   and the mask stop. Give it room on the right, then pull the following space back so spacing is unchanged. */
+.rot { margin-right: -.08em; }
+.rot-w { padding-right: .08em; }
+.rot::after { right: .08em; }
