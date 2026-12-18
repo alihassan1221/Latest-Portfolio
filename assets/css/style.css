@@ -1236,32 +1236,6 @@ body.is-leaving { opacity: 0; }
 .svx + .svx { margin-top: 1rem; }
 .svx-dot { position: absolute; left: 0; top: 2rem; z-index: 1; width: 1.15rem; height: 1.15rem; border: 2px solid rgba(255, 255, 255, .22); border-radius: 50%; background: var(--ink); transition: border-color .5s, box-shadow .5s; }
 .svx.is-lit .svx-dot { border-color: var(--signal); box-shadow: 0 0 0 5px rgba(255, 181, 71, .12); }
-.svx-card { padding: clamp(1.2rem, 2.4vw, 1.8rem) clamp(1.2rem, 2.6vw, 2rem); border: 1px solid var(--edge, rgba(255, 255, 255, .08)); border-radius: var(--r-lg, 20px); background: var(--surface, rgba(255, 255, 255, .02)); transition: border-color .35s, background .35s; }
-.svx-card:hover { border-color: var(--edge-hi, rgba(255, 255, 255, .16)); background: rgba(255, 255, 255, .035); }
-.svx-head { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 1.1rem 1.3rem; margin-bottom: 1.3rem; }
-.svx-ic { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--edge, rgba(255, 255, 255, .08)); border-radius: 14px; background: rgba(255, 255, 255, .03); color: #d6dcec; }
-.svx-num { display: block; margin-bottom: .3rem; color: var(--signal); font: 600 .78rem/1 var(--body); letter-spacing: .14em; }
-.svx-title h3 { margin: 0 0 .35rem; color: #fff; font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.02em; }
-.svx-title p { margin: 0; color: var(--mute); }
-.svx-stack { padding: .35rem .85rem; border: 1px solid var(--edge, rgba(255, 255, 255, .08)); border-radius: 99px; color: #c3cbe2; font-size: .82rem; white-space: nowrap; }
-.svx-points { gap: .55rem; margin: 0 0 1.3rem; }
-.svx-points svg { background: rgba(255, 181, 71, .12); color: var(--signal); }
-.svx-proof { display: inline-flex; align-items: center; gap: .5rem; color: #e6eaf5; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .18); padding-bottom: .15rem; transition: color .25s, border-color .25s, gap .3s var(--ease); }
-.svx-proof svg { width: 1rem; height: 1rem; }
-.svx-proof:hover { color: var(--signal); border-color: var(--signal); gap: .75rem; }
-@media (min-width: 992px) {
-  .svx-head { margin-bottom: 1.5rem; }
-  .svx-points { grid-template-columns: repeat(3, 1fr); gap: .6rem 1.5rem; }
-}
-@media (max-width: 575px) {
-  .svx { padding-left: 2rem; }
-  .svx-head { grid-template-columns: auto 1fr; }
-  .svx-stack { grid-column: 1 / -1; justify-self: start; }
-  .svxs::before, .svxs::after { left: .45rem; }
-  .svx-dot { width: .95rem; height: .95rem; }
-}
-.svx-stack i { margin-inline: .45rem; font-style: normal; color: rgba(255, 255, 255, .3); }
-@media (max-width: 575px) { .svx-ic { display: none; } .svx-head { grid-template-columns: 1fr; gap: .9rem; } .svx-card { padding: 1.25rem 1.2rem; } }
 
 /* ---------- Home carousel: project card (browser bar, full-bleed screenshot, name along the bottom) ---------- */
 .pcar .hcard { display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .09); border-radius: 20px; background: #121a2e; box-shadow: 0 24px 50px rgba(0, 0, 0, .38); text-decoration: none; color: inherit; }
@@ -1309,3 +1283,45 @@ body.is-leaving { opacity: 0; }
 .pcar .is-active .hc-media--shot img { animation: hc-pan 11s cubic-bezier(.45, 0, .35, 1) infinite; }
 .pcar .is-active .hc-media--long img { animation-duration: 15s; }
 @media (prefers-reduced-motion: reduce) { .pcar .is-active .hc-media--shot img { animation: none; } }
+
+/* service cards v2: same language as the project cards (top bar, body, footer link row) */
+.svx-card { overflow: hidden; border: 1px solid rgba(255, 255, 255, .09); border-radius: 20px; background: #121a2e; box-shadow: 0 20px 44px rgba(0, 0, 0, .28); transition: border-color .35s; }
+.svx-card:hover { border-color: rgba(255, 181, 71, .3); }
+.svx-bar { display: flex; align-items: center; gap: .6rem; min-height: 3rem; padding: .55rem 1.1rem; background: #0e1526; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.svx-ic { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 9px; background: rgba(255, 181, 71, .1); color: var(--signal); }
+.svx-ic svg { width: 1.05rem; height: 1.05rem; }
+.svx-num { color: var(--signal); font: 600 .78rem/1 var(--body); letter-spacing: .14em; }
+.svx-kind { color: var(--mute); font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.svx-stack { display: flex; flex-wrap: wrap; margin: 0 0 0 auto; padding: 0; list-style: none; color: #9aa5c2; font-size: .82rem; }
+.svx-stack li:not(:last-child)::after { content: "·"; margin-inline: .5rem; color: rgba(255, 255, 255, .28); }
+.svx-body { padding: clamp(1.2rem, 2.4vw, 1.6rem) clamp(1.2rem, 2.4vw, 1.7rem); }
+.svx-title h3 { margin: 0 0 .4rem; color: #fff; font-family: var(--display); font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.02em; line-height: 1.15; }
+.svx-title p { margin: 0 0 1.2rem; color: var(--mute); }
+.svx-points { gap: .55rem; margin: 0; }
+.svx-points svg { background: rgba(255, 181, 71, .12); color: var(--signal); }
+.svx-proof { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem clamp(1.2rem, 2.4vw, 1.7rem); border-top: 1px solid rgba(255, 255, 255, .07); color: #e6eaf5; font-weight: 500; text-decoration: none; transition: background .3s, color .3s; }
+.svx-proof small { display: block; margin-bottom: .15rem; color: var(--mute); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.svx-proof-go { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border: 1px solid rgba(255, 255, 255, .14); border-radius: 50%; transition: border-color .3s, color .3s, transform .35s var(--ease); }
+.svx-proof-go svg { width: .95rem; height: .95rem; }
+.svx-proof:hover { background: rgba(255, 181, 71, .05); color: var(--signal); }
+.svx-proof:hover .svx-proof-go { border-color: var(--signal); transform: translateX(3px); }
+.svxs::before, .svxs::after { top: 1.5rem; bottom: 1.5rem; }
+.svx-dot { top: 1rem; }
+@media (min-width: 992px) { .svx-points { grid-template-columns: repeat(3, 1fr); gap: .6rem 1.5rem; } }
+@media (max-width: 575px) {
+  .svx { padding-left: 1.8rem; }
+  .svxs::before, .svxs::after { left: .4rem; }
+  .svx-dot { width: .9rem; height: .9rem; top: 1.05rem; }
+  .svx-bar { flex-wrap: wrap; row-gap: .45rem; }
+  .svx-stack { flex-basis: 100%; margin-left: 0; font-size: .8rem; }
+}
+
+/* phones: smaller headings across the home page */
+@media (max-width: 575px) {
+  .page-index .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  .page-index .proof h2 { font-size: 1.65rem; }
+  .page-index .cta-card h2, .page-index .cta-band h2 { font-size: 1.9rem; }
+  .svx-title h3 { font-size: 1.12rem; }
+  .hc-name h3 { font-size: 1.08rem; }
+  .svx-title p, .svx-points li { font-size: .92rem; }
+}
