@@ -434,7 +434,7 @@ def service_row(s):
       <div class="svx-title"><h3>{title}</h3><p>{line}</p></div>
       <ul class="wk-points svx-points">{points}</ul>
     </div>
-    <a class="svx-proof" href="projects.html#{anchor}"><span><small>Built with this</small>{proof.replace('See ', '')}</span><span class="svx-proof-go" aria-hidden="true">{ARROW}</span></a>
+    <a class="svx-proof" href="projects.html#{anchor}"><span><small>Example project</small>{proof.replace('See ', '')}</span><span class="svx-proof-go" aria-hidden="true">{ARROW}</span></a>
   </div>
 </li>'''
 
