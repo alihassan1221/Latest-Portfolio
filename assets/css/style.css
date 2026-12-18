@@ -998,9 +998,9 @@ body.is-leaving { opacity: 0; }
 .page-index .marquee--hero .marquee-track span::after { background: rgba(255, 255, 255, .22); width: .28rem; height: .28rem; }
 
 /* ---- Sections: more air, bigger quieter headings ---- */
-.page-index .section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+.page-index .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
 .page-index .section.pt-0 { padding-top: 0 !important; }
-.page-index .sec-head { gap: 1.1rem; margin-bottom: clamp(2.6rem, 5vw, 4.2rem); }
+.page-index .sec-head { gap: .9rem; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
 .page-index .sec-head h2 { font-size: clamp(2.3rem, 5vw, 4.4rem); letter-spacing: -.045em; }
 .page-index .sec-head p { color: var(--mute); font-size: 1.05rem; }
 .page-index .link-u { color: #c9d0e3; }
@@ -1118,5 +1118,6 @@ body.is-leaving { opacity: 0; }
 .av-me img, .cta-me img { filter: brightness(1.45) contrast(1.08) saturate(.9); object-position: 52% 40%; }
 .cta-me img { width: 4.4rem; height: 4.4rem; }
 /* Hero sizes to its content and starts right under the menu */
-.page-index .hero { min-height: 0; align-items: flex-start; padding-top: 7.6rem; }
-@media (max-width: 991px) { .page-index .hero { padding-top: 6.6rem; } }
+/* Hero fills the first screen; content starts just under the menu, skills strip sits on the bottom edge */
+.page-index .hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: 6.9rem; }
+@media (max-width: 991px) { .page-index .hero { padding-top: 6.2rem; } }
