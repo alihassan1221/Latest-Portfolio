@@ -149,7 +149,7 @@ def head(title, desc, fname):
 <link rel="stylesheet" href="assets/css/style.css?v={CSS_V}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"{NAME}","jobTitle":"Full-stack software engineer","worksFor":{{"@type":"Organization","name":"SimpleCode AI"}},"alumniOf":{{"@type":"CollegeOrUniversity","name":"University of Engineering and Technology"}},"url":"{SITE}","sameAs":["{LINKEDIN}","{GITHUB}"]}}</script>
 </head>
-<body id="top">
+<body id="top" class="page-{fname.rsplit('.', 1)[0]}">
 <a class="skip" href="#main">Skip to content</a>
 '''
 
