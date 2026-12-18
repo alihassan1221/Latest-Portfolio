@@ -358,8 +358,9 @@ def home_card(i, c):
     return (f'<a class="pcard hcard" href="projects.html#{anchor}">'
             f'<div class="hc-bar" aria-hidden="true"><i></i><i></i><i></i><span>{label}</span>{badge_html}</div>'
             f'<div class="{media_cls}" aria-hidden="true">{media}</div>'
-            f'<div class="hc-foot"><div class="hc-name"><h3>{title}</h3><small><b>{num}</b>{kind_txt}</small></div>'
-            f'<span class="hc-go">View<span aria-hidden="true">{ARROW}</span></span></div></a>')
+            f'<span class="hc-view" aria-hidden="true">View project<span>{ARROW}</span></span>'
+            f'<div class="hc-foot"><div class="hc-name"><small><b>{num}</b>{kind_txt}</small><h3>{title}</h3></div>'
+            f'<ul class="hc-stack">{"".join(f"<li>{t}</li>" for t in tags)}</ul></div></a>')
 
 # Home: projects as a carousel (swipe on phones, arrow buttons everywhere, side cards peek in)
 CAR_PREV = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
