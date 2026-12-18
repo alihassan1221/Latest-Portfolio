@@ -1177,3 +1177,17 @@ body.is-leaving { opacity: 0; }
 /* Screen matches the screenshots' shape; anchor to the bottom so the app's tab bar always shows */
 .hf-phone .pf-cycle { aspect-ratio: 9 / 20.3; }
 .hf-phone .pf-cycle img { object-position: 50% 100%; }
+
+/* Phones: home hero fits the first screen exactly like the original (pre-premium) layout */
+.hero-meta--m { display: none; }
+@media (max-width: 767px) {
+  .page-index .hero { min-height: 100vh; min-height: 100svh; align-items: center; padding-top: 7rem; padding-bottom: 9.5rem; }
+  .page-index .hero h1 { font-size: 2.7rem; letter-spacing: -.045em; line-height: .98; margin-bottom: 1.6rem; }
+  .page-index .hero .lede { font-size: 1.15rem; line-height: 1.55; margin-bottom: 2.2rem; }
+  .page-index .avail { margin-bottom: 1.6rem; font-size: .92rem; }
+  .page-index .avail--me { padding-top: .25rem; padding-bottom: .25rem; }
+  .page-index .av-me { width: 1.75rem; height: 1.75rem; }
+  .page-index .hero-meta--m { display: block; bottom: 4.6rem; }
+  .page-index .hero-meta--m .wrap { font-size: .92rem; color: var(--mute); }
+}
+@media (max-width: 767px) { .page-index .hero-meta--m .wrap > span:first-child { font: 400 .92rem/1.4 var(--body); letter-spacing: normal; text-transform: none; color: var(--mute); } }

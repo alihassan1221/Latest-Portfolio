@@ -434,6 +434,9 @@ home += f'''<section class="hero">
       </div></div>
     </div>
   </div>
+  <div class="hero-meta hero-meta--m" data-fade>
+    <div class="wrap"><span>Working remotely with clients worldwide</span></div>
+  </div>
   <div class="marquee marquee--hero" aria-label="Technologies I work with">
     <div class="marquee-track">{marquee_set}{marquee_set}</div>
   </div>
