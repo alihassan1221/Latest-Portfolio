@@ -259,7 +259,7 @@ def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
 
-def footer(with_cta=True, mobile_cta=True, me=False):
+def footer(with_cta=True, mobile_cta=True, me=True):
     me_html = (f'<div class="cta-me"><img src="assets/img/ali.jpg?v={PHOTO_V}" width="56" height="56" alt="Ali Hassan" loading="lazy">'
                f'<span><b>Talk to me directly</b><small>Ali Hassan · I reply within one working day</small></span></div>') if me else ''
     cta = f'''<section class="cta-wrap">
@@ -742,8 +742,17 @@ SHOW = [w[:10] + (w[11],) for w in WORK] + [
      'A cross-platform app, built once in React Native and released on the App Store and Play Store.',
      [('Company', 'Focusteck'), ('Platforms', 'iOS &amp; Android'), ('Stores', 'App Store &amp; Play')], [],
      ['React Native', 'iOS', 'Android'], store_links(RJLAWS_PLAY, RJLAWS_IOS)),
+    ('dropshipping', '06', 'Automation · E-commerce', 'amber', 'Tool', 'Dropshipping automation',
+     'Keeps products and orders in sync between AliExpress and Walmart, so nothing has to be copied by hand.',
+     [('Company', 'Focusteck'), ('Type', 'Automation tool'), ('Connects', 'AliExpress &amp; Walmart')], [],
+     ['React', 'Node.js', 'MongoDB', 'APIs'], []),
+    ('inventory', '07', 'Internal tool · Stock', 'mint', 'Internal', 'Inventory management',
+     'An internal web app the team uses to track and manage stock.',
+     [('Company', 'Focusteck'), ('Type', 'Internal web app'), ('Used by', 'The in-house team')], [],
+     ['React', 'Node.js'], []),
 ]
 SHOW_MOCK = {c[0]: c[7] for c in CARDS}
+SHOW_MOCK['inventory'] = 'kanban'
 
 
 def show_visual(id_, badge):
@@ -755,7 +764,7 @@ def show_visual(id_, badge):
     else:
         media = re.sub(r'<div class="mock-bar">.*?</div>', '', MOCKS[mock].replace(f' data-id="{mock}"', ''), count=1)
         cls = 'hc-media pc-preview'
-    kind = 'ai' if badge.startswith('AI') else 'live'
+    kind = 'ai' if badge.startswith('AI') else ('live' if badge == 'Live' else 'tool')
     return (f'<div class="hcard" aria-hidden="true"><div class="hc-bar"><i></i><i></i><i></i><span>{label}</span>'
             f'<span class="hc-badge hc-badge--{kind}">{badge}</span></div><div class="{cls}">{media}</div></div>')
 
@@ -779,7 +788,6 @@ showcase = f'''<section class="wkx"><div class="wrap wkx-grid">
     <p class="wkx-eyebrow">Featured projects</p>
     <ol class="wkx-list">{show_nav}</ol>
     <div class="wkx-prog" aria-hidden="true"><i></i></div>
-    <a class="wkx-more" href="#more">+2 more projects<span aria-hidden="true">{ARROW}</span></a>
   </div></aside>
   <div class="wkx-panels">{''.join(show_panel(c) for c in SHOW)}</div>
 </div></section>
@@ -787,8 +795,7 @@ showcase = f'''<section class="wkx"><div class="wrap wkx-grid">
 MORE_DESK = [c for c in MORE if c[0] != 'rjlaws']
 
 index = ''.join(f'<li><a href="#{c[0]}" style="{accent(c[3])}"><i>{c[1]}</i>{c[5]}</a></li>' for c in WORK) + \
-        f'<li><a href="#rjlaws" style="{accent("blue")}"><i>05</i>RJ Laws &amp; Sons</a></li>' + \
-        '<li><a href="#more" class="wk-index-more"><i>+2</i>More projects</a></li>'
+        ''.join(f'<li><a href="#{c[0]}" style="{accent(c[3])}"><i>{c[1]}</i>{c[5]}</a></li>' for c in SHOW[4:])
 
 work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, AI My Underwriting, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
 work += nav('projects.html')
@@ -800,10 +807,6 @@ work += f'''<section class="page-head page-head--work"><div class="wrap">
 {work_mobile}
 {showcase}
 <section class="wk-list"><div class="wrap">
-  <div class="wk-more" id="more">
-    <div class="wk-more-head"><h2>More projects</h2><p>Smaller builds from my time at Focusteck.</p></div>
-    <div class="mgrid mgrid--2">{''.join(more_card(c) for c in MORE_DESK)}</div>
-  </div>
   <p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>
 </div></section>
 '''

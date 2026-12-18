@@ -972,7 +972,7 @@ body.is-leaving { opacity: 0; }
    Premium look: HOME page (scoped to .page-index; other pages follow later)
    One accent (amber), neutral surfaces, calmer type, more air.
    ===================================================================== */
-.page-index, .page-projects .wk-m, .page-projects .wkx {
+.page-index, .page-projects .wk-m, .page-projects .wkx, .cta-wrap {
   --surface: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), var(--ink-2);
   --edge: rgba(255, 255, 255, .075);
   --edge-hi: rgba(255, 255, 255, .16);
@@ -1090,18 +1090,18 @@ body.is-leaving { opacity: 0; }
 .page-index .wa-float:hover svg { fill: #fff; }
 
 /* ---- Closing panel: neutral surface, one amber glow ---- */
-.page-index .cta-card { border-color: var(--edge); box-shadow: var(--hi); background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .08), transparent 60%), var(--surface); }
-.page-index .cta-card::before { opacity: .25; }
-.page-index .cta-mark { opacity: .035; }
-.page-index .cta-card h2 .hl { background: none; color: var(--signal); }
-.page-index .cta-lede { color: var(--mute); }
-.page-index .eyebrow-x { font-size: .72rem; }
-.page-index .cta-side { display: flex; flex-direction: column; gap: .9rem; align-self: center; }
-.page-index .cta-contacts { background: rgba(10, 10, 12, .45); border-color: var(--edge); }
-.page-index .cta-contacts li + li { border-top-color: var(--edge); }
-.page-index .cc-ic { color: #cbcbd0; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
-.page-index .cta-contacts li:nth-child(2) .cc-ic { color: #cbcbd0; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
-.page-index .cta-contacts li .cc-ic.cc-ic--wa { color: #25d366; background: rgba(37, 211, 102, .08); border-color: rgba(37, 211, 102, .2); }
+.cta-wrap .cta-card { border-color: var(--edge); box-shadow: var(--hi); background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .08), transparent 60%), var(--surface); }
+.cta-wrap .cta-card::before { opacity: .25; }
+.cta-wrap .cta-mark { opacity: .035; }
+.cta-wrap .cta-card h2 .hl { background: none; color: var(--signal); }
+.cta-wrap .cta-lede { color: var(--mute); }
+.cta-wrap .eyebrow-x { font-size: .72rem; }
+.cta-wrap .cta-side { display: flex; flex-direction: column; gap: .9rem; align-self: center; }
+.cta-wrap .cta-contacts { background: rgba(10, 10, 12, .45); border-color: var(--edge); }
+.cta-wrap .cta-contacts li + li { border-top-color: var(--edge); }
+.cta-wrap .cc-ic { color: #cbcbd0; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
+.cta-wrap .cta-contacts li:nth-child(2) .cc-ic { color: #cbcbd0; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
+.cta-wrap .cta-contacts li .cc-ic.cc-ic--wa { color: #25d366; background: rgba(37, 211, 102, .08); border-color: rgba(37, 211, 102, .2); }
 .cta-me { display: flex; align-items: center; gap: .9rem; padding: .2rem .4rem; }
 .cta-me img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 35%; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 0 0 4px rgba(255, 181, 71, .08); }
 .cta-me b { display: block; font-family: var(--display); font-weight: 650; font-size: 1.1rem; letter-spacing: -.02em; color: var(--text); }
@@ -1317,7 +1317,7 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 575px) {
   .page-index .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
   .page-index .proof h2 { font-size: 1.65rem; }
-  .page-index .cta-card h2, .page-index .cta-band h2 { font-size: 1.9rem; }
+  .cta-wrap .cta-card h2, .cta-wrap .cta-band h2 { font-size: 1.9rem; }
   .svx-title h3 { font-size: 1.12rem; }
   .hc-name h3 { font-size: 1.08rem; }
   .svx-title p, .svx-points li { font-size: .92rem; }
@@ -1357,28 +1357,28 @@ body.is-leaving { opacity: 0; }
 
 /* ---------- Home closing "Let's work together" panel on phones: tighter, full-width buttons, one contact card ---------- */
 @media (max-width: 767px) {
-  .page-index .cta-card { gap: 1.5rem; padding: 1.6rem 1.25rem 1.25rem; border-radius: 20px; }
-  .page-index .cta-card h2 { line-height: 1.15; }
-  .page-index .cta-card .eyebrow-x { margin-bottom: .8rem; font-size: .72rem; }
-  .page-index .cta-lede { margin: .9rem 0 1.3rem; font-size: .95rem; line-height: 1.55; }
-  .page-index .cta-actions { display: grid; grid-template-columns: 1fr; gap: .6rem; }
-  .page-index .cta-actions .btn-x { width: 100%; justify-content: center; }
+  .cta-wrap .cta-card { gap: 1.5rem; padding: 1.6rem 1.25rem 1.25rem; border-radius: 20px; }
+  .cta-wrap .cta-card h2 { line-height: 1.15; }
+  .cta-wrap .cta-card .eyebrow-x { margin-bottom: .8rem; font-size: .72rem; }
+  .cta-wrap .cta-lede { margin: .9rem 0 1.3rem; font-size: .95rem; line-height: 1.55; }
+  .cta-wrap .cta-actions { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+  .cta-wrap .cta-actions .btn-x { width: 100%; justify-content: center; }
   /* photo row and contacts share one card */
-  .page-index .cta-side { gap: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(10, 10, 12, .45); }
-  .page-index .cta-me { gap: .8rem; padding: .95rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
-  .page-index .cta-me img { width: 3rem; height: 3rem; box-shadow: 0 0 0 3px rgba(255, 181, 71, .14); }
-  .page-index .cta-me b { font-size: 1rem; }
-  .page-index .cta-me small { font-size: .8rem; }
-  .page-index .cta-contacts { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .page-index .cta-contacts li { gap: .75rem; padding: .75rem 1rem; border-radius: 0; }
-  .page-index .cta-contacts li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
-  .page-index .cc-ic { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
-  .page-index .cc-ic svg { width: 1rem; height: 1rem; }
-  .page-index .cta-contacts small { font-size: .66rem; }
-  .page-index .cta-contacts a { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
-  .page-index .cc-copy { display: none; }
+  .cta-wrap .cta-side { gap: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(10, 10, 12, .45); }
+  .cta-wrap .cta-me { gap: .8rem; padding: .95rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .cta-wrap .cta-me img { width: 3rem; height: 3rem; box-shadow: 0 0 0 3px rgba(255, 181, 71, .14); }
+  .cta-wrap .cta-me b { font-size: 1rem; }
+  .cta-wrap .cta-me small { font-size: .8rem; }
+  .cta-wrap .cta-contacts { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .cta-wrap .cta-contacts li { gap: .75rem; padding: .75rem 1rem; border-radius: 0; }
+  .cta-wrap .cta-contacts li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
+  .cta-wrap .cc-ic { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+  .cta-wrap .cc-ic svg { width: 1rem; height: 1rem; }
+  .cta-wrap .cta-contacts small { font-size: .66rem; }
+  .cta-wrap .cta-contacts a { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  .cta-wrap .cc-copy { display: none; }
 }
-@media (max-width: 340px) { .page-index .cta-contacts a { font-size: .8rem; } .page-index .cta-contacts li { padding-inline: .8rem; gap: .6rem; } }
+@media (max-width: 340px) { .cta-wrap .cta-contacts a { font-size: .8rem; } .cta-wrap .cta-contacts li { padding-inline: .8rem; gap: .6rem; } }
 
 /* ---------- Home "Recent work" on desktop/tablet: 3 projects, big card left, two stacked right ---------- */
 .hgrid { display: grid; gap: 1.25rem; }
@@ -1458,7 +1458,7 @@ body.is-leaving { opacity: 0; }
 /* ---------- Home headings on desktop: calmer sizes, no clipped descenders ---------- */
 @media (min-width: 576px) {
   .page-index .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); }
-  .page-index .cta-card h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.08; }
+  .cta-wrap .cta-card h2 { font-size: clamp(2.2rem, 3.8vw, 3.4rem); line-height: 1.08; }
 }
 /* heading lines are masked for the reveal animation; give letters like g, y and p room below */
 .page-index .line { padding-bottom: .18em; margin-bottom: -.18em; }
@@ -1620,3 +1620,10 @@ body.is-leaving { opacity: 0; }
 .mgrid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) !important; }
 .wkx ~ .wk-list .mcard { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important; background: var(--surface, #141417); border-color: rgba(255, 255, 255, .075); }
 .page-projects .wk-list { --surface: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #111114; }
+
+/* closing section on every page: room for descenders in the masked heading lines */
+.cta-wrap .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.hc-badge--tool { color: #cbcbd0; border-color: rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); }
+.wkx-info--solo .wk-facts li { display: block; }
+.wkx-info--solo .wk-facts span { margin-bottom: .3rem; }
+.wkx-info--solo .wk-facts b { text-align: left; }
