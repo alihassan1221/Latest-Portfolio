@@ -359,6 +359,13 @@ SERVICES = [
     ('03', 'pink', 'plug', 'APIs and automation', 'Connect your tools so manual work disappears.', ['Express.js', 'REST APIs'], 'dropshipping', 'See the dropshipping tool'),
     ('04', 'blue', 'phone', 'iOS and Android apps', 'One codebase, live on both app stores.', ['React Native', 'Firebase'], 'rjlaws', 'See RJ Laws &amp; Sons'),
 ]
+# What each service includes (home page list, keyed by number)
+SERVICE_POINTS = {
+    '01': ['Deal pipelines and live dashboards', 'Roles so each person sees the right data', 'Reports and exports your team actually uses'],
+    '02': ['Slot booking and calendars', 'Card payments with Stripe or Hyperpay', 'Every booking and payment on record'],
+    '03': ['Connect the tools you already pay for', 'Scheduled syncs instead of copy and paste', 'Clean REST APIs other apps can use'],
+    '04': ['One React Native codebase', 'Sign-in, push notifications and payments', 'Published to the App Store and Google Play'],
+}
 
 
 def service_card(s):
@@ -378,6 +385,29 @@ service_cards = ''.join(service_card(s) for s in SERVICES)
 
 # ---------------- HOME: how I work, habits and stats ----------------
 CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def service_row(s):
+    """Home: one service as a step on a vertical line, laid out like the About page's experience list."""
+    num, colour, icon, title, line, tags, anchor, proof = s
+    svg = (f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="{ICONS[icon]}" fill="none" '
+           f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    points = ''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in SERVICE_POINTS[num])
+    return f'''<li class="svx" data-fade>
+  <span class="svx-dot" aria-hidden="true"></span>
+  <div class="svx-card">
+    <div class="svx-head">
+      <span class="svx-ic">{svg}</span>
+      <div class="svx-title"><span class="svx-num">{num}</span><h3>{title}</h3><p>{line}</p></div>
+      <span class="svx-stack">{'<i aria-hidden="true">·</i>'.join(tags)}</span>
+    </div>
+    <ul class="wk-points svx-points">{points}</ul>
+    <a class="svx-proof" href="projects.html#{anchor}">{proof}<span aria-hidden="true">{ARROW}</span></a>
+  </div>
+</li>'''
+
+
+service_rows = ''.join(service_row(s) for s in SERVICES)
 HABITS = ['Plan written down', 'Progress shown early', 'Honest about bad ideas']
 habit_chips = ''.join(f'<li><span class="hb-check">{CHECK}</span>{h}</li>' for h in HABITS)
 
@@ -468,9 +498,9 @@ home += f'''<section class="hero">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="reveal">{lines('What I can build for you')}</h2>
-      <p data-fade>Four things I do best.</p>
+      <p data-fade>Four things I do best, and what each one includes.</p>
     </div>
-    <div class="sgrid">{service_cards}</div>
+    <ol class="svxs">{service_rows}</ol>
     <p class="mt-4"><a class="link-u" href="services.html">How I work</a></p>
   </div>
 </section>

@@ -286,6 +286,22 @@
     update();
   });
 
+  /* ---- home services line: fills as you scroll, each dot lights up when its card reaches the middle ---- */
+  $$('.svxs').forEach(list => {
+    const items = $$('.svx', list);
+    if (reduced) { items.forEach(i => i.classList.add('is-lit')); return; }
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      const r = list.getBoundingClientRect(), mid = innerHeight * .6;
+      list.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+      items.forEach(i => i.classList.toggle('is-lit', $('.svx-dot', i).getBoundingClientRect().top < mid));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    addEventListener('resize', run);
+    run();
+  });
+
   /* ---- floating project preview on ledger rows ---- */
   const peek = $('.peek');
   if (peek && window.matchMedia('(hover: hover) and (min-width: 992px)').matches) {
