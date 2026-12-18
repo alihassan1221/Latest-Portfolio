@@ -1428,3 +1428,28 @@ body.is-leaving { opacity: 0; }
 /* "How I work": button beside the heading on desktop, plain link under the list on phones */
 .sec-more-m { display: none; }
 @media (max-width: 767px) { .sec-more-m { display: block; } }
+
+/* ---------- Home "Clear scope" panel on desktop/tablet: heading + button, habits strip, stats row ---------- */
+@media (min-width: 768px) {
+  .page-index .proof { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head cta" "habits habits" "stats stats"; align-items: end; gap: 1.6rem 2rem; padding: clamp(2rem, 3.6vw, 3rem); }
+  .page-index .proof-head { grid-area: head; }
+  .page-index .proof-copy { display: contents; }
+  .page-index .proof .proof-cta { grid-area: cta; align-self: end; white-space: nowrap; }
+  /* the three habits: one panel split into three */
+  .page-index .proof .habits { grid-area: habits; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: .4rem 0 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(255, 255, 255, .02); }
+  .page-index .proof .habits li { padding: 1rem 1.2rem; border: 0; border-radius: 0; background: none; font-size: 1rem; }
+  .page-index .proof .habits li + li { border-left: 1px solid rgba(255, 255, 255, .07); }
+  /* the four stats: one panel split into four */
+  .page-index .proof .stats { grid-area: stats; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(255, 255, 255, .08); }
+  .page-index .proof .stat { display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.5rem; border: 0; border-radius: 0; background: #0f1628; box-shadow: none; transform: none; }
+  .page-index .proof .stat::after { left: 1.4rem; right: 1.4rem; }
+  .page-index .proof .stat .sc-icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+  .page-index .proof .stat .sc-icon svg { width: 1.1rem; height: 1.1rem; }
+  .page-index .proof .stat-num { margin: .9rem 0 .35rem; font-size: clamp(2.3rem, 3.4vw, 3rem); }
+  .page-index .proof .stat-label { font-size: .9rem; }
+  .page-index .proof .stat:hover { transform: none; background: #121a2e; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .page-index .proof .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-index .proof .habits li { padding: .9rem 1rem; font-size: .92rem; }
+}
