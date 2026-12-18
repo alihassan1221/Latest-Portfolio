@@ -23,7 +23,7 @@
   /* ---- page transitions ---- */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (!a || reduced || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!a || e.defaultPrevented || reduced || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
     if (!/\.html?$|\/$/.test(url.pathname)) return;
@@ -188,7 +188,8 @@
       box.scrollTop = 0;
     };
     $$('.shot-thumb', show).forEach(b => b.addEventListener('click', () => { go(+b.dataset.lb); lb.showModal(); }));
-    $('.mock--case', show).addEventListener('click', () => { go(0); lb.showModal(); });
+    const caseEl = $('.mock--case, .wkx-open', show);
+    if (caseEl) caseEl.addEventListener('click', () => { go(0); lb.showModal(); });
     $('.lb-prev', lb).addEventListener('click', () => go(i - 1));
     $('.lb-next', lb).addEventListener('click', () => go(i + 1));
     $('.lb-close', lb).addEventListener('click', () => lb.close());
@@ -224,6 +225,157 @@
     } else pcards.forEach(c => c.classList.add('is-in'));
   }
 
+  /* ---- home projects carousel: swipe or scroll natively, arrow buttons, counter, tap a side card to bring it in ---- */
+  $$('.pcar').forEach(car => {
+    const track = $('.pcar-track', car), slides = $$('.pcar-slide', car);
+    const prev = $('.pcar-prev', car), next = $('.pcar-next', car), num = $('.pcar-count b', car);
+    let cur = -1, ticking = false;
+    const go = i => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      const s = slides[i];
+      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    // curved 3D row: each card turns toward the middle, tips and drops a little, based on its live distance from the centre
+    const bend = mid => slides.forEach(s => {
+      const w = s.offsetWidth || 1;
+      const d = Math.max(-2.2, Math.min(2.2, (s.offsetLeft + w / 2 - mid) / w));
+      const a = Math.abs(d);
+      s.style.transform = `translateY(${Math.min(a * a, 4) * 22}px) rotateY(${-Math.max(-2, Math.min(2, d)) * 24}deg) rotateZ(${Math.max(-2, Math.min(2, d)) * 2.5}deg) scale(${Math.max(.86, 1 - a * .07)})`;
+      s.style.zIndex = 10 - Math.round(a);
+    });
+    const update = () => {
+      ticking = false;
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      bend(mid);
+      let best = 0, bd = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      if (best === cur) return;
+      cur = best;
+      slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); s.classList.toggle('is-before', i < cur); s.classList.toggle('is-after', i > cur); });
+      num.textContent = cur + 1;
+      prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+      car.dispatchEvent(new CustomEvent('pcar:change', { detail: { index: cur, slide: slides[cur] } }));
+    };
+    track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', () => { cur = -1; update(); });
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    slides.forEach((s, i) => s.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
+    // desktop: grab and drag the row with the mouse (touch already swipes natively)
+    let dragX = null, dragLeft = 0, dragged = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragX = e.clientX; dragLeft = track.scrollLeft; dragged = false;
+    });
+    window.addEventListener('pointermove', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      if (!dragged && Math.abs(dx) > 5) { dragged = true; car.classList.add('is-dragging'); }
+      if (dragged) track.scrollLeft = dragLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragX === null) return;
+      dragX = null;
+      if (dragged) { car.classList.remove('is-dragging'); requestAnimationFrame(() => { update(); go(cur); }); }
+    });
+    track.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    // open on the project named in the link (projects.html#playfootball), without a slide-in
+    const jump = smooth => {
+      const i = slides.findIndex(s => s.dataset.id && '#' + s.dataset.id === location.hash);
+      if (i < 0 || !car.offsetParent) return;
+      const s = slides[i];
+      if (smooth) go(i); else { track.scrollLeft = s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2; update(); }
+      // the long case studies are hidden on phones, so bring the slider itself into view
+      const sec = car.closest('section') || car;
+      scrollTo({ top: sec.getBoundingClientRect().top + scrollY - 70, behavior: smooth && !reduced ? 'smooth' : 'auto' });
+    };
+    requestAnimationFrame(() => jump(false));
+    addEventListener('hashchange', () => jump(true));
+    car.pcarGo = go;
+    update();
+  });
+
+  /* ---- Work page on phones: details of the project in the middle of the slider ---- */
+  $$('.wk-m').forEach(sec => {
+    const car = $('.pcar', sec), box = $('.wkd-box', sec), parts = $$('.wkd', sec);
+    const show = id => parts.forEach(p => {
+      const on = p.dataset.for === id;
+      if (on && p.hidden) { p.hidden = false; if (!reduced) p.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' }); }
+      else if (!on) p.hidden = true;
+    });
+    car.addEventListener('pcar:change', e => show(e.detail.slide.dataset.id));
+    // links to the smaller builds (projects.html#inventory) land on their row in the list
+    const toSmall = smooth => {
+      const row = location.hash && document.getElementById('m-' + location.hash.slice(1));
+      if (row && row.offsetParent) row.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' });
+    };
+    requestAnimationFrame(() => toSmall(false));
+    addEventListener('hashchange', () => toSmall(true));
+    const first = $('.pcar-slide.is-active', car) || $('.pcar-slide', car);
+    if (first) show(first.dataset.id);
+    // tapping the card in the middle jumps down to its details instead of reloading the page
+    $$('.pcar-slide', car).forEach(s => $('a', s).addEventListener('click', e => {
+      if (!s.classList.contains('is-active') || e.defaultPrevented) return;
+      e.preventDefault(); box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    }));
+  });
+
+  /* ---- Work page on desktop: the list on the left follows the project you are reading ---- */
+  $$('.wkx').forEach(sec => {
+    const panels = $$('.wkx-p', sec), links = $$('.wkx-list a', sec), bar = $('.wkx-prog', sec);
+    let cur = -1, ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * .45;
+      let best = 0;
+      panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) best = i; });
+      if (best !== cur) {
+        cur = best;
+        panels.forEach((p, i) => p.classList.toggle('is-active', i === cur));
+        links.forEach((l, i) => { l.classList.toggle('is-active', i === cur); if (i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      }
+      if (bar) {
+        const r = $('.wkx-panels', sec).getBoundingClientRect();
+        const prog = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height - innerHeight * .5)));
+        bar.style.setProperty('--p', prog.toFixed(3));
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+
+  /* ---- project screenshots: tell the scroll animation how tall the visible window is ---- */
+  const shots = $$('.hc-media--shot');
+  if (shots.length) {
+    const set = m => { if (m.clientHeight) m.style.setProperty('--mh', m.clientHeight + 'px'); };
+    shots.forEach(set);
+    /* the window's height can change after load (fonts, the cards beside it), so re-measure whenever it does */
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(es => es.forEach(e => set(e.target))); shots.forEach(m => ro.observe(m)); }
+    else { const all = () => shots.forEach(set); addEventListener('resize', all); addEventListener('load', all); }
+  }
+
+  /* ---- home services line: fills as you scroll, each dot lights up when its card reaches the middle ---- */
+  $$('.svxs').forEach(list => {
+    const items = $$('.svx', list);
+    if (reduced) { items.forEach(i => i.classList.add('is-lit')); return; }
+    let ticking = false;
+    const run = () => {
+      ticking = false;
+      const r = list.getBoundingClientRect(), mid = innerHeight * .6;
+      list.style.setProperty('--fill', Math.max(0, Math.min(1, (mid - r.top) / r.height)).toFixed(3));
+      items.forEach(i => i.classList.toggle('is-lit', $('.svx-dot', i).getBoundingClientRect().top < mid));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+    addEventListener('resize', run);
+    run();
+  });
+
   /* ---- floating project preview on ledger rows ---- */
   const peek = $('.peek');
   if (peek && window.matchMedia('(hover: hover) and (min-width: 992px)').matches) {
@@ -257,6 +409,60 @@
       'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1200 }) : setTimeout(load, 300);
     }
   }
+
+  /* ---- tech strip: scrolls by itself, and can be swiped or dragged either way (with a little momentum) ---- */
+  $$('.marquee').forEach(m => {
+    const track = $('.marquee-track', m);
+    if (!track) return;
+    m.classList.add('is-drag');
+    let x = 0, half = 0, last = 0, vel = 0, dragging = false, hovering = false, visible = true;
+    let startX = 0, startOff = 0, prevX = 0, prevT = 0, moved = 0;
+    const measure = () => { half = track.scrollWidth / 2; };
+    const wrap = () => { if (half > 0) { x %= half; if (x > 0) x -= half; } };
+    const paint = () => { track.style.transform = `translate3d(${x}px, 0, 0)`; };
+    const auto = () => (half / 38000);                 // same pace as before: half the track every 38 s
+    const tick = now => {
+      const dt = Math.min(now - (last || now), 64); last = now;
+      if (!dragging) {
+        if (Math.abs(vel) > 0.02) { x += vel * dt; vel *= Math.pow(0.9, dt / 16); }
+        else if (!hovering && !reduced) x -= auto() * dt;
+      }
+      wrap(); paint();
+      if (visible) requestAnimationFrame(tick); else last = 0;
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    new IntersectionObserver(([e]) => {
+      const was = visible; visible = e.isIntersecting;
+      if (visible && !was) requestAnimationFrame(tick);
+    }).observe(m);
+    requestAnimationFrame(tick);
+
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+    m.addEventListener('pointerdown', e => {
+      dragging = true; moved = 0; vel = 0;
+      startX = prevX = e.clientX; prevT = e.timeStamp; startOff = x;
+      try { m.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      m.classList.add('is-grabbing');
+    });
+    m.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      x = startOff + (e.clientX - startX); moved = Math.max(moved, Math.abs(e.clientX - startX));
+      const dt = e.timeStamp - prevT;
+      if (dt > 0) vel = vel * 0.6 + ((e.clientX - prevX) / dt) * 0.4;
+      prevX = e.clientX; prevT = e.timeStamp;
+    });
+    const end = e => {
+      if (!dragging) return;
+      dragging = false; m.classList.remove('is-grabbing');
+      if (e.timeStamp - prevT > 90) vel = 0;           // finger held still before letting go: no fling
+      vel = Math.max(-1.6, Math.min(1.6, vel));
+    };
+    m.addEventListener('pointerup', end);
+    m.addEventListener('pointercancel', end);
+  });
 
   /* ---- custom dropdowns: replace each native select in the form with a styled listbox ---- */
   $$('.field select').forEach((sel, n) => {
