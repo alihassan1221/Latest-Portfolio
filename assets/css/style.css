@@ -1174,3 +1174,6 @@ body.is-leaving { opacity: 0; }
 .hf-btn--a { left: -2px; top: 18%; height: 6%; }
 .hf-btn--b { left: -2px; top: 27%; height: 10%; }
 .hf-btn--c { right: -2px; top: 24%; height: 14%; background: linear-gradient(270deg, #2a303d, #6a7387); }
+/* Screen matches the screenshots' shape; anchor to the bottom so the app's tab bar always shows */
+.hf-phone .pf-cycle { aspect-ratio: 9 / 20.3; }
+.hf-phone .pf-cycle img { object-position: 50% 100%; }
