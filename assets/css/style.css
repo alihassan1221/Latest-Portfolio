@@ -929,3 +929,22 @@ body.is-leaving { opacity: 0; }
   .ct-links { flex: 1 1 auto; }
   .ct-link { justify-content: space-between; }
 }
+
+/* ---------- Phones: "Start a project" button that appears once the hero is scrolled past (home page) ---------- */
+.m-cta { display: none; }
+@media (max-width: 860px) {
+  /* compact button (same shape as the others), centred, level with the WhatsApp button so the two never overlap */
+  .m-cta { position: fixed; left: 50%; bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + .3rem + env(safe-area-inset-bottom)); z-index: 65; display: block; opacity: 0; visibility: hidden; transform: translate(-50%, 140%); transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
+  .m-cta.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+  .m-cta .btn-x { position: relative; overflow: hidden; isolation: isolate; padding: .75rem 1.3rem; gap: .45rem; font-size: .95rem; white-space: nowrap; box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 8px 26px -10px rgba(255, 181, 71, .6); }
+  .m-cta .btn-x svg { width: 1.05rem; height: 1.05rem; }
+  /* animation: a light sheen sweeps across, the arrow nudges forward, and a soft amber glow breathes */
+  .m-cta .btn-x::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: -1; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg); animation: mcta-sheen 3.2s ease-in-out infinite; }
+  .m-cta.is-on .btn-x { animation: mcta-glow 2.4s ease-in-out infinite; }
+  .m-cta .btn-x svg { animation: mcta-nudge 1.6s ease-in-out infinite; }
+  body:has(.m-cta) { padding-bottom: 2rem; }
+}
+@keyframes mcta-sheen { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@keyframes mcta-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@keyframes mcta-glow { 0%, 100% { box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 8px 26px -10px rgba(255, 181, 71, .55); } 50% { box-shadow: 0 14px 34px -8px rgba(0, 0, 0, .7), 0 0 0 5px rgba(255, 181, 71, .16), 0 10px 32px -6px rgba(255, 181, 71, .75); } }
+@media (prefers-reduced-motion: reduce) { .m-cta, .m-cta.is-on { transition: none; } .m-cta .btn-x, .m-cta .btn-x::before, .m-cta .btn-x svg { animation: none !important; } .m-cta .btn-x::before { display: none; } }
