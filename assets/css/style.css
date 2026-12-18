@@ -1196,3 +1196,9 @@ body.is-leaving { opacity: 0; }
   .page-index .hero .lede { margin-bottom: 1.3rem; }
   .page-index .hero-trust { margin-top: 1.2rem; padding-top: .9rem; gap: .8rem; }
 }
+
+/* Tech strip driven by script: no CSS animation, swipe/drag both ways, vertical page scroll still works */
+.marquee.is-drag { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.marquee.is-drag .marquee-track { animation: none; will-change: transform; }
+.marquee.is-drag.is-grabbing { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .marquee.is-drag .marquee-track { flex-wrap: nowrap; width: max-content; } }

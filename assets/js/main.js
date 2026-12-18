@@ -259,6 +259,60 @@
     }
   }
 
+  /* ---- tech strip: scrolls by itself, and can be swiped or dragged either way (with a little momentum) ---- */
+  $$('.marquee').forEach(m => {
+    const track = $('.marquee-track', m);
+    if (!track) return;
+    m.classList.add('is-drag');
+    let x = 0, half = 0, last = 0, vel = 0, dragging = false, hovering = false, visible = true;
+    let startX = 0, startOff = 0, prevX = 0, prevT = 0, moved = 0;
+    const measure = () => { half = track.scrollWidth / 2; };
+    const wrap = () => { if (half > 0) { x %= half; if (x > 0) x -= half; } };
+    const paint = () => { track.style.transform = `translate3d(${x}px, 0, 0)`; };
+    const auto = () => (half / 38000);                 // same pace as before: half the track every 38 s
+    const tick = now => {
+      const dt = Math.min(now - (last || now), 64); last = now;
+      if (!dragging) {
+        if (Math.abs(vel) > 0.02) { x += vel * dt; vel *= Math.pow(0.9, dt / 16); }
+        else if (!hovering && !reduced) x -= auto() * dt;
+      }
+      wrap(); paint();
+      if (visible) requestAnimationFrame(tick); else last = 0;
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    new IntersectionObserver(([e]) => {
+      const was = visible; visible = e.isIntersecting;
+      if (visible && !was) requestAnimationFrame(tick);
+    }).observe(m);
+    requestAnimationFrame(tick);
+
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+    m.addEventListener('pointerdown', e => {
+      dragging = true; moved = 0; vel = 0;
+      startX = prevX = e.clientX; prevT = e.timeStamp; startOff = x;
+      try { m.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      m.classList.add('is-grabbing');
+    });
+    m.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      x = startOff + (e.clientX - startX); moved = Math.max(moved, Math.abs(e.clientX - startX));
+      const dt = e.timeStamp - prevT;
+      if (dt > 0) vel = vel * 0.6 + ((e.clientX - prevX) / dt) * 0.4;
+      prevX = e.clientX; prevT = e.timeStamp;
+    });
+    const end = e => {
+      if (!dragging) return;
+      dragging = false; m.classList.remove('is-grabbing');
+      if (e.timeStamp - prevT > 90) vel = 0;           // finger held still before letting go: no fling
+      vel = Math.max(-1.6, Math.min(1.6, vel));
+    };
+    m.addEventListener('pointerup', end);
+    m.addEventListener('pointercancel', end);
+  });
+
   /* ---- custom dropdowns: replace each native select in the form with a styled listbox ---- */
   $$('.field select').forEach((sel, n) => {
     const id = sel.id || 'sel' + n;
