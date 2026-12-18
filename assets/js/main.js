@@ -325,6 +325,31 @@
     }));
   });
 
+  /* ---- Work page on desktop: the list on the left follows the project you are reading ---- */
+  $$('.wkx').forEach(sec => {
+    const panels = $$('.wkx-p', sec), links = $$('.wkx-list a', sec), bar = $('.wkx-prog', sec);
+    let cur = -1, ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = innerHeight * .45;
+      let best = 0;
+      panels.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) best = i; });
+      if (best !== cur) {
+        cur = best;
+        panels.forEach((p, i) => p.classList.toggle('is-active', i === cur));
+        links.forEach((l, i) => { l.classList.toggle('is-active', i === cur); if (i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      }
+      if (bar) {
+        const r = $('.wkx-panels', sec).getBoundingClientRect();
+        const prog = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height - innerHeight * .5)));
+        bar.style.setProperty('--p', prog.toFixed(3));
+      }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+
   /* ---- project screenshots: tell the scroll animation how tall the visible window is ---- */
   const shots = $$('.hc-media--shot');
   if (shots.length) {

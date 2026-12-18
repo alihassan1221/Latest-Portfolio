@@ -736,8 +736,59 @@ work_mobile = (f'<section class="wk-m"><div class="wrap">'
                + '<p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>'
                + '</div></section>')
 
+# Desktop: sticky showcase. The project list stays on the left while each project scrolls past on the right.
+SHOW = [w[:10] + (w[11],) for w in WORK] + [
+    ('rjlaws', '05', 'Mobile · App', 'blue', 'Live', 'RJ Laws &amp; Sons',
+     'A cross-platform app, built once in React Native and released on the App Store and Play Store.',
+     [('Company', 'Focusteck'), ('Platforms', 'iOS &amp; Android'), ('Stores', 'App Store &amp; Play')], [],
+     ['React Native', 'iOS', 'Android'], store_links(RJLAWS_PLAY, RJLAWS_IOS)),
+]
+SHOW_MOCK = {c[0]: c[7] for c in CARDS}
+
+
+def show_visual(id_, badge):
+    label, img = HOME_CARD_MEDIA[SHOW_MOCK[id_]]
+    mock = SHOW_MOCK[id_]
+    if img:
+        media = f'<img src="{img}" alt="" loading="lazy" decoding="async">'
+        cls = 'hc-media hc-media--shot' + (' hc-media--long' if mock == 'haleema' else '')
+    else:
+        media = re.sub(r'<div class="mock-bar">.*?</div>', '', MOCKS[mock].replace(f' data-id="{mock}"', ''), count=1)
+        cls = 'hc-media pc-preview'
+    kind = 'ai' if badge.startswith('AI') else 'live'
+    return (f'<div class="hcard" aria-hidden="true"><div class="hc-bar"><i></i><i></i><i></i><span>{label}</span>'
+            f'<span class="hc-badge hc-badge--{kind}">{badge}</span></div><div class="{cls}">{media}</div></div>')
+
+
+def show_panel(c):
+    id_, num, cat, colour, badge, title, summary, facts, points, stack, links = c
+    pts = f'<ul class="wk-points">{"".join(f"<li>{CHECK}<span>{p}</span></li>" for p in points)}</ul>' if points else ''
+    return f'''<article class="wkx-p" id="{id_}">
+  <div class="wkx-head"><div class="wk-top"><span class="wk-num">{num}</span><span class="wk-cat">{cat}</span></div>
+  <h2>{title}</h2><p class="wk-sum">{summary}</p></div>
+  <div class="wkx-vis">{show_visual(id_, badge)}</div>
+  <div class="wkx-info{' wkx-info--solo' if not points else ''}"><ul class="wk-facts">{''.join(f'<li><span>{k}</span><b>{v}</b></li>' for k, v in facts)}</ul>{pts}</div>
+  <div class="wkx-end"><ul class="wk-stack">{''.join(f'<li>{t}</li>' for t in stack)}</ul>{link_btns(links)}</div>
+</article>
+'''
+
+
+show_nav = ''.join(f'<li><a href="#{c[0]}"><b>{c[1]}</b><span><strong>{c[5]}</strong><small>{c[2]}</small></span></a></li>' for c in SHOW)
+showcase = f'''<section class="wkx"><div class="wrap wkx-grid">
+  <aside class="wkx-nav"><div class="wkx-nav-in">
+    <p class="wkx-eyebrow">Featured projects</p>
+    <ol class="wkx-list">{show_nav}</ol>
+    <div class="wkx-prog" aria-hidden="true"><i></i></div>
+    <a class="wkx-more" href="#more">+2 more projects<span aria-hidden="true">{ARROW}</span></a>
+  </div></aside>
+  <div class="wkx-panels">{''.join(show_panel(c) for c in SHOW)}</div>
+</div></section>
+'''
+MORE_DESK = [c for c in MORE if c[0] != 'rjlaws']
+
 index = ''.join(f'<li><a href="#{c[0]}" style="{accent(c[3])}"><i>{c[1]}</i>{c[5]}</a></li>' for c in WORK) + \
-        '<li><a href="#more" class="wk-index-more"><i>+3</i>More projects</a></li>'
+        f'<li><a href="#rjlaws" style="{accent("blue")}"><i>05</i>RJ Laws &amp; Sons</a></li>' + \
+        '<li><a href="#more" class="wk-index-more"><i>+2</i>More projects</a></li>'
 
 work = head(f'Work | {NAME}', 'Selected projects: AI My Advance CRM, AI My Underwriting, Haleema Bibi Welfare Foundation, Playfootball Me, RJ Laws & Sons, a dropshipping automation tool and an inventory management system.', 'projects.html')
 work += nav('projects.html')
@@ -747,11 +798,11 @@ work += f'''<section class="page-head page-head--work"><div class="wrap">
   <ul class="wk-index" data-fade>{index}</ul>
 </div></section>
 {work_mobile}
+{showcase}
 <section class="wk-list"><div class="wrap">
-{''.join(work_case(c) for c in WORK)}
   <div class="wk-more" id="more">
     <div class="wk-more-head"><h2>More projects</h2><p>Smaller builds from my time at Focusteck.</p></div>
-    <div class="mgrid">{''.join(more_card(c) for c in MORE)}</div>
+    <div class="mgrid mgrid--2">{''.join(more_card(c) for c in MORE_DESK)}</div>
   </div>
   <p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>
 </div></section>
