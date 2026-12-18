@@ -428,9 +428,9 @@ home += f'''<section class="hero">
         <div class="hf-body shot"><img src="assets/img/haleema/home.webp" alt="" decoding="async"></div>
       </div></div>
       <div class="hf hf-phone"><div class="hf-in">
-        <div class="hf-notch"></div>
+        <i class="hf-btn hf-btn--a"></i><i class="hf-btn hf-btn--b"></i><i class="hf-btn hf-btn--c"></i>
         <div class="hf-body pf-cycle"><img src="assets/img/playfootball/matches.webp" alt="" decoding="async"><img src="assets/img/playfootball/player-card.webp" alt="" decoding="async"><img src="assets/img/playfootball/welcome.webp" alt="" decoding="async"></div>
-        <span class="hf-cap">Playfootball Me<small>iOS &amp; Android · Hyperpay</small></span>
+        <i class="hf-island"></i>
       </div></div>
     </div>
   </div>
