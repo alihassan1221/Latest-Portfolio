@@ -1117,3 +1117,6 @@ body.is-leaving { opacity: 0; }
 .av-me { width: 2.15rem; height: 2.15rem; }
 .av-me img, .cta-me img { filter: brightness(1.45) contrast(1.08) saturate(.9); object-position: 52% 40%; }
 .cta-me img { width: 4.4rem; height: 4.4rem; }
+/* Hero sizes to its content and starts right under the menu */
+.page-index .hero { min-height: 0; align-items: flex-start; padding-top: 7.6rem; }
+@media (max-width: 991px) { .page-index .hero { padding-top: 6.6rem; } }
