@@ -698,8 +698,18 @@ def more_card(c):
 '''
 
 
-# Phones: the same curved slider as home, all seven projects; the picked project's details sit under it
-WORK_CARDS = CARDS + [('inventory', '07 · Internal tool', 'mint', '', 'Inventory management', '', ['React', 'Node.js'], 'kanban')]
+# Phones: the same curved slider as home with the five main projects; the picked project's details sit under it,
+# and the two smaller builds follow as a short list
+WORK_CARDS = [c for c in CARDS if c[0] != 'dropshipping']
+WORK_SMALL = ['dropshipping', 'inventory']
+WKS_ICON = {'dropshipping': 'plug', 'inventory': 'kanban'}
+
+
+def small_row(id_):
+    _, cat, colour, title, line, stack, mock, links = next(c for c in MORE if c[0] == id_)
+    return (f'<li class="wks" id="m-{id_}"><span class="wks-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="{ICONS[WKS_ICON[id_]]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+            f'<div><small>{cat}</small><h3>{title}</h3><p>{line}</p>'
+            f'<ul class="wk-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul></div></li>')
 
 
 def work_detail(id_):
@@ -721,6 +731,8 @@ work_ids = [c[0] for c in WORK_CARDS]
 work_mobile = (f'<section class="wk-m"><div class="wrap">'
                + carousel([home_card(i, c) for i, c in enumerate(WORK_CARDS)], 'pcar pcar--work', work_ids)
                + f'<div class="wkd-box" aria-live="polite">{"".join(work_detail(i) for i in work_ids)}</div>'
+               + f'<div class="wks-wrap"><h2>More projects</h2><p>Smaller builds from my time at Focusteck.</p>'
+               + f'<ul class="wks-list">{"".join(small_row(i) for i in WORK_SMALL)}</ul></div>'
                + '<p class="wk-note">Some names and figures are withheld under client agreements. Happy to walk you through any of these on a call.</p>'
                + '</div></section>')
 

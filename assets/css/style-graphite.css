@@ -1542,3 +1542,20 @@ body.is-leaving { opacity: 0; }
   .wk-m .wk-note { margin-top: 1.4rem; }
 }
 @media (max-width: 767px) { .page-projects .page-head--work h1 { font-size: min(2.25rem, 9.2vw); max-width: none; } }
+
+/* Work page on phones: the smaller builds as a short list under the slider */
+.wks-wrap { display: none; }
+@media (max-width: 767px) {
+  .wk-m .wks-wrap { display: block; margin-top: 2.4rem; }
+  .wks-wrap > h2 { font-size: 1.6rem; letter-spacing: -.035em; margin: 0 0 .3rem; }
+  .wks-wrap > p { color: var(--mute); margin: 0 0 1.1rem; font-size: .95rem; }
+  .wks-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .wks { display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1rem; border: 1px solid var(--edge); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--hi); scroll-margin-top: 84px; }
+  .wks-ic { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; color: var(--signal); background: rgba(255, 181, 71, .09); border: 1px solid rgba(255, 181, 71, .18); }
+  .wks > div { min-width: 0; }
+  .wks small { display: block; font: var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: .3rem; }
+  .wks h3 { font-size: 1.08rem; letter-spacing: -.02em; margin: 0 0 .35rem; }
+  .wks p { color: #c8c8cd; font-size: .9rem; line-height: 1.5; margin: 0 0 .75rem; }
+  .wks .wk-stack { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+  .wks .wk-stack li { font-size: .74rem; padding: .28rem .58rem; border-radius: 99px; border: 1px solid var(--edge); color: #cbcbd0; background: rgba(255, 255, 255, .03); }
+}

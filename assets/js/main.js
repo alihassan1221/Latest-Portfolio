@@ -309,6 +309,13 @@
       else if (!on) p.hidden = true;
     });
     car.addEventListener('pcar:change', e => show(e.detail.slide.dataset.id));
+    // links to the smaller builds (projects.html#inventory) land on their row in the list
+    const toSmall = smooth => {
+      const row = location.hash && document.getElementById('m-' + location.hash.slice(1));
+      if (row && row.offsetParent) row.scrollIntoView({ behavior: smooth && !reduced ? 'smooth' : 'auto', block: 'start' });
+    };
+    requestAnimationFrame(() => toSmall(false));
+    addEventListener('hashchange', () => toSmall(true));
     const first = $('.pcar-slide.is-active', car) || $('.pcar-slide', car);
     if (first) show(first.dataset.id);
     // tapping the card in the middle jumps down to its details instead of reloading the page
