@@ -913,8 +913,9 @@ how_cards = ''.join(
     for i, c, t, d in HOW)
 
 # Animated tech orbit for the middle of the About hero (wide screens only).
-ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint')]
-ORBIT_OUTER = [('Next.js', 'pink'), ('React Native', 'blue'), ('MongoDB', 'mint'), ('Figma', 'pink'), ('AWS', 'amber')]
+ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint'), ('JavaScript', 'amber')]
+ORBIT_OUTER = [('Next.js', 'pink'), ('Tailwind', 'mint'), ('React Native', 'blue'), ('Bootstrap', 'pink'),
+               ('MongoDB', 'mint'), ('REST APIs', 'amber'), ('Figma', 'pink')]
 
 
 def orbit_ring(items, cls):
