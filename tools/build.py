@@ -14,7 +14,8 @@ def ver(path):
 CSS_V = ver('assets/css/style.css')
 JS_V = ver('assets/js/main.js')
 LOGO_V = ver('assets/img/logo.svg')
-OG_V = ver('assets/img/og.jpg')  # link preview image; regenerate with tools/og.sh
+OG_V = ver('assets/img/og.jpg')
+CV_V = ver('assets/Ali_Hassan_CV.pdf')  # CV download; regenerate with tools/cv.sh  # link preview image; regenerate with tools/og.sh
 PHOTO_V = ver('assets/img/ali.jpg')
 
 # ---------------- CONFIG: edit these ----------------
@@ -24,8 +25,8 @@ SITE = 'https://latest-portfolio-snowy-phi.vercel.app'
 UPWORK = 'https://www.upwork.com/freelancers/~01c5f8f79ad003cd3e?mp_source=share'
 LINKEDIN = 'https://www.linkedin.com/in/alihassan-dev'
 GITHUB = 'https://github.com/alihassan1221'
-WHATSAPP_NUMBER = '447553365242'
-WHATSAPP_LABEL = '+44 7553 365242'
+WHATSAPP_NUMBER = '923016244948'
+WHATSAPP_LABEL = '+92 301 6244948'
 # Store links for the mobile apps. Leave '' until you have them; filled links show as buttons on the Work page.
 PLAYFOOTBALL_PLAY = ''
 PLAYFOOTBALL_IOS = ''
@@ -71,6 +72,15 @@ AIMU_SHOTS = [
     ('ai-suggestions', 'AI suggestions', 'AI suggestions with offer terms, notes, strengths and top risks'),
 ]
 
+ADV_SHOTS = [
+    ('overview', 'Deal underwriting', 'Deal underwriting: positions, suggested offer with fees and schedule, daily balance and AI notes'),
+    ('funding', 'Funded deal', 'Funded deal: payment calendar, syndication split, paybacks, fees and transactions'),
+    ('transactions', 'Transactions', 'Transactions across the portfolio, filtered by type and reconciliation'),
+    ('disbursements', 'Reports', 'Disbursement report with totals, monthly chart, status split and rows'),
+    ('bank-statement', 'Bank statements', 'Bank statement processor: daily balance, revenue and debt trends, monthly summary'),
+    ('settings', 'Theme settings', 'App settings: theme presets, custom colours and background patterns'),
+]
+
 
 def gallery(folder, bar, shots, alt):
     import json
@@ -93,6 +103,9 @@ def gallery(folder, bar, shots, alt):
 
 MOCKS['haleema_case'] = gallery('haleema', 'haleemabibifoundation.org', HALEEMA_SHOTS, 'Haleema Bibi Welfare Foundation homepage, full page')
 MOCKS['aimu_case'] = gallery('aimyunderwriting', 'AI My Underwriting', AIMU_SHOTS, 'AI My Underwriting dashboard')
+MOCKS['adv_case'] = gallery('aimyadvance', 'AI My Advance', ADV_SHOTS, 'AI My Advance deal underwriting screen')
+MOCKS['adv'] = ('<div class="mock mock--shot" data-id="adv"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
+                '<div class="shot"><img src="assets/img/aimyadvance/overview.webp" alt="" loading="lazy" decoding="async"></div></div>')
 MOCKS['aimu'] = ('<div class="mock mock--shot" data-id="aimu"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
                  '<div class="shot"><img src="assets/img/aimyunderwriting/dashboard.webp" alt="" loading="lazy" decoding="async"></div></div>')
 
@@ -141,6 +154,13 @@ def head(title, desc, fname):
 '''
 
 
+DL_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>'
+
+
+def cv_button(label='Download CV', extra=''):
+    return f'<a class="btn-x btn-line btn-cv{extra}" href="assets/Ali_Hassan_CV.pdf?v={CV_V}" download="Ali_Hassan_CV.pdf" title="Download CV (PDF)" aria-label="{label} (PDF)">{DL_ICON}<span>{label}</span></a>'
+
+
 def nav(current):
     items = ''.join(
         f'<li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
@@ -150,7 +170,7 @@ def nav(current):
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-panel"><span></span><span></span></button>
     <div class="nav-panel" id="nav-panel">
       <ul class="nav-links">{items}</ul>
-      <a class="btn-x btn-line" href="contact.html">Start a project</a>
+      <div class="nav-actions">{cv_button()}<a class="btn-x btn-signal" href="contact.html">Start a project</a></div>
     </div>
   </div>
 </header>
@@ -176,7 +196,7 @@ def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
 
-def footer(with_cta=True, mobile_cta=False):
+def footer(with_cta=True, mobile_cta=True):
     cta = f'''<section class="cta-wrap">
   <div class="wrap">
     <div class="cta-card">
@@ -200,7 +220,7 @@ def footer(with_cta=True, mobile_cta=False):
 </section>
 ''' if with_cta else ''
     pages = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)
-    # Phones only: a "Start a project" button pinned to the bottom of the screen (home page).
+    # Phones only: a "Start a project" button pinned to the bottom of the screen (every page but Contact).
     sticky = (f'<div class="m-cta"><a class="btn-x btn-signal" href="contact.html">Start a project<span aria-hidden="true">{ARROW}</span></a></div>\n'
               if mobile_cta else '')
     return f'''{cta}</main>
@@ -251,7 +271,7 @@ marquee_set = ''.join(f'<span>{s}</span>' for s in STACK)
 # (anchor, number and category, colour, badge, title, one short line or '', tags, preview)
 CARD_COLOURS = {'amber': '255, 181, 71', 'mint': '86, 214, 196', 'blue': '122, 162, 255', 'pink': '255, 122, 182'}
 CARDS = [
-    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'kanban'),
+    ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'adv'),
     ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'aimu'),
     ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
     ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
@@ -369,7 +389,7 @@ home += f'''<section class="hero">
     <div class="hero-frames" aria-hidden="true">
       <div class="hf hf-crm"><div class="hf-in">
         <div class="hf-bar"><i></i><i></i><i></i><span>AI My Advance</span><b>CRM</b></div>
-        <div class="hf-body mk-kanban"><div><em class="s"></em><em></em><em class="m"></em></div><div><em class="m"></em><em class="s"></em></div><div><em></em><em class="m"></em><em></em></div><div><em class="s"></em></div></div>
+        <div class="hf-body shot"><img src="assets/img/aimyadvance/overview.webp" alt="" decoding="async"></div>
       </div></div>
       <div class="hf hf-web"><div class="hf-in">
         <div class="hf-bar"><i></i><i></i><i></i><span>Haleema Bibi Foundation</span></div>
@@ -431,7 +451,7 @@ home += f'''<section class="hero">
   </div>
 </section>
 '''
-home += footer(mobile_cta=True)
+home += footer()
 write('index.html', home)
 
 # ---------------- WORK ----------------
@@ -455,7 +475,7 @@ WORK = [
      ['Deal pipeline, offers and send-to-funder flows',
       'AI suggestions with live feedback in underwriting forms',
       'Template emails with configurable BCC recipients'],
-     ['Next.js', 'TypeScript', 'REST APIs', 'AI'], 'kanban', []),
+     ['Next.js', 'TypeScript', 'REST APIs', 'AI'], 'adv_case', []),
     ('aimyunderwriting', '02', 'CRM · Underwriting', 'pink', 'AI powered', 'AI My Underwriting',
      'An AI-powered underwriting CRM I designed in Figma and built from a blank page.',
      [('Company', 'SimpleCode AI'), ('Role', 'Sole designer &amp; frontend dev'), ('Today', 'Merged into AI My Advance')],
@@ -657,6 +677,7 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
 <section class="section" id="experience"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
   <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
+  <p class="xps-cv" data-fade>{cv_button('Download full CV')}</p>
 </div></section>
 <section class="section pt-0"><div class="wrap">
   <div class="ab-two">
@@ -843,6 +864,6 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
   <ol class="ct-next">{next_items}</ol>
 </div></section>
 '''
-contact += footer(with_cta=False)
+contact += footer(with_cta=False, mobile_cta=False)
 write('contact.html', contact)
 print('built', [p[0] for p in PAGES])
