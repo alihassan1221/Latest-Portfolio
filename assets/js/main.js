@@ -235,9 +235,18 @@
       const s = slides[i];
       track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
     };
+    // curved 3D row: each card turns toward the middle, tips and drops a little, based on its live distance from the centre
+    const bend = mid => slides.forEach(s => {
+      const w = s.offsetWidth || 1;
+      const d = Math.max(-2.2, Math.min(2.2, (s.offsetLeft + w / 2 - mid) / w));
+      const a = Math.abs(d);
+      s.style.transform = `translateY(${Math.min(a * a, 4) * 22}px) rotateY(${-Math.max(-2, Math.min(2, d)) * 24}deg) rotateZ(${Math.max(-2, Math.min(2, d)) * 2.5}deg) scale(${Math.max(.86, 1 - a * .07)})`;
+      s.style.zIndex = 10 - Math.round(a);
+    });
     const update = () => {
       ticking = false;
       const mid = track.scrollLeft + track.clientWidth / 2;
+      bend(mid);
       let best = 0, bd = Infinity;
       slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
       if (best === cur) return;
@@ -251,6 +260,25 @@
     prev.addEventListener('click', () => go(cur - 1));
     next.addEventListener('click', () => go(cur + 1));
     slides.forEach((s, i) => s.addEventListener('click', e => { if (i !== cur) { e.preventDefault(); go(i); } }));
+    // desktop: grab and drag the row with the mouse (touch already swipes natively)
+    let dragX = null, dragLeft = 0, dragged = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragX = e.clientX; dragLeft = track.scrollLeft; dragged = false;
+    });
+    window.addEventListener('pointermove', e => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      if (!dragged && Math.abs(dx) > 5) { dragged = true; car.classList.add('is-dragging'); }
+      if (dragged) track.scrollLeft = dragLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragX === null) return;
+      dragX = null;
+      if (dragged) { car.classList.remove('is-dragging'); requestAnimationFrame(() => { update(); go(cur); }); }
+    });
+    track.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
     track.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
