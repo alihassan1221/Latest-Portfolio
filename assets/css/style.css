@@ -1331,3 +1331,25 @@ body.is-leaving { opacity: 0; }
 }
 /* featured project keeps its bigger card, but its title matches the others */
 .page-index .pcard--feat .pc-title { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+
+/* ---------- Home "Clear scope" panel on phones: compact checklist, 2x2 stat grid, link row at the bottom ---------- */
+@media (max-width: 767px) {
+  .page-index .proof { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 20px; }
+  .page-index .proof-head { padding: 1.5rem 1.25rem 0; }
+  .page-index .proof h2 { font-size: 1.6rem; line-height: 1.2; }
+  .page-index .proof-head .proof-lede { margin-top: .9rem; font-size: .95rem; line-height: 1.5; }
+  .page-index .proof-copy { display: contents; }
+  /* habits: one checklist instead of three pills */
+  .page-index .proof .habits { order: 1; display: flex; flex-direction: column; align-items: stretch; gap: 0; margin: 1.1rem 1.25rem 0; padding: 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; background: rgba(255, 255, 255, .02); }
+  .page-index .proof .habits li { padding: .75rem .9rem; border: 0; border-radius: 0; background: none; font-size: .95rem; }
+  .page-index .proof .habits li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
+  /* stats: one grid split by thin lines, no icons */
+  .page-index .proof .stats { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 1.1rem 1.25rem 1.25rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; background: rgba(255, 255, 255, .08); }
+  .page-index .proof .stat { padding: .9rem .9rem 1rem; border: 0; border-radius: 0; background: #0f1628; box-shadow: none; transform: none; }
+  .page-index .proof .stat::after, .page-index .proof .stat .sc-icon, .page-index .proof .stat .pc-spot { display: none; }
+  .page-index .proof .stat-num { margin: 0 0 .3rem; font-size: 1.9rem; }
+  .page-index .proof .stat-label { font-size: .8rem; line-height: 1.35; }
+  /* "More about me" becomes a full-width row along the bottom */
+  .page-index .proof .proof-cta { order: 3; display: flex; justify-content: space-between; width: 100%; margin: 0; padding: 1rem 1.25rem; border: 0; border-top: 1px solid rgba(255, 255, 255, .07); border-radius: 0; background: rgba(255, 255, 255, .02); box-shadow: none; font-size: .98rem; }
+  .page-index .proof .proof-cta::before, .page-index .proof .proof-cta::after { display: none; }
+}
