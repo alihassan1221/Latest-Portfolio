@@ -1467,3 +1467,27 @@ body.is-leaving { opacity: 0; }
 .rot { margin-right: -.08em; }
 .rot-w { padding-right: .08em; }
 .rot::after { right: .08em; }
+
+/* ---------- Home hero light: warm amber behind the headline, faint mint behind the devices, slow drift ---------- */
+.page-index .hero-glow { display: none; }
+.page-index .hero::after {
+  content: ""; position: absolute; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 24% 40%, rgba(255, 181, 71, .11), rgba(255, 181, 71, .04) 45%, transparent 72%),
+    radial-gradient(34% 40% at 76% 44%, rgba(86, 214, 196, .06), transparent 70%),
+    radial-gradient(60% 30% at 50% 0%, rgba(255, 255, 255, .025), transparent 70%);
+  animation: hero-drift 22s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.04); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.02); }
+}
+/* fade into black at the bottom so the hero melts into the skills strip */
+@media (min-width: 861px) {
+  .page-index .hero::before { background: linear-gradient(180deg, transparent 62%, var(--ink) 100%), linear-gradient(90deg, var(--ink) 0%, rgba(11, 16, 32, .88) 34%, rgba(11, 16, 32, 0) 68%); }
+}
+@media (max-width: 767px) {
+  .page-index .hero::after { background: radial-gradient(70% 38% at 20% 34%, rgba(255, 181, 71, .12), transparent 72%), radial-gradient(60% 30% at 90% 70%, rgba(86, 214, 196, .05), transparent 70%); }
+}
+@media (prefers-reduced-motion: reduce) { .page-index .hero::after { animation: none; } }
