@@ -425,11 +425,10 @@ def service_row(s):
     svg = (f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="{ICONS[icon]}" fill="none" '
            f'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     points = ''.join(f'<li>{CHECK}<span>{p}</span></li>' for p in SERVICE_POINTS[num])
-    stack = ''.join(f'<li>{t}</li>' for t in tags)
     return f'''<li class="svx" data-fade>
   <span class="svx-dot" aria-hidden="true"></span>
   <div class="svx-card">
-    <div class="svx-bar"><span class="svx-ic" aria-hidden="true">{svg}</span><span class="svx-num">{num}</span><span class="svx-kind">Service</span><ul class="svx-stack">{stack}</ul></div>
+    <div class="svx-bar"><span class="svx-ic" aria-hidden="true">{svg}</span><span class="svx-num">{num}</span><span class="svx-kind">Service</span></div>
     <div class="svx-body">
       <div class="svx-title"><h3>{title}</h3><p>{line}</p></div>
       <ul class="wk-points svx-points">{points}</ul>

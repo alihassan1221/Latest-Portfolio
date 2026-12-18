@@ -1292,8 +1292,6 @@ body.is-leaving { opacity: 0; }
 .svx-ic svg { width: 1.05rem; height: 1.05rem; }
 .svx-num { color: var(--signal); font: 600 .78rem/1 var(--body); letter-spacing: .14em; }
 .svx-kind { color: var(--mute); font: 600 .72rem/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-.svx-stack { display: flex; flex-wrap: wrap; margin: 0 0 0 auto; padding: 0; list-style: none; color: #9aa5c2; font-size: .82rem; }
-.svx-stack li:not(:last-child)::after { content: "·"; margin-inline: .5rem; color: rgba(255, 255, 255, .28); }
 .svx-body { padding: clamp(1.2rem, 2.4vw, 1.6rem) clamp(1.2rem, 2.4vw, 1.7rem); }
 .svx-title h3 { margin: 0 0 .4rem; color: #fff; font-family: var(--display); font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.02em; line-height: 1.15; }
 .svx-title p { margin: 0 0 1.2rem; color: var(--mute); }
@@ -1312,8 +1310,6 @@ body.is-leaving { opacity: 0; }
   .svx { padding-left: 1.8rem; }
   .svxs::before, .svxs::after { left: .4rem; }
   .svx-dot { width: .9rem; height: .9rem; top: 1.05rem; }
-  .svx-bar { flex-wrap: wrap; row-gap: .45rem; }
-  .svx-stack { flex-basis: 100%; margin-left: 0; font-size: .8rem; }
 }
 
 /* phones: smaller headings across the home page */
