@@ -1119,5 +1119,6 @@ body.is-leaving { opacity: 0; }
 .cta-me img { width: 4.4rem; height: 4.4rem; }
 /* Hero sizes to its content and starts right under the menu */
 /* Hero fills the first screen; content starts just under the menu, skills strip sits on the bottom edge */
-.page-index .hero { min-height: 100vh; min-height: 100svh; align-items: flex-start; padding-top: 6.9rem; }
-@media (max-width: 991px) { .page-index .hero { padding-top: 6.2rem; } }
+/* Content is centred in the band between the menu and the skills strip, so the free space is shared above and below */
+.page-index .hero { min-height: 100vh; min-height: 100svh; align-items: center; padding-top: 7.1rem; padding-bottom: calc(62px + 2.4rem); }
+@media (max-width: 991px) { .page-index .hero { padding-top: 6.2rem; padding-bottom: calc(62px + 1.8rem); } }
