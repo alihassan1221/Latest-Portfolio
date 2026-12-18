@@ -1495,3 +1495,13 @@ body.is-leaving { opacity: 0; }
 
 /* Screenshot pan never moves the image further than its own bottom edge (no empty strip under it). */
 @keyframes hc-pan { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(min(0px, calc(-100% + var(--mh)))); } 100% { transform: translateY(0); } }
+
+/* Screenshot scroll, take two: the image is sized to its window (cover) and the scroll moves the picture
+   inside it with object-position. 100% always means "bottom edge of the picture on the bottom of the window",
+   whatever the window's height, so no measuring and no empty strip are possible. */
+.hc-media--shot img { height: 100%; min-height: 0; transform: none; }
+@keyframes hc-pan {
+  0%, 10% { object-position: 50% 0; }
+  50%, 60% { object-position: 50% 100%; }
+  100% { object-position: 50% 0; }
+}
