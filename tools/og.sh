@@ -5,3 +5,5 @@ cd "$(dirname "$0")/.." || exit 1
   --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files \
   --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 \
   --screenshot="$PWD/assets/img/og.png" "file://$PWD/tools/og.html"
+# Smaller JPEG copy for link previews (WhatsApp on phones skips large images).
+sips -s format jpeg -s formatOptions 82 "$PWD/assets/img/og.png" --out "$PWD/assets/img/og.jpg" >/dev/null
