@@ -1276,7 +1276,7 @@ body.is-leaving { opacity: 0; }
 .hc-media { position: relative; height: clamp(220px, 26vw, 270px); overflow: hidden; background: #0b1020; }
 .pcar .hc-media.pc-preview { margin: 0; border-radius: 0; background: radial-gradient(80% 90% at 50% 100%, rgba(255, 181, 71, .08), transparent 70%), #0b1020; }
 .pcar .hc-media.pc-preview .mock { inset: 18px 18px -10px; }
-.hc-media--shot img { position: absolute; inset: 0; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 3.5s cubic-bezier(.45, 0, .2, 1); }
+.hc-media--shot img { position: absolute; inset: 0; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: 50% 0; }
 .hc-media::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(0deg, rgba(18, 26, 46, .9), transparent); pointer-events: none; z-index: 3; }
 .hc-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.3rem 1.25rem; }
 .hc-name { min-width: 0; }
@@ -1286,9 +1286,7 @@ body.is-leaving { opacity: 0; }
 @media (hover: hover) {
   .pcar .is-active .hcard:hover { border-color: rgba(255, 181, 71, .35); }
   /* long screenshots scroll down slowly on hover, like browsing the page */
-  .pcar .is-active .hcard:hover .hc-media--shot img { transform: translateY(calc(-100% + clamp(220px, 26vw, 270px))); }
 }
-@media (prefers-reduced-motion: reduce) { .hc-media--shot img { transition: none; } .pcar .hcard:hover .hc-media--shot img { transform: none; } }
 .hc-bar { height: 2.7rem; padding-block: 0; }
 .pcar .hc-media.pc-preview .mock { inset: 10px 0 0; border: 0; border-radius: 0; background: transparent; }
 
@@ -1304,3 +1302,10 @@ body.is-leaving { opacity: 0; }
 .hc-view svg { width: .95rem; height: .95rem; }
 .pcar .is-active .hc-view { opacity: 1; transform: translate(-50%, 0); }
 .pcar .is-active .hcard:hover .hc-view { border-color: var(--signal); color: var(--signal); }
+
+/* the centred card's screenshot scrolls down the page and back by itself (long page 15 s, shorter ones 11 s) */
+.hc-media--shot { --mh: clamp(220px, 26vw, 270px); }
+@keyframes hc-pan { 0%, 10% { transform: translateY(0); } 50%, 60% { transform: translateY(calc(-100% + var(--mh))); } 100% { transform: translateY(0); } }
+.pcar .is-active .hc-media--shot img { animation: hc-pan 11s cubic-bezier(.45, 0, .35, 1) infinite; }
+.pcar .is-active .hc-media--long img { animation-duration: 15s; }
+@media (prefers-reduced-motion: reduce) { .pcar .is-active .hc-media--shot img { animation: none; } }

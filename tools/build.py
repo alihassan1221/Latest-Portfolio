@@ -349,7 +349,7 @@ def home_card(i, c):
     badge_html = f'<span class="hc-badge hc-badge--{kind}">{badge}</span>' if badge else ''
     if img:
         media = f'<img src="{img}" alt="" loading="lazy" decoding="async">'
-        media_cls = 'hc-media hc-media--shot'
+        media_cls = 'hc-media hc-media--shot' + (' hc-media--long' if mock == 'haleema' else '')
     else:
         # drawn mock: drop its own fake browser bar, the card already has one
         media = re.sub(r'<div class="mock-bar">.*?</div>', '', MOCKS[mock].replace(f' data-id="{mock}"', ''), count=1)
