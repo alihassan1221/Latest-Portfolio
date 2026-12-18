@@ -1353,3 +1353,28 @@ body.is-leaving { opacity: 0; }
   .page-index .proof .proof-cta { order: 3; display: flex; justify-content: space-between; width: 100%; margin: 0; padding: 1rem 1.25rem; border: 0; border-top: 1px solid rgba(255, 255, 255, .07); border-radius: 0; background: rgba(255, 255, 255, .02); box-shadow: none; font-size: .98rem; }
   .page-index .proof .proof-cta::before, .page-index .proof .proof-cta::after { display: none; }
 }
+
+/* ---------- Home closing "Let's work together" panel on phones: tighter, full-width buttons, one contact card ---------- */
+@media (max-width: 767px) {
+  .page-index .cta-card { gap: 1.5rem; padding: 1.6rem 1.25rem 1.25rem; border-radius: 20px; }
+  .page-index .cta-card h2 { line-height: 1.15; }
+  .page-index .cta-card .eyebrow-x { margin-bottom: .8rem; font-size: .72rem; }
+  .page-index .cta-lede { margin: .9rem 0 1.3rem; font-size: .95rem; line-height: 1.55; }
+  .page-index .cta-actions { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+  .page-index .cta-actions .btn-x { width: 100%; justify-content: center; }
+  /* photo row and contacts share one card */
+  .page-index .cta-side { gap: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 16px; background: rgba(11, 16, 32, .45); }
+  .page-index .cta-me { gap: .8rem; padding: .95rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .page-index .cta-me img { width: 3rem; height: 3rem; box-shadow: 0 0 0 3px rgba(255, 181, 71, .14); }
+  .page-index .cta-me b { font-size: 1rem; }
+  .page-index .cta-me small { font-size: .8rem; }
+  .page-index .cta-contacts { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-index .cta-contacts li { gap: .75rem; padding: .75rem 1rem; border-radius: 0; }
+  .page-index .cta-contacts li + li { border-top: 1px solid rgba(255, 255, 255, .06); }
+  .page-index .cc-ic { width: 2.2rem; height: 2.2rem; border-radius: 10px; }
+  .page-index .cc-ic svg { width: 1rem; height: 1rem; }
+  .page-index .cta-contacts small { font-size: .66rem; }
+  .page-index .cta-contacts a { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  .page-index .cc-copy { display: none; }
+}
+@media (max-width: 340px) { .page-index .cta-contacts a { font-size: .8rem; } .page-index .cta-contacts li { padding-inline: .8rem; gap: .6rem; } }
