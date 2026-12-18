@@ -1062,3 +1062,57 @@ body.is-leaving { opacity: 0; }
   .page-index .stat { padding: 1.1rem 1rem 1.2rem; }
   .page-index .stat::after { left: 1rem; right: 1rem; }
 }
+
+/* ---- Home, round 2: quieter hero ---- */
+.page-index .hero { padding-bottom: clamp(4rem, 8vw, 6rem); }
+/* network sits behind the frames, fades out behind the text */
+.page-index .hero-canvas-holder { -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 70%); mask-image: linear-gradient(90deg, transparent 15%, #000 70%); }
+.page-index .hero-canvas-holder.is-live { opacity: .5; }
+@media (max-width: 991px) { .page-index .hero-canvas-holder { -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%); } .page-index .hero-canvas-holder.is-live { opacity: .35; } }
+
+/* Avatar inside the availability pill */
+.page-index .avail--me { padding-left: .3rem; gap: .65rem; }
+.av-me { position: relative; flex: none; width: 1.9rem; height: 1.9rem; }
+.av-me img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 35%; border: 1px solid rgba(255, 255, 255, .18); display: block; }
+.page-index .av-me i { position: absolute; right: -1px; bottom: -1px; width: .55rem; height: .55rem; border: 2px solid var(--ink); box-sizing: content-box; }
+.page-index .av-me i::after { inset: -2px; }
+
+/* ---- Floating LinkedIn / WhatsApp: small, dark, brand colour only on hover ---- */
+.page-index .wa-float { width: 2.9rem; height: 2.9rem; background: rgba(16, 23, 43, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); transition: background .3s, border-color .3s, transform .4s var(--ease); }
+.page-index .wa-float::before, .page-index .wa-float::after { display: none; }
+.page-index .wa-float svg { width: 1.2rem; height: 1.2rem; fill: #c9d0e3; transition: fill .3s; }
+.page-index .wa-float svg * { fill: inherit; }
+.page-index .wa-float:hover { transform: translateY(-2px); background: #25d366; border-color: #25d366; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); }
+.page-index .wa-float.li-float { bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + 3.6rem); }
+.page-index .wa-float.li-float:hover { background: #0a66c2; border-color: #0a66c2; }
+.page-index .wa-float:hover svg { fill: #fff; }
+
+/* ---- Closing panel: neutral surface, one amber glow ---- */
+.page-index .cta-card { border-color: var(--edge); box-shadow: var(--hi); background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .08), transparent 60%), var(--surface); }
+.page-index .cta-card::before { opacity: .25; }
+.page-index .cta-mark { opacity: .035; }
+.page-index .cta-card h2 .hl { background: none; color: var(--signal); }
+.page-index .cta-lede { color: var(--mute); }
+.page-index .eyebrow-x { font-size: .72rem; }
+.page-index .cta-side { display: flex; flex-direction: column; gap: .9rem; align-self: center; }
+.page-index .cta-contacts { background: rgba(11, 16, 32, .45); border-color: var(--edge); }
+.page-index .cta-contacts li + li { border-top-color: var(--edge); }
+.page-index .cc-ic { color: #c9d0e3; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
+.page-index .cta-contacts li:nth-child(2) .cc-ic { color: #c9d0e3; background: rgba(255, 255, 255, .04); border-color: var(--edge); }
+.page-index .cta-contacts li .cc-ic.cc-ic--wa { color: #25d366; background: rgba(37, 211, 102, .08); border-color: rgba(37, 211, 102, .2); }
+.cta-me { display: flex; align-items: center; gap: .9rem; padding: .2rem .4rem; }
+.cta-me img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 35%; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 0 0 4px rgba(255, 181, 71, .08); }
+.cta-me b { display: block; font-family: var(--display); font-weight: 650; font-size: 1.1rem; letter-spacing: -.02em; color: var(--text); }
+.cta-me small { display: block; margin-top: .15rem; color: var(--mute); font-size: .86rem; }
+
+/* ---- Footer: lighter ---- */
+.page-index .site-footer { background: none; }
+.page-index .sf-top { border-bottom-color: var(--edge); }
+.page-index .sf-col h3 { color: var(--mute); font-size: .7rem; letter-spacing: .18em; }
+.page-index .site-footer ul a { color: #c9d0e3; }
+.page-index .site-footer ul a:hover { color: var(--text); transform: none; }
+.page-index .sf-top-btn { border-color: var(--edge-hi); }
+/* the portrait is low-key: lift it a little at small sizes */
+.av-me { width: 2.15rem; height: 2.15rem; }
+.av-me img, .cta-me img { filter: brightness(1.45) contrast(1.08) saturate(.9); object-position: 52% 40%; }
+.cta-me img { width: 4.4rem; height: 4.4rem; }

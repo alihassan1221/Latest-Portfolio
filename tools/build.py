@@ -196,7 +196,9 @@ def fi(name):
     return f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{FI[name]}</svg>'
 
 
-def footer(with_cta=True, mobile_cta=True):
+def footer(with_cta=True, mobile_cta=True, me=False):
+    me_html = (f'<div class="cta-me"><img src="assets/img/ali.jpg?v={PHOTO_V}" width="56" height="56" alt="Ali Hassan" loading="lazy">'
+               f'<span><b>Talk to me directly</b><small>Ali Hassan · I reply within one working day</small></span></div>') if me else ''
     cta = f'''<section class="cta-wrap">
   <div class="wrap">
     <div class="cta-card">
@@ -210,11 +212,11 @@ def footer(with_cta=True, mobile_cta=True):
           <a class="btn-x btn-line" href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{wa_icon(20)}Chat on WhatsApp</a>
         </div>
       </div>
-      <ul class="cta-contacts">
+      <div class="cta-side">{me_html}<ul class="cta-contacts">
         <li><span class="cc-ic">{fi('mail')}</span><span><small>Email</small><a href="mailto:{EMAIL}">{EMAIL}</a></span><button class="cc-copy" type="button" data-copy="{EMAIL}">Copy</button></li>
         <li><span class="cc-ic cc-ic--wa">{wa_icon(20)}</span><span><small>WhatsApp</small><a href="https://wa.me/{WHATSAPP_NUMBER}" target="_blank" rel="noopener">{WHATSAPP_LABEL}</a></span></li>
         <li><span class="cc-ic">{fi('in')}</span><span><small>LinkedIn</small><a href="{LINKEDIN}" target="_blank" rel="noopener">alihassan-dev</a></span></li>
-      </ul>
+      </ul></div>
     </div>
   </div>
 </section>
@@ -370,7 +372,7 @@ home += f'''<section class="hero">
   <div class="hero-canvas-holder" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
     <div class="row"><div class="col-lg-9 col-xl-7">
-      <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
+<p class="avail avail--me" data-fade><b class="av-me" aria-hidden="true"><img src="assets/img/ali.jpg?v={PHOTO_V}" width="28" height="28" alt=""><i></i></b>Available for projects<span>Frontend lead at SimpleCode AI</span></p>
       <h1>{lines('I build the <span class="rot"><span class="rot-w">systems</span></span>', 'businesses run on.')}</h1>
       <p class="lede" data-fade>Full-stack engineer shipping web and mobile apps that work from day one.</p>
       <div class="hero-actions" data-fade>
@@ -401,15 +403,6 @@ home += f'''<section class="hero">
         <span class="hf-cap">Playfootball Me<small>iOS &amp; Android · Hyperpay</small></span>
       </div></div>
     </div>
-  </div>
-  <div class="hero-meta" data-fade>
-    <div class="wrap">
-      <span>Working remotely with clients worldwide</span>
-      <span class="scroll-cue"><b></b>Scroll</span>
-    </div>
-  </div>
-  <div class="marquee marquee--hero" aria-label="Technologies I work with">
-    <div class="marquee-track">{marquee_set}{marquee_set}</div>
   </div>
 </section>
 
@@ -451,7 +444,7 @@ home += f'''<section class="hero">
   </div>
 </section>
 '''
-home += footer()
+home += footer(me=True)
 write('index.html', home)
 
 # ---------------- WORK ----------------
