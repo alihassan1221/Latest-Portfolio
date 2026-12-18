@@ -1177,18 +1177,3 @@ body.is-leaving { opacity: 0; }
 /* Screen matches the screenshots' shape; anchor to the bottom so the app's tab bar always shows */
 .hf-phone .pf-cycle { aspect-ratio: 9 / 20.3; }
 .hf-phone .pf-cycle img { object-position: 50% 100%; }
-
-/* Phones: hero content starts just under the menu (no centring gap) and is compact enough
-   that the stats and "Worked with" fit above Safari's floating toolbar */
-@media (max-width: 767px) {
-  .page-index .hero { min-height: 0; align-items: flex-start; padding-top: 5.9rem; padding-bottom: calc(62px + 2.2rem); }
-  .page-index .avail { margin-bottom: 1rem; }
-  .page-index .hero h1 { font-size: clamp(2.3rem, 10.4vw, 3rem); margin-bottom: 1rem; }
-  .page-index .hero .lede { font-size: 1.05rem; margin-bottom: 1.4rem; }
-  .page-index .hero-trust { margin-top: 1.4rem; padding-top: 1rem; gap: .8rem; }
-  .page-index .ht-stats { gap: 1.4rem; }
-  .page-index .ht-stats b { font-size: 1.45rem; }
-  .page-index .ht-with { gap: .3rem .7rem; }
-  .page-index .ht-with strong { font-size: .9rem; }
-  .page-index .ht-with strong + strong::before { margin-right: .7rem; }
-}
