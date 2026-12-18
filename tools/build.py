@@ -102,6 +102,36 @@ def gallery(folder, bar, shots, alt):
 
 
 MOCKS['haleema_case'] = gallery('haleema', 'haleemabibifoundation.org', HALEEMA_SHOTS, 'Haleema Bibi Welfare Foundation homepage, full page')
+
+# ---------------- Playfootball Me: real phone screenshots (status bar removed, other players blurred) ----------------
+PF_SHOTS = [
+    ('matches', 'Matches', 'Home: pick a day and join an upcoming match, or its waiting list'),
+    ('welcome', 'Welcome', 'Welcome screen: register, sign in or continue as a guest, in English or Arabic'),
+    ('player-card', 'Player card', 'Player card with match stats, level progress and PF+ plans'),
+    ('leaderboard', 'Leaderboard', 'Monthly leaderboard, unlocked with the PF+ subscription (other players blurred)'),
+    ('settings', 'Settings', 'Settings: language, country, FAQs, legal pages and social links'),
+]
+
+
+def pf_img(f, alt=''):
+    return f'<img src="assets/img/playfootball/{f}.webp" alt="{alt}" loading="lazy" decoding="async">'
+
+
+def phone_gallery(folder, shots):
+    """Three phones on a stage; any of them, or the link below, opens a viewer with every screen."""
+    lb = gallery(folder, '', shots, '')
+    dialog = lb[lb.index('<dialog'):lb.index('</dialog>') + len('</dialog>')].replace('class="lb"', 'class="lb lb--phone"', 1)
+    left, centre, right = 1, 0, 2
+    ph = lambda i, pos: (f'<button type="button" class="shot-thumb pf-ph pf-ph--{pos}" data-lb="{i}" aria-label="Open screenshot: {shots[i][1]}">'
+                         f'{pf_img(shots[i][0], shots[i][2])}</button>')
+    return ('<div class="hb-show pf-show"><div class="pf-stage">'
+            + ph(left, 'l') + ph(right, 'r') + ph(centre, 'c') +
+            f'</div><button type="button" class="shot-thumb pf-all" data-lb="0">View all {len(shots)} screens</button>{dialog}</div>')
+
+
+MOCKS['pf_case'] = phone_gallery('playfootball', PF_SHOTS)
+MOCKS['pf'] = ('<div class="mock mock--phones" data-id="pf">'
+               + pf_img('welcome') + pf_img('player-card') + pf_img('matches') + '</div>')
 MOCKS['aimu_case'] = gallery('aimyunderwriting', 'AI My Underwriting', AIMU_SHOTS, 'AI My Underwriting dashboard')
 MOCKS['adv_case'] = gallery('aimyadvance', 'AI My Advance', ADV_SHOTS, 'AI My Advance deal underwriting screen')
 MOCKS['adv'] = ('<div class="mock mock--shot" data-id="adv"><div class="mock-bar"><i></i><i></i><i></i><b></b></div>'
@@ -276,7 +306,7 @@ CARDS = [
     ('aimyadvance', '01 · CRM', 'amber', 'AI powered', 'AI My Advance CRM', 'Deals, offers and AI underwriting in one CRM.', ['Next.js', 'TypeScript', 'AI'], 'adv'),
     ('aimyunderwriting', '02 · CRM', 'pink', 'AI powered', 'AI My Underwriting', 'AI-powered underwriting CRM, designed in Figma and coded from scratch.', ['React', 'TypeScript', 'Figma', 'AI'], 'aimu'),
     ('haleemabibi', '03 · Website', 'mint', 'Live', 'Haleema Bibi Foundation', 'Bilingual charity website built from scratch, from domain to SEO.', ['MERN', 'Vercel', 'SEO'], 'haleema'),
-    ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'cal'),
+    ('playfootball', '04 · Mobile', 'blue', 'Live', 'Playfootball Me', 'Football booking app for iOS and Android, with Hyperpay payments.', ['React Native', 'iOS', 'Android', 'Hyperpay'], 'pf'),
     ('rjlaws', '05 · Mobile', 'blue', 'Live', 'RJ Laws &amp; Sons', 'Cross-platform app built and released on the App Store and Play Store.', ['React Native', 'iOS', 'Android'], 'phone'),
     ('dropshipping', '06 · Automation', 'amber', '', 'Dropshipping automation', 'Keeps products and orders in sync between AliExpress and Walmart.', ['MERN', 'Walmart API', 'AliExpress API'], 'table'),
 ]
@@ -399,7 +429,7 @@ home += f'''<section class="hero">
       </div></div>
       <div class="hf hf-phone"><div class="hf-in">
         <div class="hf-notch"></div>
-        <div class="hf-body"><em class="h"></em><em class="s"></em><em></em><em></em><em class="m"></em></div>
+        <div class="hf-body pf-cycle"><img src="assets/img/playfootball/matches.webp" alt="" decoding="async"><img src="assets/img/playfootball/player-card.webp" alt="" decoding="async"><img src="assets/img/playfootball/welcome.webp" alt="" decoding="async"></div>
         <span class="hf-cap">Playfootball Me<small>iOS &amp; Android · Hyperpay</small></span>
       </div></div>
     </div>
@@ -493,7 +523,7 @@ WORK = [
      ['One React Native codebase, released to both stores',
       'Secure in-app card payments with the Hyperpay SDK',
       'React portal for bookings, availability and payments'],
-     ['React Native', 'React', 'Hyperpay', 'AWS', 'Strapi'], 'cal', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS)),
+     ['React Native', 'React', 'Hyperpay', 'AWS', 'Strapi'], 'pf_case', store_links(PLAYFOOTBALL_PLAY, PLAYFOOTBALL_IOS)),
 ]
 
 # (id, category, colour, title, one line, stack, mock, links)

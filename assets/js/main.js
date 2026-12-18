@@ -188,7 +188,8 @@
       box.scrollTop = 0;
     };
     $$('.shot-thumb', show).forEach(b => b.addEventListener('click', () => { go(+b.dataset.lb); lb.showModal(); }));
-    $('.mock--case', show).addEventListener('click', () => { go(0); lb.showModal(); });
+    const caseEl = $('.mock--case', show);
+    if (caseEl) caseEl.addEventListener('click', () => { go(0); lb.showModal(); });
     $('.lb-prev', lb).addEventListener('click', () => go(i - 1));
     $('.lb-next', lb).addEventListener('click', () => go(i + 1));
     $('.lb-close', lb).addEventListener('click', () => lb.close());
