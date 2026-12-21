@@ -2038,3 +2038,8 @@ body.is-leaving { opacity: 0; }
 .ct-form .form-msg { margin-top: .9rem; padding: .7rem .9rem; border-radius: 12px; font-size: .92rem; }
 .ct-form .form-msg.err { background: rgba(255, 107, 107, .08); border: 1px solid rgba(255, 107, 107, .25); }
 .ct-form .form-msg.ok { background: rgba(86, 214, 160, .08); border: 1px solid rgba(86, 214, 160, .25); color: #8fe3bf; }
+
+/* Contact form: the project description grows with the text, and can be dragged taller,
+   but only up to a limit; past that it scrolls inside. Never sideways. */
+.ct-form textarea#message { resize: vertical; min-height: 9.5rem; max-height: 22rem; overflow-y: auto; }
+@media (max-width: 767px) { .ct-form textarea#message { min-height: 8.5rem; max-height: 16rem; } }

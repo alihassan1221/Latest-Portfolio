@@ -685,6 +685,16 @@
     };
     recount();
 
+    // The description box grows with the text up to its CSS max-height, then scrolls inside.
+    const grow = () => {
+      const t = F.message, max = parseFloat(getComputedStyle(t).maxHeight) || Infinity;
+      if (t.scrollHeight <= t.clientHeight && t.style.height === '') return;
+      t.style.height = 'auto';
+      t.style.height = Math.min(t.scrollHeight + 2, max) + 'px';
+    };
+    F.message.addEventListener('input', grow);
+    form.addEventListener('reset', () => setTimeout(() => { F.message.style.height = ''; }));
+
     Object.values(F).forEach(el => {
       // Check when the visitor leaves a field they have typed in, then keep checking as they fix it.
       el.addEventListener('blur', () => {
