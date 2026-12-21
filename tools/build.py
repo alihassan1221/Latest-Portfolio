@@ -1102,7 +1102,7 @@ services += f'''<section class="page-head page-head--work ab-hero sv-hero"><div 
 <section class="section pt-0"><div class="wrap">
   <div class="faq-grid">
     <div class="faq-side">
-      <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p></p></div>
+      <div class="sec-head"><h2 class="reveal">{lines('Questions', 'people ask')}</h2><p></p></div>
       <div class="faq-ask">
         <h3>Still wondering about something?</h3>
         <p>Send me a message and I will answer it directly.</p>
