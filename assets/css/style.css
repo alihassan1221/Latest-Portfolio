@@ -1663,4 +1663,6 @@ body.is-leaving { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-hero::after { animation: none; } }
 /* About orbit: inner ring a bit tighter so its chips never brush the outer ones as the rings cross */
-.ob-ring--inner { inset: 28%; --r: 22cqw; }
+.ob-ring--inner { inset: 27.2%; --r: 22.6cqw; }
+.ob-core { width: 18%; }
+.ob-ring i { padding-inline: .66rem; }
