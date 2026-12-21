@@ -1050,8 +1050,8 @@ faq = [('How do you price a project?', 'Defined scope is a fixed price, split in
        ('Can you work on an existing codebase?', 'Yes. I read it first, tell you what I find, and agree what to change before touching anything.'),
        ('When can we talk?', 'I work remotely on UTC+5. Most updates are written, and I schedule calls at times that suit your timezone.'),
        ('Who owns the code?', 'You own what you pay for: the repository, deployment details and a short handover guide.')]
-acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
-<div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
+acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button{"" if i == 0 else " collapsed"}" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="f{i}"><b class="faq-n">0{i + 1}</b>{q}</button></h3>
+<div id="f{i}" class="accordion-collapse collapse{" show" if i == 0 else ""}" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
 
 
 def sv_card(s):
