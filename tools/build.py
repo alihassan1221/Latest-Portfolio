@@ -893,10 +893,32 @@ HOW = [('note', 'amber', 'I write things down', 'A short summary after every cal
        ('flag', 'pink', 'I flag bad ideas', 'If something will cost you later, I say so now.')]
 
 
+MONTHS = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
+
+
+def exp_length(dates):
+    """'Oct 2023 – Aug 2025' -> '1 yr 11 mos' (counted like LinkedIn: both end months included)."""
+    import datetime
+    span = dates.split(' · ')[0]
+    start, end = [x.strip() for x in span.split('–')]
+    sm, sy = start.split()
+    if end.startswith('Present'):
+        t = datetime.date.today(); em, ey = t.month, t.year
+    else:
+        m, y = end.split(); em, ey = MONTHS[m], int(y)
+    n = (ey - int(sy)) * 12 + em - MONTHS[sm] + 1
+    y, m = divmod(n, 12)
+    parts = ([f'{y} yr{"s" if y > 1 else ""}'] if y else []) + ([f'{m} mo{"s" if m > 1 else ""}'] if m else [])
+    return ' '.join(parts)
+
+
 def exp_item(e):
     company, role, dates, colour, current, points = e
     now = '<span class="pc-badge pc-badge--live">Now</span>' if current else ''
-    return f'''<li class="xp" style="{accent(colour)}">
+    span, _, where = dates.partition(' · ')
+    meta = exp_length(dates) + (f' · {where}' if where else '')
+    return f'''<li class="xp{' is-now' if current else ''}">
+  <div class="xp-when"><b>{span}</b><small>{meta}</small></div>
   <span class="xp-dot" aria-hidden="true"></span>
   <div class="xp-card">
     <div class="xp-head"><div><h3>{company}{now}</h3><p class="xp-role">{role}</p></div><span class="xp-date">{dates}</span></div>
