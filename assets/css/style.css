@@ -1954,3 +1954,65 @@ body.is-leaving { opacity: 0; }
   .page-services .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
   .page-services .sec-head p { font-size: .98rem; }
 }
+
+/* =====================================================================
+   Contact: premium pass. Hero light, graphite cards, amber only
+   (WhatsApp keeps its green icon), calm "What happens next".
+   The page's own closing section is untouched.
+   ===================================================================== */
+.page-contact .ct-hero { padding-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
+.page-contact .avail { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .03); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* shared calm surface */
+.page-contact .ct-card, .page-contact .ct-wa, .page-contact .ct-link, .page-contact .ct-next li {
+  --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important;
+  border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.page-contact .ct-form { background: radial-gradient(90% 60% at 0% 0%, rgba(255, 181, 71, .06), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; }
+.page-contact .ct-form::before { height: 1px; background: linear-gradient(90deg, rgba(255, 181, 71, .7), transparent 60%); }
+.page-contact .how-ic { color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); transition: color .3s; }
+/* WhatsApp: graphite card, green only on the icon (and the border on hover) */
+.page-contact .ct-wa { transition: border-color .35s, transform .5s var(--ease); }
+.page-contact .ct-wa:hover { border-color: rgba(37, 211, 102, .45); transform: translateY(-3px); }
+.page-contact .ct-wa em { color: #a9b2c8; }
+.page-contact .ct-wa-ic { box-shadow: 0 10px 30px -8px rgba(37, 211, 102, .45); }
+/* email, links, time */
+.page-contact .ct-mail-txt a { color: #e9edf7; }
+.page-contact .ct-link { position: relative; transition: border-color .35s, transform .5s var(--ease); }
+.page-contact .ct-link:hover { border-color: rgba(255, 255, 255, .18); transform: translateY(-3px); }
+.page-contact .ct-link:hover .how-ic { color: var(--signal); }
+.ct-go { display: none; }
+.page-contact .ct-time b { color: #e9edf7; }
+/* What happens next */
+.page-contact .ct-next .pr-num { border: 1px solid rgba(255, 255, 255, .18); background: #10172b; color: var(--signal); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.page-contact .ct-next li:first-child .pr-num { border-color: rgba(255, 181, 71, .6); box-shadow: 0 0 22px rgba(255, 181, 71, .28); }
+.page-contact .ct-next p { color: #a9b2c8; }
+/* headings and spacing like Home */
+.page-contact .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
+.page-contact .section.pt-0 { padding-top: 0 !important; }
+.page-contact .sec-head { margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-contact .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); letter-spacing: -.045em; }
+.page-contact .sec-head h2 .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.page-contact .sec-head p:empty { display: none; }
+
+@media (max-width: 767px) {
+  .page-contact .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  /* email: no icon, so the full address fits on one line */
+  .page-contact .ct-mail .how-ic { display: none; }
+  .page-contact .ct-mail-txt a { white-space: nowrap; overflow-wrap: normal; font-size: .95rem; }
+  /* LinkedIn / Upwork / GitHub: one panel of rows */
+  .page-contact .ct-links { grid-template-columns: 1fr; gap: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; }
+  .page-contact .ct-link { flex-direction: row; align-items: center; gap: .9rem; padding: .9rem 1.1rem; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none !important; }
+  .page-contact .ct-link + .ct-link { border-top: 1px solid rgba(255, 255, 255, .07); }
+  .page-contact .ct-link .how-ic { width: 2.3rem; height: 2.3rem; border-radius: 10px; flex: none; }
+  .page-contact .ct-link > span:nth-child(2) { flex: 1; min-width: 0; }
+  .page-contact .ct-go { display: grid; color: #8a93a8; }
+  .page-contact .ct-go svg { width: 18px; height: 18px; }
+  /* What happens next: one panel, a vertical line through the numbers */
+  .page-contact .ct-next { position: relative; gap: 0; padding: .4rem 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; }
+  .page-contact .ct-next::before { content: ""; position: absolute; left: calc(1.1rem + 1.4rem); top: 2.2rem; bottom: 4rem; width: 1px; background: linear-gradient(180deg, rgba(255, 181, 71, .7), rgba(255, 255, 255, .1)); }
+  .page-contact .ct-next li { position: relative; padding: .9rem 1.1rem; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .page-contact .ct-next .pr-num { position: relative; z-index: 1; box-shadow: 0 0 0 5px #0f1628; }
+  .page-contact .ct-next li:first-child .pr-num { box-shadow: 0 0 0 5px #0f1628, 0 0 22px rgba(255, 181, 71, .28); }
+}

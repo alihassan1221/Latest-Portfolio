@@ -1129,14 +1129,14 @@ NEXT = [('amber', 'I reply', 'Within one working day, with any questions.'),
         ('blue', 'You get a plan', 'Written scope, milestones and a price.')]
 
 ct_links = ''.join(
-    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span></a>'
+    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span><i class="ct-go" aria-hidden="true">{ARROW}</i></a>'
     for i, c, k, v, u in [('in', 'blue', 'LinkedIn', 'alihassan-dev', LINKEDIN), ('bag', 'mint', 'Upwork', 'View profile', UPWORK), ('git', 'pink', 'GitHub', 'See code', GITHUB)])
 next_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
                      for n, (c, t, d) in enumerate(NEXT, 1))
 
 contact = head(f'Contact | {NAME}', 'Tell me about your project. I reply within one working day.', 'contact.html')
 contact += nav('contact.html')
-contact += f'''<section class="page-head page-head--work"><div class="wrap">
+contact += f'''<section class="page-head page-head--work ab-hero ct-hero"><div class="wrap">
   <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Replies within one working day</span></p>
   <h1>{lines('Tell me what you', 'need built.')}</h1>
   <p class="lede" data-fade>A few lines is enough. Use the form, or reach me directly.</p>
