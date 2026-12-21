@@ -1820,3 +1820,25 @@ body.is-leaving { opacity: 0; }
   .skr ul { gap: .4rem; }
   .skr li { padding: .3rem .68rem; font-size: .8rem; }
 }
+
+/* =====================================================================
+   About, step 5: same heading sizes and section spacing as Home;
+   "Download full CV" sits beside the Experience heading on desktop.
+   ===================================================================== */
+.page-about .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
+.page-about .section.pt-0 { padding-top: 0 !important; }
+.page-about .sec-head { gap: .9rem; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-about .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); letter-spacing: -.045em; }
+.page-about .sec-head h2 .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.page-about .sec-head p { color: var(--mute); font-size: 1.05rem; }
+.page-about .sec-head p:empty { display: none; }
+@media (min-width: 768px) {
+  .page-about .sec-head:has(.sec-more) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: end; }
+  .page-about .sec-head:has(.sec-more) > :not(.sec-more) { grid-column: 1; }
+  .page-about .sec-more { grid-column: 2; grid-row: 1 / span 2; align-self: end; white-space: nowrap; }
+}
+@media (max-width: 767px) { .page-about .sec-more { display: none; } }
+@media (max-width: 575px) {
+  .page-about .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  .page-about .sec-head p { font-size: .98rem; }
+}

@@ -987,9 +987,9 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
   <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
+  <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p>{cv_button('Download full CV', ' sec-more')}</div>
   <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
-  <p class="xps-cv" data-fade>{cv_button('Download full CV')}</p>
+  <p class="xps-cv sec-more-m" data-fade>{cv_button('Download full CV')}</p>
 </div></section>
 <section class="section pt-0 ab-way"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits you get on every project, big or small.</p></div>
