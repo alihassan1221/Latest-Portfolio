@@ -1080,14 +1080,14 @@ body.is-leaving { opacity: 0; }
 .page-index .av-me i::after { inset: -2px; }
 
 /* ---- Floating LinkedIn / WhatsApp: small, dark, brand colour only on hover ---- */
-.page-index .wa-float { width: 2.9rem; height: 2.9rem; background: rgba(17, 17, 20, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); transition: background .3s, border-color .3s, transform .4s var(--ease); }
-.page-index .wa-float::before, .page-index .wa-float::after { display: none; }
-.page-index .wa-float svg { width: 1.2rem; height: 1.2rem; fill: #cbcbd0; transition: fill .3s; }
-.page-index .wa-float svg * { fill: inherit; }
-.page-index .wa-float:hover { transform: translateY(-2px); background: #25d366; border-color: #25d366; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); }
-.page-index .wa-float.li-float { bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + 3.6rem); }
-.page-index .wa-float.li-float:hover { background: #0a66c2; border-color: #0a66c2; }
-.page-index .wa-float:hover svg { fill: #fff; }
+.wa-float { width: 2.9rem; height: 2.9rem; background: rgba(17, 17, 20, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); transition: background .3s, border-color .3s, transform .4s var(--ease); }
+.wa-float::before, .wa-float::after { display: none; }
+.wa-float svg { width: 1.2rem; height: 1.2rem; fill: #cbcbd0; transition: fill .3s; }
+.wa-float svg * { fill: inherit; }
+.wa-float:hover { transform: translateY(-2px); background: #25d366; border-color: #25d366; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); }
+.wa-float.li-float { background: rgba(17, 17, 20, .82); bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + 3.6rem); }
+.wa-float.li-float:hover { background: #0a66c2; border-color: #0a66c2; }
+.wa-float:hover svg { fill: #fff; }
 
 /* ---- Closing panel: neutral surface, one amber glow ---- */
 .cta-wrap .cta-card { border-color: var(--edge); box-shadow: var(--hi); background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .08), transparent 60%), var(--surface); }
