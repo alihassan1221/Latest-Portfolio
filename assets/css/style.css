@@ -2016,3 +2016,25 @@ body.is-leaving { opacity: 0; }
   .page-contact .ct-next .pr-num { position: relative; z-index: 1; box-shadow: 0 0 0 5px #0f1628; }
   .page-contact .ct-next li:first-child .pr-num { box-shadow: 0 0 0 5px #0f1628, 0 0 22px rgba(255, 181, 71, .28); }
 }
+
+/* ---- Contact form: inline errors, hints and the message counter ---- */
+.field-err { margin: .45rem 0 0; min-height: 0; color: #ff8a7a; font-size: .86rem; line-height: 1.4; }
+.field-err:empty { display: none; }
+.field-err.is-on { display: flex; gap: .45rem; align-items: flex-start; }
+.field-err.is-on::before { content: "!"; flex: none; display: grid; place-items: center; width: 1.05rem; height: 1.05rem; margin-top: .1rem; border-radius: 50%; background: rgba(255, 107, 107, .16); color: #ff8a7a; font: 700 .7rem/1 var(--body); }
+.field-err.is-hint { color: var(--mute); }
+.field-fix { padding: 0; border: 0; background: none; color: var(--signal); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.field .form-control.is-invalid, .field .form-control.is-invalid:focus { border-color: #ff6b6b; background-image: none; padding-right: 1rem; }
+.field .form-control.is-invalid:focus { box-shadow: 0 0 0 3px rgba(255, 107, 107, .18); }
+.field .form-control.is-valid, .field .form-control.is-valid:focus { border-color: rgba(86, 214, 160, .45); background-image: none; padding-right: 1rem; }
+.field .form-control.is-valid:focus { border-color: var(--signal); box-shadow: 0 0 0 3px rgba(255, 181, 71, .18); }
+.field.has-err label { color: #ffb3a8; }
+.field-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.field-foot .field-err { flex: 1; }
+.field-count { flex: none; margin-top: .45rem; margin-left: auto; color: var(--mute); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.field-count.is-low { color: #c9a46a; }
+.field-count.is-high { color: #ff8a7a; }
+.ct-form .form-msg:empty { display: none; }
+.ct-form .form-msg { margin-top: .9rem; padding: .7rem .9rem; border-radius: 12px; font-size: .92rem; }
+.ct-form .form-msg.err { background: rgba(255, 107, 107, .08); border: 1px solid rgba(255, 107, 107, .25); }
+.ct-form .form-msg.ok { background: rgba(86, 214, 160, .08); border: 1px solid rgba(86, 214, 160, .25); color: #8fe3bf; }
