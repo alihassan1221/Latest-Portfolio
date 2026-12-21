@@ -1776,3 +1776,20 @@ body.is-leaving { opacity: 0; }
   .edu-main { flex-basis: 100%; }
   .edu-main span { flex-basis: 100%; font-size: .9rem; }
 }
+
+/* About: Education as one list panel (degree, intermediate, matric) */
+.edu-list { margin-top: 1rem; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #121215; overflow: hidden; }
+.edu-label { display: flex; align-items: center; gap: .7rem; margin: 0; padding: 1rem 1.4rem .85rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
+.edu-label .how-ic { width: 2rem; height: 2rem; border-radius: 9px; color: #cbcbd0; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+.edu-list ol { list-style: none; margin: 0; padding: 0; }
+.edu-list .edu-row { margin: 0; padding: 1rem 1.4rem; border: 0; border-top: 1px solid rgba(255, 255, 255, .07); border-radius: 0; background: none; }
+.edu-list .edu-row:first-child .edu-main b { color: #fff; }
+.edu-list .edu-main b { color: #e3e7f1; }
+@media (min-width: 768px) { .edu-list .edu-main b { min-width: 19.5rem; } }
+@media (max-width: 767px) {
+  .edu-label { padding: .9rem 1.1rem .75rem; }
+  .edu-label .how-ic { display: none; }
+  .edu-list .edu-row { padding: .95rem 1.1rem 1rem; border-radius: 0; }
+  .edu-list .edu-main b { font-size: 1rem; }
+  .edu-meta li { font-size: .78rem; padding: .28rem .7rem; }
+}

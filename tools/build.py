@@ -930,6 +930,17 @@ def exp_item(e):
 skill_cards = ''.join(
     f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
     for g, c, items in SKILLS)
+# (qualification, where, years, results): newest first
+EDUCATION = [
+    ('BSc Computer Science', 'University of Engineering and Technology', '2019 – 2023', ['GPA 3.19 / 4.0']),
+    ('Intermediate · FSc Pre-Engineering', 'Punjab College of Science, Gujranwala', '2017 – 2019', ['Grade A', '771 / 1100']),
+    ('Matric · Science', 'Angels School System, Daska', '2017', ['Grade A+', '954 / 1100']),
+]
+edu_rows = ''.join(
+    f'<li class="edu-row"><div class="edu-main"><b>{q}</b><span>{w}</span></div>'
+    f'<ul class="edu-meta"><li>{y}</li>{"".join(f"<li>{r}</li>" for r in res)}</ul></li>'
+    for q, w, y, res in EDUCATION)
+
 how_cards = ''.join(
     f'<li class="how"><div class="how-top"><b class="how-n">0{n}</b><span class="how-ic">{ico(AB_ICONS[i], 20)}</span></div><h3>{t}</h3><p>{d}</p></li>'
     for n, (i, c, t, d) in enumerate(HOW, 1))
@@ -982,10 +993,9 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
 <section class="section pt-0 ab-way"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits you get on every project, big or small.</p></div>
   <ol class="hows hows--strip" data-fade>{how_cards}</ol>
-  <div class="edu-row" data-fade>
-    <span class="how-ic">{ico(AB_ICONS['cap'], 20)}</span>
-    <div class="edu-main"><small>Education</small><b>BSc Computer Science</b><span>University of Engineering and Technology</span></div>
-    <ul class="edu-meta"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
+  <div class="edu-list" data-fade>
+    <p class="edu-label"><span class="how-ic">{ico(AB_ICONS['cap'], 18)}</span>Education</p>
+    <ol>{edu_rows}</ol>
   </div>
 </div></section>
 <section class="section pt-0" id="skills"><div class="wrap">
