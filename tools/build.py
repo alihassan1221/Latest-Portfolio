@@ -927,8 +927,11 @@ def exp_item(e):
 </li>'''
 
 
+CORE_CLS = ' class="is-core"'
+CORE = {'React', 'Next.js', 'TypeScript', 'React Native', 'Node.js'}   # picked out in amber
 skill_cards = ''.join(
-    f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
+    f'<li class="skr"><h3>{g}<small>{len(items)}</small></h3><ul>'
+    + ''.join(f'<li{CORE_CLS if i in CORE else ""}>{i}</li>' for i in items) + '</ul></li>'
     for g, c, items in SKILLS)
 # (qualification, where, years, results): newest first
 EDUCATION = [
@@ -1000,7 +1003,10 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
 </div></section>
 <section class="section pt-0" id="skills"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('What I work with')}</h2><p data-fade>The tools I use most, grouped by what they are for.</p></div>
-  <div class="skcs">{skill_cards}</div>
+  <div class="sks" data-fade>
+    <p class="sks-key"><span class="is-core">Core stack</span> What I reach for first on a new project</p>
+    <ol>{skill_cards}</ol>
+  </div>
 </div></section>
 '''
 about += footer()

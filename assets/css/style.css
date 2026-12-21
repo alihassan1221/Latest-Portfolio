@@ -1793,3 +1793,30 @@ body.is-leaving { opacity: 0; }
   .edu-list .edu-main b { font-size: 1rem; }
   .edu-meta li { font-size: .78rem; padding: .28rem .7rem; }
 }
+
+/* =====================================================================
+   About, step 4: skills as a calm spec sheet. One panel, one row per group,
+   neutral chips; the core stack gets an amber outline.
+   ===================================================================== */
+.sks { border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.sks-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0; padding: 1rem 1.6rem; color: var(--mute); font-size: .86rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.sks ol { list-style: none; margin: 0; padding: 0; }
+.skr { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .8rem 1.6rem; align-items: start; padding: 1.15rem 1.6rem; border-top: 1px solid rgba(255, 255, 255, .07); transition: background .3s; }
+.skr:first-child { border-top: 0; }
+.skr:hover { background: rgba(255, 255, 255, .018); }
+.skr h3 { display: flex; align-items: center; gap: .6rem; margin: 0; padding-top: .38rem; color: #e9edf7; font: 600 .98rem/1.3 var(--display); letter-spacing: -.01em; }
+.skr h3 small { padding: .1rem .45rem; border-radius: 6px; background: rgba(255, 255, 255, .05); color: var(--mute); font: 600 .7rem/1.4 var(--body); }
+.skr ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.skr li, .sks-key .is-core { padding: .34rem .8rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 99px; background: rgba(255, 255, 255, .025); color: #c9d0e3; font-size: .86rem; line-height: 1.3; white-space: nowrap; transition: border-color .3s, color .3s; }
+.skr li:hover { border-color: rgba(255, 255, 255, .22); color: #fff; }
+.skr li.is-core, .sks-key .is-core { border-color: rgba(255, 181, 71, .45); background: rgba(255, 181, 71, .07); color: #ffd79a; }
+.sks-key .is-core { font-size: .78rem; }
+@media (max-width: 767px) {
+  .sks { border-radius: 18px; }
+  .sks-key { padding: .9rem 1.1rem; font-size: .8rem; }
+  .skr { grid-template-columns: 1fr; gap: .65rem; padding: 1rem 1.1rem 1.1rem; }
+  .skr h3 { padding-top: 0; font-size: .95rem; }
+  .skr ul { gap: .4rem; }
+  .skr li { padding: .3rem .68rem; font-size: .8rem; }
+}
