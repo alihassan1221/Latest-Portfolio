@@ -893,10 +893,32 @@ HOW = [('note', 'amber', 'I write things down', 'A short summary after every cal
        ('flag', 'pink', 'I flag bad ideas', 'If something will cost you later, I say so now.')]
 
 
+MONTHS = {m: i for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 1)}
+
+
+def exp_length(dates):
+    """'Oct 2023 – Aug 2025' -> '1 yr 11 mos' (counted like LinkedIn: both end months included)."""
+    import datetime
+    span = dates.split(' · ')[0]
+    start, end = [x.strip() for x in span.split('–')]
+    sm, sy = start.split()
+    if end.startswith('Present'):
+        t = datetime.date.today(); em, ey = t.month, t.year
+    else:
+        m, y = end.split(); em, ey = MONTHS[m], int(y)
+    n = (ey - int(sy)) * 12 + em - MONTHS[sm] + 1
+    y, m = divmod(n, 12)
+    parts = ([f'{y} yr{"s" if y > 1 else ""}'] if y else []) + ([f'{m} mo{"s" if m > 1 else ""}'] if m else [])
+    return ' '.join(parts)
+
+
 def exp_item(e):
     company, role, dates, colour, current, points = e
     now = '<span class="pc-badge pc-badge--live">Now</span>' if current else ''
-    return f'''<li class="xp" style="{accent(colour)}">
+    span, _, where = dates.partition(' · ')
+    meta = exp_length(dates) + (f' · {where}' if where else '')
+    return f'''<li class="xp{' is-now' if current else ''}">
+  <div class="xp-when"><b>{span}</b><small>{meta}</small></div>
   <span class="xp-dot" aria-hidden="true"></span>
   <div class="xp-card">
     <div class="xp-head"><div><h3>{company}{now}</h3><p class="xp-role">{role}</p></div><span class="xp-date">{dates}</span></div>
@@ -906,11 +928,23 @@ def exp_item(e):
 
 
 skill_cards = ''.join(
-    f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
+    f'<li class="skr"><h3>{g}</h3><ul>'
+    + ''.join(f'<li>{i}</li>' for i in items) + '</ul></li>'
     for g, c, items in SKILLS)
+# (qualification, where, years, results): newest first
+EDUCATION = [
+    ('BSc Computer Science', 'UET Lahore · Sharif College of Engineering and Technology', '2019 – 2023', ['CGPA 3.19 / 4.0']),
+    ('Intermediate · FSc Pre-Engineering', 'Punjab College of Science, Gujranwala', '2017 – 2019', ['Grade A', '771 / 1100']),
+    ('Matric · Science', 'Angels School System, Daska', '2017', ['Grade A+', '954 / 1100']),
+]
+edu_rows = ''.join(
+    f'<li class="edu-row"><div class="edu-main"><b>{q}</b><span>{w}</span></div>'
+    f'<ul class="edu-meta"><li>{y}</li>{"".join(f"<li>{r}</li>" for r in res)}</ul></li>'
+    for q, w, y, res in EDUCATION)
+
 how_cards = ''.join(
-    f'<li class="how" style="{accent(c)}"><span class="how-ic">{ico(AB_ICONS[i], 20)}</span><h3>{t}</h3><p>{d}</p></li>'
-    for i, c, t, d in HOW)
+    f'<li class="how"><div class="how-top"><b class="how-n">0{n}</b><span class="how-ic">{ico(AB_ICONS[i], 20)}</span></div><h3>{t}</h3><p>{d}</p></li>'
+    for n, (i, c, t, d) in enumerate(HOW, 1))
 
 # Animated tech orbit for the middle of the About hero (wide screens only).
 ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint'), ('JavaScript', 'amber')]
@@ -953,30 +987,23 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
   <div class="stats stats--row">{stat_cards}</div>
 </div></section>
 <section class="section" id="experience"><div class="wrap">
-  <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p></div>
+  <div class="sec-head"><h2 class="reveal">{lines('Experience')}</h2><p data-fade>Where I have worked, most recent first.</p>{cv_button('Download full CV', ' sec-more')}</div>
   <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
-  <p class="xps-cv" data-fade>{cv_button('Download full CV')}</p>
+  <p class="xps-cv sec-more-m" data-fade>{cv_button('Download full CV')}</p>
 </div></section>
-<section class="section pt-0"><div class="wrap">
-  <div class="ab-two">
-    <div>
-      <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p></p></div>
-      <div class="edu" style="{accent('blue')}">
-        <span class="how-ic">{ico(AB_ICONS['cap'], 22)}</span>
-        <h3>BSc Computer Science</h3>
-        <p>University of Engineering and Technology</p>
-        <ul class="wk-stack"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
-      </div>
-    </div>
-    <div>
-      <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p></p></div>
-      <ul class="hows">{how_cards}</ul>
-    </div>
+<section class="section pt-0 ab-way"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits you get on every project, big or small.</p></div>
+  <ol class="hows hows--strip" data-fade>{how_cards}</ol>
+  <div class="edu-list" data-fade>
+    <p class="edu-label"><span class="how-ic">{ico(AB_ICONS['cap'], 18)}</span>Education</p>
+    <ol>{edu_rows}</ol>
   </div>
 </div></section>
 <section class="section pt-0" id="skills"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('What I work with')}</h2><p data-fade>The tools I use most, grouped by what they are for.</p></div>
-  <div class="skcs">{skill_cards}</div>
+  <div class="sks" data-fade>
+    <ol>{skill_cards}</ol>
+  </div>
 </div></section>
 '''
 about += footer()
@@ -1023,8 +1050,8 @@ faq = [('How do you price a project?', 'Defined scope is a fixed price, split in
        ('Can you work on an existing codebase?', 'Yes. I read it first, tell you what I find, and agree what to change before touching anything.'),
        ('When can we talk?', 'I work remotely on UTC+5. Most updates are written, and I schedule calls at times that suit your timezone.'),
        ('Who owns the code?', 'You own what you pay for: the repository, deployment details and a short handover guide.')]
-acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="false" aria-controls="f{i}">{q}</button></h3>
-<div id="f{i}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
+acc = ''.join(f'''<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button{"" if i == 0 else " collapsed"}" type="button" data-bs-toggle="collapse" data-bs-target="#f{i}" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="f{i}"><b class="faq-n">0{i + 1}</b>{q}</button></h3>
+<div id="f{i}" class="accordion-collapse collapse{" show" if i == 0 else ""}" data-bs-parent="#faq"><div class="accordion-body">{a}</div></div></div>''' for i, (q, a) in enumerate(faq))
 
 
 def sv_card(s):
@@ -1040,19 +1067,33 @@ def sv_card(s):
 </article>'''
 
 
+CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def sv_row(s, first=False):
+    """Phones: one compact numbered row per service; tap to see the stack and an example."""
+    num, colour, icon, title, line, stack, anchor, label = s
+    proof = (f'<a class="sv-proof" href="projects.html#{anchor}">{label}{ARROW}</a>' if anchor
+             else '<span class="sv-proof sv-proof--none">Included with every build</span>')
+    return (f'<li><details{" open" if first else ""}><summary><b>{num}</b><span><strong>{title}</strong></span>'
+            f'<i aria-hidden="true">{CHEV}</i></summary><div class="svm-body"><p>{line}</p>'
+            f'<ul class="svm-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul>{proof}</div></details></li>')
+
+
 promise_chips = ''.join(f'<li style="{accent(c)}">{ico(SV_ICONS[i], 16)}{t}</li>' for i, c, t in PROMISES)
 step_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><h3>{t}</h3><p>{d}</p></li>'
                      for n, (c, t, d) in enumerate(STEPS, 1))
 
 services = head(f'Services | {NAME}', 'Custom CRMs and web apps, booking and payment systems, API integrations and mobile apps for iOS and Android. How I price and run projects.', 'services.html')
 services += nav('services.html')
-services += f'''<section class="page-head page-head--work"><div class="wrap">
+services += f'''<section class="page-head page-head--work ab-hero sv-hero"><div class="wrap">
   <h1>{lines('What I build,', 'and how.')}</h1>
   <p class="lede" data-fade>Software for small teams and growing businesses, delivered in milestones you can see.</p>
   <ul class="sv-promises" data-fade>{promise_chips}</ul>
 </div></section>
 <section class="pb-5"><div class="wrap">
   <div class="svs">{''.join(sv_card(s) for s in SV)}</div>
+  <ol class="svm" data-fade>{''.join(sv_row(s, i == 0) for i, s in enumerate(SV))}</ol>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How a project runs')}</h2><p data-fade>Four steps, in this order.</p></div>
@@ -1061,7 +1102,7 @@ services += f'''<section class="page-head page-head--work"><div class="wrap">
 <section class="section pt-0"><div class="wrap">
   <div class="faq-grid">
     <div class="faq-side">
-      <div class="sec-head"><h2 class="reveal">{lines('Questions people ask')}</h2><p></p></div>
+      <div class="sec-head"><h2 class="reveal">{lines('Questions', 'people ask')}</h2><p></p></div>
       <div class="faq-ask">
         <h3>Still wondering about something?</h3>
         <p>Send me a message and I will answer it directly.</p>
@@ -1088,14 +1129,14 @@ NEXT = [('amber', 'I reply', 'Within one working day, with any questions.'),
         ('blue', 'You get a plan', 'Written scope, milestones and a price.')]
 
 ct_links = ''.join(
-    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span></a>'
+    f'<a class="ct-link" href="{u}" target="_blank" rel="noopener" style="{accent(c)}"><span class="how-ic">{ico(CT_ICONS[i], 20)}</span><span><small>{k}</small>{v}</span><i class="ct-go" aria-hidden="true">{ARROW}</i></a>'
     for i, c, k, v, u in [('in', 'blue', 'LinkedIn', 'alihassan-dev', LINKEDIN), ('bag', 'mint', 'Upwork', 'View profile', UPWORK), ('git', 'pink', 'GitHub', 'See code', GITHUB)])
 next_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>'
                      for n, (c, t, d) in enumerate(NEXT, 1))
 
 contact = head(f'Contact | {NAME}', 'Tell me about your project. I reply within one working day.', 'contact.html')
 contact += nav('contact.html')
-contact += f'''<section class="page-head page-head--work"><div class="wrap">
+contact += f'''<section class="page-head page-head--work ab-hero ct-hero"><div class="wrap">
   <p class="avail" data-fade><i aria-hidden="true"></i>Available for projects<span>Replies within one working day</span></p>
   <h1>{lines('Tell me what you', 'need built.')}</h1>
   <p class="lede" data-fade>A few lines is enough. Use the form, or reach me directly.</p>
@@ -1108,13 +1149,13 @@ contact += f'''<section class="page-head page-head--work"><div class="wrap">
       <input type="hidden" name="subject" value="New project enquiry from the portfolio">
       <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
       <fieldset class="ct-fields"><div class="row g-3">
-        <div class="col-md-6 field"><label for="name">Your name<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="name" name="name" autocomplete="name" placeholder="Jane Smith" required></div>
-        <div class="col-md-6 field"><label for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required></div>
+        <div class="col-md-6 field"><label for="name">Your name<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="name" name="name" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="60" placeholder="Jane Smith" aria-describedby="name-err" required><p class="field-err" id="name-err"></p></div>
+        <div class="col-md-6 field"><label for="email">Email<span class="req" aria-hidden="true">*</span></label><input class="form-control" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="jane@company.com" aria-describedby="email-err" required><p class="field-err" id="email-err"></p></div>
         <div class="col-md-6 field"><label for="type">Project type</label>
           <select class="form-select" id="type" name="type"><option>CRM or web app</option><option>Booking and payments</option><option>API integration or automation</option><option>Mobile app</option><option>Website</option><option>Something else</option></select></div>
         <div class="col-md-6 field"><label for="budget">Budget</label>
           <select class="form-select" id="budget" name="budget"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $15,000</option><option>$15,000 or more</option></select></div>
-        <div class="col-12 field"><label for="message">About the project<span class="req" aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="6" placeholder="What should it do, and who will use it?" required></textarea></div>
+        <div class="col-12 field"><label for="message">About the project<span class="req" aria-hidden="true">*</span></label><textarea class="form-control" id="message" name="message" rows="6" maxlength="2000" placeholder="What should it do, and who will use it?" aria-describedby="message-err message-count" required></textarea><div class="field-foot"><p class="field-err" id="message-err"></p><span class="field-count" id="message-count" aria-live="off">0 / 2000</span></div></div>
       </div></fieldset>
       <div class="ct-submit"><button class="btn-x btn-signal btn-send" type="submit"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Send message</span>{ARROW}</button><span>Replies within one working day</span></div>
       <p class="form-msg" role="status" aria-live="polite"></p>

@@ -580,12 +580,156 @@
     setTimeout(close, kind === 'ok' ? 5000 : 8000);
   };
 
-  /* ---- contact form ---- */
+  /* ---- contact form: strict checks on every field, clear inline errors ---- */
   const form = $('#contact-form');
   if (form) {
     const msg = $('.form-msg', form);
     const say = (t, cls) => { msg.textContent = t; msg.className = 'form-msg ' + (cls || ''); };
     const btn = $('button[type=submit]', form);
+    const F = { name: $('#name', form), email: $('#email', form), message: $('#message', form) };
+    const count = $('#message-count', form);
+    const MAX = { name: 60, email: 254, message: 2000 };
+    const MIN_MSG = 20;
+
+    // Unicode-aware helpers.
+    const CTRL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\u2060\uFEFF]/g;   // control and zero-width characters
+    const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3|\uFE0F/u;
+    const clean = v => (v || '').replace(CTRL, '');
+    const squash = v => clean(v).replace(/\s+/g, ' ').trim();
+    const letters = v => (v.match(/\p{L}/gu) || []).length;
+
+    // A few common email-domain typos, offered as a hint (never blocks sending).
+    const TYPO = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com',
+      'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.co': 'yahoo.com',
+      'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outlook.co': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.co': 'icloud.com' };
+
+    const rules = {
+      name(raw) {
+        const v = squash(raw);
+        if (!v) return 'Please enter your name.';
+        if (EMOJI.test(v)) return 'Please remove emojis from your name.';
+        if (/\d/.test(v)) return 'Your name should not contain numbers.';
+        if (!/^[\p{L}\p{M}][\p{L}\p{M} '’.\-]*$/u.test(v)) return 'Use letters only. Spaces, hyphens ( - ), apostrophes ( \' ) and dots are fine.';
+        if (/['’.\-]{2,}|\s[-'’]|[-'’]\s|[-'’]$/.test(v)) return 'That name doesn’t look right. Please check the punctuation.';
+        if (letters(v) < 2) return 'Please enter at least 2 letters.';
+        if (v.length > MAX.name) return `Please keep your name under ${MAX.name} characters.`;
+        if (/^(.)\1+$/iu.test(v.replace(/\s/g, ''))) return 'Please enter your real name.';
+        return '';
+      },
+      email(raw) {
+        const v = clean(raw).trim();
+        if (!v) return 'Please enter your email address.';
+        if (/\s/.test(v)) return 'An email address can’t contain spaces.';
+        if (EMOJI.test(v) || /[^\x21-\x7E]/.test(v)) return 'Please use only standard letters and numbers in your email.';
+        if ((v.match(/@/g) || []).length !== 1) return 'An email address needs exactly one @, like jane@company.com.';
+        const [local, domain] = v.split('@');
+        if (!local) return 'Add the part before the @, like jane@company.com.';
+        if (!domain) return 'Add the part after the @, like jane@company.com.';
+        if (local.length > 64 || v.length > MAX.email) return 'That email address is too long.';
+        if (/^\.|\.$|\.\./.test(local)) return 'The part before the @ can’t start or end with a dot, or have two dots in a row.';
+        if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return 'The part before the @ has a character that isn’t allowed.';
+        if (!domain.includes('.')) return 'The email is missing its ending, like .com.';
+        const labels = domain.split('.');
+        if (labels.some(l => !l)) return 'The part after the @ can’t have empty sections or two dots in a row.';
+        if (labels.some(l => !/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(l))) return 'The part after the @ doesn’t look right.';
+        if (!/^[A-Za-z]{2,24}$/.test(labels[labels.length - 1])) return 'The ending of the email (like .com) doesn’t look right.';
+        return '';
+      },
+      message(raw) {
+        const v = clean(raw).trim();
+        if (!v) return 'Please tell me a little about the project.';
+        if (v.length > MAX.message) return `Please keep it under ${MAX.message} characters.`;
+        if (v.length < MIN_MSG) return `A little more detail, please: at least ${MIN_MSG} characters (${MIN_MSG - v.length} to go).`;
+        if (letters(v) < 10) return 'Please describe the project in words.';
+        if (new Set(v.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')).size < 5) return 'Please describe the project in words.';
+        if ((v.match(/https?:\/\/|www\./gi) || []).length > 3) return 'Please include no more than 3 links.';
+        return '';
+      },
+    };
+
+    const hint = el => {
+      if (el !== F.email) return '';
+      const d = (clean(el.value).trim().split('@')[1] || '').toLowerCase();
+      return TYPO[d] ? `Did you mean ${clean(el.value).trim().split('@')[0]}@${TYPO[d]}?` : '';
+    };
+
+    const touched = new Set();
+    const show = (el, err) => {
+      const box = $('#' + el.id + '-err', form);
+      const h = !err ? hint(el) : '';
+      el.classList.toggle('is-invalid', !!err);
+      el.classList.toggle('is-valid', !err && !!clean(el.value).trim());
+      el.setAttribute('aria-invalid', err ? 'true' : 'false');
+      el.closest('.field').classList.toggle('has-err', !!err);
+      if (box) {
+        box.textContent = err || h;
+        box.className = 'field-err' + (err ? ' is-on' : h ? ' is-hint' : '');
+        if (h && !err) {
+          box.innerHTML = '';
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'field-fix'; b.textContent = h;
+          b.addEventListener('click', () => { el.value = h.replace(/^Did you mean |\?$/g, ''); check(el); el.focus(); });
+          box.appendChild(b);
+        }
+      }
+      return !err;
+    };
+    const check = el => show(el, rules[el.name](el.value));
+
+    // Counter for the message.
+    const recount = () => {
+      const n = clean(F.message.value).trim().length;
+      count.textContent = `${n} / ${MAX.message}`;
+      count.classList.toggle('is-low', n > 0 && n < MIN_MSG);
+      count.classList.toggle('is-high', n > MAX.message - 100);
+    };
+    recount();
+
+    // The description box grows with the text up to its CSS max-height, then scrolls inside.
+    const grow = () => {
+      const t = F.message, max = parseFloat(getComputedStyle(t).maxHeight) || Infinity;
+      if (t.scrollHeight <= t.clientHeight && t.style.height === '') return;
+      t.style.height = 'auto';
+      t.style.height = Math.min(t.scrollHeight + 2, max) + 'px';
+    };
+    F.message.addEventListener('input', grow);
+    form.addEventListener('reset', () => setTimeout(() => { F.message.style.height = ''; }));
+
+    Object.values(F).forEach(el => {
+      // Check when the visitor leaves a field they have typed in, then keep checking as they fix it.
+      el.addEventListener('blur', () => {
+        if (el === F.name) el.value = squash(el.value);
+        if (el === F.email) el.value = clean(el.value).trim();
+        if (clean(el.value).trim() || touched.has(el)) { touched.add(el); check(el); }
+      });
+      el.addEventListener('input', () => {
+        if (el === F.message) recount();
+        if (touched.has(el)) check(el);
+        if (msg.classList.contains('err')) say('');
+      });
+    });
+    // Emojis never belong in a name, and spaces never belong in an email: take them out as they arrive
+    // (typed, pasted or autofilled), keep everything else, and say what happened.
+    const EMOJI_ALL = /\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u20E3\uFE0F\u200D]|\p{Emoji_Modifier}/gu;
+    const strip = (el, re, note) => {
+      el.addEventListener('input', () => {
+        const v = el.value, out = v.replace(re, '');
+        if (out === v) return;
+        const at = Math.max(0, (el.selectionStart || out.length) - (v.length - out.length));
+        el.value = out;
+        try { el.setSelectionRange(at, at); } catch { /* email inputs do not support selection */ }
+        const box = $('#' + el.id + '-err', form);
+        box.textContent = note; box.className = 'field-err is-hint';
+        clearTimeout(el._noteT);
+        if (touched.has(el)) { const e2 = rules[el.name](el.value); if (e2) show(el, e2); else { el.classList.remove('is-invalid'); el.setAttribute('aria-invalid', 'false'); el.closest('.field').classList.remove('has-err'); } }
+        el._noteT = setTimeout(() => { if (box.textContent === note) { box.textContent = ''; box.className = 'field-err'; } }, 3500);
+      });
+    };
+    strip(F.name, EMOJI_ALL, 'Emojis can’t be used in a name, so I removed them.');
+    strip(F.email, /\s+/g, 'Spaces aren’t allowed in an email, so I removed them.');
+
+    const ALLOWED = { type: [...$('#type', form).options].map(o => o.value), budget: [...$('#budget', form).options].map(o => o.value) };
+
     const busy = on => {
       btn.disabled = on;
       btn.classList.toggle('is-loading', on);
@@ -597,11 +741,31 @@
       btn.setAttribute('aria-busy', on ? 'true' : 'false');
       $('.btn-label', btn).textContent = on ? 'Sending…' : 'Send message';
     };
+    let sending = false, lastSent = 0;
+
     form.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (sending) return;
+      // Tidy the values, then check every field.
+      F.name.value = squash(F.name.value);
+      F.email.value = clean(F.email.value).trim();
+      F.message.value = clean(F.message.value).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      recount();
+      Object.values(F).forEach(el => touched.add(el));
+      const bad = Object.values(F).filter(el => !check(el));
+      if (bad.length) {
+        say(bad.length === 1 ? 'Please fix the highlighted field.' : `Please fix the ${bad.length} highlighted fields.`, 'err');
+        bad[0].focus({ preventScroll: true });
+        bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       const data = Object.fromEntries(new FormData(form).entries());
-      if (data.botcheck) return; // honeypot
+      if (!ALLOWED.type.includes(data.type)) data.type = ALLOWED.type[0];
+      if (!ALLOWED.budget.includes(data.budget)) data.budget = ALLOWED.budget[0];
+      // Spam bot filled the hidden box: act as if it worked, send nothing.
+      if (data.botcheck) { form.reset(); say('Thanks. Your message is on its way.', 'ok'); return; }
+      delete data.botcheck;
+      if (Date.now() - lastSent < 30000) { say('Your message was just sent. Please wait a moment before sending another.', 'err'); return; }
       const key = data.access_key || '';
       if (!key || key.startsWith('YOUR_')) {
         // No form service connected yet: open the visitor's email app with the message filled in.
@@ -610,18 +774,38 @@
         say('Opening your email app. If nothing opens, write to ' + form.dataset.email + '.', 'ok');
         return;
       }
+      if (!navigator.onLine) { say('You seem to be offline. Check your connection and try again.', 'err'); return; }
+      data.from_name = data.name;
+      data.replyto = data.email;
       say('');
+      sending = true;
       busy(true);
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const json = await res.json();
-        if (!json.success) throw new Error(json.message);
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+        let json = {};
+        try { json = await res.json(); } catch { /* not JSON */ }
+        if (res.status === 429) throw Object.assign(new Error('rate'), { kind: 'rate' });
+        if (!res.ok || !json.success) throw new Error(json.message || 'failed');
+        lastSent = Date.now();
         form.reset();
-        toast('Message sent', 'Thanks, ' + (data.name || '').split(' ')[0] + '. I reply within one working day.', 'ok');
-      } catch {
-        toast('Message not sent', 'Please try again, or email ' + form.dataset.email + '.', 'err');
-        say('The message did not send. Email ' + form.dataset.email + ' instead.', 'err');
+        touched.clear();
+        Object.values(F).forEach(el => { el.classList.remove('is-valid', 'is-invalid'); el.removeAttribute('aria-invalid'); el.closest('.field').classList.remove('has-err'); $('#' + el.id + '-err', form).textContent = ''; });
+        recount();
+        const first = data.name.split(' ')[0];
+        const hi = first.charAt(0).toLocaleUpperCase() + first.slice(1);
+        say('Thanks, ' + hi + '. Your message is sent and I will reply within one working day.', 'ok');
+        toast('Message sent', 'Thanks, ' + hi + '. I reply within one working day.', 'ok');
+      } catch (err) {
+        const why = err.name === 'AbortError' ? 'The connection timed out.'
+          : err.kind === 'rate' ? 'Too many messages were sent just now.'
+          : 'Something went wrong on the way.';
+        toast('Message not sent', why + ' Please try again, or email ' + form.dataset.email + '.', 'err');
+        say(why + ' Your text is still here. Try again, or email ' + form.dataset.email + '.', 'err');
       } finally {
+        clearTimeout(timer);
+        sending = false;
         busy(false);
       }
     });

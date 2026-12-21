@@ -1079,14 +1079,14 @@ body.is-leaving { opacity: 0; }
 .page-index .av-me i::after { inset: -2px; }
 
 /* ---- Floating LinkedIn / WhatsApp: small, dark, brand colour only on hover ---- */
-.page-index .wa-float { width: 2.9rem; height: 2.9rem; background: rgba(16, 23, 43, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); transition: background .3s, border-color .3s, transform .4s var(--ease); }
-.page-index .wa-float::before, .page-index .wa-float::after { display: none; }
-.page-index .wa-float svg { width: 1.2rem; height: 1.2rem; fill: #c9d0e3; transition: fill .3s; }
-.page-index .wa-float svg * { fill: inherit; }
-.page-index .wa-float:hover { transform: translateY(-2px); background: #25d366; border-color: #25d366; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); }
-.page-index .wa-float.li-float { bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + 3.6rem); }
-.page-index .wa-float.li-float:hover { background: #0a66c2; border-color: #0a66c2; }
-.page-index .wa-float:hover svg { fill: #fff; }
+.wa-float { width: 2.9rem; height: 2.9rem; background: rgba(16, 23, 43, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: none; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); transition: background .3s, border-color .3s, transform .4s var(--ease); }
+.wa-float::before, .wa-float::after { display: none; }
+.wa-float svg { width: 1.2rem; height: 1.2rem; fill: #c9d0e3; transition: fill .3s; }
+.wa-float svg * { fill: inherit; }
+.wa-float:hover { transform: translateY(-2px); background: #25d366; border-color: #25d366; box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6); }
+.wa-float.li-float { background: rgba(16, 23, 43, .82); bottom: calc(clamp(2.6rem, 5.5vw, 4.2rem) + 3.6rem); }
+.wa-float.li-float:hover { background: #0a66c2; border-color: #0a66c2; }
+.wa-float:hover svg { fill: #fff; }
 
 /* ---- Closing panel: neutral surface, one amber glow ---- */
 .cta-wrap .cta-card { border-color: var(--edge); box-shadow: var(--hi); background: radial-gradient(60% 90% at 0% 0%, rgba(255, 181, 71, .08), transparent 60%), var(--surface); }
@@ -1663,4 +1663,383 @@ body.is-leaving { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-hero::after { animation: none; } }
 /* About orbit: inner ring a bit tighter so its chips never brush the outer ones as the rings cross */
-.ob-ring--inner { inset: 28%; --r: 22cqw; }
+.ob-ring--inner { inset: 27.2%; --r: 22.6cqw; }
+.ob-core { width: 18%; }
+.ob-ring i { padding-inline: .66rem; }
+
+/* =====================================================================
+   About, step 1: the four stats as one calm panel (amber only, thin dividers),
+   like the stats on the home page.
+   ===================================================================== */
+.page-about .stats--row { gap: 1px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.page-about .stats--row .stat { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important;
+  display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.55rem; border: 0; border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 60%), #0f1628; box-shadow: none; }
+.page-about .stats--row .stat::after { display: none; }
+.page-about .stats--row .stat:hover { transform: none; box-shadow: none; background: linear-gradient(180deg, rgba(255, 181, 71, .05), rgba(255, 255, 255, 0) 60%), #121a2e; }
+.page-about .stats--row .sc-icon { width: 2.2rem; height: 2.2rem; border-radius: 10px; color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+.page-about .stats--row .sc-icon svg { width: 1.1rem; height: 1.1rem; }
+.page-about .stats--row .stat:hover .sc-icon { color: var(--signal); }
+.page-about .stats--row .stat-num { margin: .95rem 0 .35rem; font-weight: 700; font-size: clamp(2.3rem, 3.4vw, 3rem); }
+.page-about .stats--row .stat-label { font-size: .9rem; }
+@media (min-width: 768px) and (max-width: 991px) { .page-about .stats--row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .page-about .stats--row { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; }
+  .page-about .stats--row .stat { padding: 1rem 1rem 1.05rem; }
+  .page-about .stats--row .sc-icon { display: none; }
+  .page-about .stats--row .stat-num { margin: 0 0 .3rem; font-size: 2.1rem; }
+  .page-about .stats--row .stat-label { font-size: .82rem; line-height: 1.35; }
+}
+
+/* =====================================================================
+   About, step 2: Experience timeline. Amber only for the current job, neutral
+   for the rest. Desktop reads like a CV: dates on the left, the role on the right.
+   ===================================================================== */
+.page-about .xp { --ac: var(--signal); --ac-rgb: 255, 181, 71; }
+.page-about .xps::before { background: linear-gradient(180deg, rgba(255, 181, 71, .8), rgba(255, 181, 71, .15) 22%, rgba(255, 255, 255, .08) 45%, rgba(255, 255, 255, .06)); }
+.page-about .xp-dot { border-color: rgba(255, 255, 255, .28); box-shadow: 0 0 0 5px #0a0a0c; background: #0b1020; }
+.page-about .xp.is-now .xp-dot { border-color: var(--signal); background: var(--signal); box-shadow: 0 0 0 5px rgba(255, 181, 71, .14), 0 0 22px rgba(255, 181, 71, .55); }
+.page-about .xp-card { border-color: rgba(255, 255, 255, .075); background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); transition: border-color .3s, transform .5s var(--ease); }
+.page-about .xp.is-now .xp-card { background: radial-gradient(70% 120% at 0% 0%, rgba(255, 181, 71, .07), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; border-color: rgba(255, 181, 71, .2); }
+.page-about .xp-card:hover { border-color: rgba(255, 255, 255, .16); }
+.page-about .xp.is-now .xp-card:hover { border-color: rgba(255, 181, 71, .38); }
+.page-about .xp-role { color: #a8a8af; }
+.page-about .xp.is-now .xp-role { color: var(--signal); }
+.page-about .xp h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); letter-spacing: -.02em; }
+.page-about .xp .wk-points li { color: #c9d0e3; font-size: .95rem; }
+.page-about .xp .wk-points svg { background: rgba(255, 255, 255, .06); color: #c9d0e3; }
+.page-about .xp.is-now .wk-points svg { background: rgba(255, 181, 71, .14); color: var(--signal); }
+/* the date column */
+.xp-when b { display: block; font: 600 .95rem/1.3 var(--display); color: #e9edf7; letter-spacing: -.01em; }
+.xp-when small { display: block; margin-top: .3rem; font-size: .8rem; color: var(--mute); }
+.page-about .xp.is-now .xp-when b { color: var(--signal); }
+
+@media (min-width: 992px) {
+  .page-about .xps::before { left: calc(11rem + 2.2rem - 1px); }
+  .page-about .xp { display: grid; grid-template-columns: 11rem 4.4rem minmax(0, 1fr); padding-left: 0; margin-bottom: 1.2rem; }
+  .page-about .xp-when { grid-column: 1; padding-top: 1.45rem; text-align: right; }
+  .page-about .xp-dot { position: relative; grid-column: 2; justify-self: center; left: auto; top: 1.6rem; }
+  .page-about .xp-card { grid-column: 3; padding: 1.4rem 1.6rem; }
+  .page-about .xp-date { display: none; }
+  .page-about .xp-head { margin-bottom: .9rem; }
+  .page-about .xp .wk-points { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .55rem 1.6rem; }
+}
+@media (max-width: 991px) {
+  .page-about .xp-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin: 0 0 .55rem; padding-top: .15rem; }
+  .page-about .xp-when small { margin: 0; }
+  .page-about .xp-dot { top: .25rem; }
+  .page-about .xp-date { display: none; }
+}
+@media (max-width: 767px) {
+  .page-about .xp { padding-left: 2.1rem; margin-bottom: 1.4rem; }
+  .page-about .xp-card { padding: 1.1rem 1.1rem 1.15rem; border-radius: 16px; }
+  .page-about .xp-head { margin-bottom: .75rem; }
+  .page-about .xp h3 { font-size: 1.15rem; }
+  .page-about .xp-role { font-size: .92rem; }
+  .page-about .xp .wk-points li { font-size: .9rem; }
+}
+
+/* =====================================================================
+   About, step 3: How I work as one numbered 3-step strip (like the stats panel),
+   Education as a slim row under it. Amber only.
+   ===================================================================== */
+.hows--strip { display: grid; gap: 1px; overflow: hidden; list-style: none; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); counter-reset: how; }
+.hows--strip .how { position: relative; overflow: visible; padding: 1.6rem 1.6rem 1.7rem; border: 0; border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 60%), #0f1628; transition: background .4s; }
+.hows--strip .how::before { display: none; }
+.hows--strip .how:hover { background: linear-gradient(180deg, rgba(255, 181, 71, .05), rgba(255, 255, 255, 0) 60%), #121a2e; }
+.how-top { display: flex; align-items: center; justify-content: space-between; }
+.how-n { font: 700 .82rem/1 var(--display); letter-spacing: .14em; color: var(--signal); }
+.hows--strip .how-ic, .edu-row .how-ic { width: 2.3rem; height: 2.3rem; border-radius: 10px; color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); transition: color .3s; }
+.hows--strip .how:hover .how-ic { color: var(--signal); }
+.hows--strip .how h3 { margin: 1.3rem 0 .45rem; font-size: 1.15rem; letter-spacing: -.015em; }
+.hows--strip .how p { color: #a9b2c8; font-size: .94rem; line-height: 1.55; }
+.edu-row { display: flex; align-items: center; gap: 1rem 1.2rem; flex-wrap: wrap; margin-top: 1rem; padding: 1.1rem 1.4rem; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; }
+.edu-main { flex: 1 1 18rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; min-width: 0; }
+.edu-main small { flex-basis: 100%; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
+.edu-main b { font: 600 1.08rem/1.3 var(--display); color: #fff; letter-spacing: -.01em; }
+.edu-main span { color: #a9b2c8; font-size: .94rem; }
+.edu-meta { display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.edu-meta li { padding: .32rem .8rem; border: 1px solid rgba(255, 255, 255, .12); border-radius: 99px; background: rgba(255, 255, 255, .03); color: #c9d0e3; font-size: .82rem; white-space: nowrap; }
+@media (min-width: 768px) { .hows--strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  .hows--strip { border-radius: 18px; }
+  .hows--strip .how { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; padding: 1.1rem 1.1rem 1.15rem; }
+  .hows--strip .how-top { grid-row: 1 / span 2; align-self: start; width: 1.5rem; }
+  .hows--strip .how-ic { display: none; }
+  .hows--strip .how-n { padding-top: .3rem; }
+  .hows--strip .how h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+  .hows--strip .how p { font-size: .9rem; }
+  .edu-row { padding: 1rem 1.1rem; border-radius: 16px; align-items: flex-start; }
+  .edu-row .how-ic { display: none; }
+  .edu-main { flex-basis: 100%; }
+  .edu-main span { flex-basis: 100%; font-size: .9rem; }
+}
+
+/* About: Education as one list panel (degree, intermediate, matric) */
+.edu-list { margin-top: 1rem; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; overflow: hidden; }
+.edu-label { display: flex; align-items: center; gap: .7rem; margin: 0; padding: 1rem 1.4rem .85rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
+.edu-label .how-ic { width: 2rem; height: 2rem; border-radius: 9px; color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+.edu-list ol { list-style: none; margin: 0; padding: 0; }
+.edu-list .edu-row { margin: 0; padding: 1rem 1.4rem; border: 0; border-top: 1px solid rgba(255, 255, 255, .07); border-radius: 0; background: none; }
+.edu-list .edu-row:first-child .edu-main b { color: #fff; }
+.edu-list .edu-main b { color: #e3e7f1; }
+@media (min-width: 768px) { .edu-list .edu-main b { min-width: 19.5rem; } }
+@media (min-width: 768px) and (max-width: 1199px) { .edu-list .edu-main { flex-direction: column; align-items: flex-start; } .edu-list .edu-main b { min-width: 0; } }
+@media (max-width: 767px) {
+  .edu-label { padding: .9rem 1.1rem .75rem; }
+  .edu-label .how-ic { display: none; }
+  .edu-list .edu-row { padding: .95rem 1.1rem 1rem; border-radius: 0; }
+  .edu-list .edu-main b { font-size: 1rem; }
+  .edu-meta li { font-size: .78rem; padding: .28rem .7rem; }
+}
+
+/* =====================================================================
+   About, step 4: skills as a calm spec sheet. One panel, one row per group,
+   neutral chips; the core stack gets an amber outline.
+   ===================================================================== */
+.sks { border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.sks-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0; padding: 1rem 1.6rem; color: var(--mute); font-size: .86rem; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.sks ol { list-style: none; margin: 0; padding: 0; }
+.skr { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .8rem 1.6rem; align-items: start; padding: 1.15rem 1.6rem; border-top: 1px solid rgba(255, 255, 255, .07); transition: background .3s; }
+.skr:first-child { border-top: 0; }
+.skr:hover { background: rgba(255, 255, 255, .018); }
+.skr h3 { display: flex; align-items: center; gap: .6rem; margin: 0; padding-top: .38rem; color: #e9edf7; font: 600 .98rem/1.3 var(--display); letter-spacing: -.01em; }
+.skr h3 small { padding: .1rem .45rem; border-radius: 6px; background: rgba(255, 255, 255, .05); color: var(--mute); font: 600 .7rem/1.4 var(--body); }
+.skr ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.skr li, .sks-key .is-core { padding: .34rem .8rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 99px; background: rgba(255, 255, 255, .025); color: #c9d0e3; font-size: .86rem; line-height: 1.3; white-space: nowrap; transition: border-color .3s, color .3s; }
+.skr li:hover { border-color: rgba(255, 255, 255, .22); color: #fff; }
+.skr li.is-core, .sks-key .is-core { border-color: rgba(255, 181, 71, .45); background: rgba(255, 181, 71, .07); color: #ffd79a; }
+.sks-key .is-core { font-size: .78rem; }
+@media (max-width: 767px) {
+  .sks { border-radius: 18px; }
+  .sks-key { padding: .9rem 1.1rem; font-size: .8rem; }
+  .skr { grid-template-columns: 1fr; gap: .65rem; padding: 1rem 1.1rem 1.1rem; }
+  .skr h3 { padding-top: 0; font-size: .95rem; }
+  .skr ul { gap: .4rem; }
+  .skr li { padding: .3rem .68rem; font-size: .8rem; }
+}
+
+/* =====================================================================
+   About, step 5: same heading sizes and section spacing as Home;
+   "Download full CV" sits beside the Experience heading on desktop.
+   ===================================================================== */
+.page-about .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
+.page-about .section.pt-0 { padding-top: 0 !important; }
+.page-about .sec-head { gap: .9rem; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-about .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); letter-spacing: -.045em; }
+.page-about .sec-head h2 .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.page-about .sec-head p { color: var(--mute); font-size: 1.05rem; }
+.page-about .sec-head p:empty { display: none; }
+@media (min-width: 768px) {
+  .page-about .sec-head:has(.sec-more) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: end; }
+  .page-about .sec-head:has(.sec-more) > :not(.sec-more) { grid-column: 1; }
+  .page-about .sec-more { grid-column: 2; grid-row: 1 / span 2; align-self: end; white-space: nowrap; }
+}
+@media (max-width: 767px) { .page-about .sec-more { display: none; } }
+@media (max-width: 575px) {
+  .page-about .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  .page-about .sec-head p { font-size: .98rem; }
+}
+
+/* =====================================================================
+   Services, step 1: the same drifting light as the Home and About heroes
+   (reuses .ab-hero) and calm promise chips: neutral pills, amber icons.
+   ===================================================================== */
+.page-services .sv-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.page-services .sv-promises li { --ac: var(--signal); --ac-rgb: 255, 181, 71; border-color: rgba(255, 255, 255, .12) !important; background: rgba(255, 255, 255, .03) !important; color: #dfe3ee; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.page-services .sv-promises svg { color: var(--signal); }
+
+/* =====================================================================
+   Services, step 2: calm service cards (amber only) on tablet/desktop,
+   a compact numbered list you tap open on phones.
+   ===================================================================== */
+.page-services .sv { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important; border-color: rgba(255, 255, 255, .08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8);
+  transition: border-color .35s, transform .5s var(--ease), box-shadow .5s var(--ease); }
+.page-services .sv::before { display: none; }
+.page-services .sv::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 50% at 0% 0%, rgba(255, 181, 71, .08), transparent 70%); opacity: 0; transition: opacity .5s; }
+.page-services .sv:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 34px 80px -30px rgba(0, 0, 0, .85); }
+.page-services .sv:hover::after { opacity: 1; }
+.page-services .sv .how-ic { width: 2.6rem; height: 2.6rem; border-radius: 12px; color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); transition: color .3s; }
+.page-services .sv:hover .how-ic { color: var(--signal); }
+.page-services .sv-num { color: rgba(255, 181, 71, .7); font-size: 1.25rem; letter-spacing: .02em; }
+.page-services .sv p { color: #a9b2c8; }
+.page-services .sv .wk-stack li, .svm-stack li { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); color: #c9d0e3; }
+.page-services .sv-proof { border-top-color: rgba(255, 255, 255, .07); color: var(--signal); }
+.page-services .sv-proof--none { color: var(--mute); }
+
+/* phones: numbered list */
+.svm { display: none; list-style: none; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; }
+.svm > li + li { border-top: 1px solid rgba(255, 255, 255, .07); }
+.svm summary { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: .8rem; padding: 1rem 1.1rem; cursor: pointer; list-style: none; }
+.svm summary::-webkit-details-marker { display: none; }
+.svm summary b { font: 700 .82rem/1 var(--display); letter-spacing: .1em; color: var(--signal); }
+.svm summary strong { color: #fff; font: 600 1.02rem/1.3 var(--display); letter-spacing: -.01em; }
+.svm summary i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .1); color: #c9d0e3; transition: transform .35s var(--ease), color .3s, border-color .3s; }
+.svm details[open] summary i { transform: rotate(180deg); color: var(--signal); border-color: rgba(255, 181, 71, .4); }
+.svm details[open] { background: rgba(255, 181, 71, .03); }
+.svm-body { padding: 0 1.1rem 1.15rem 3.9rem; }
+.svm-body p { margin: 0 0 .75rem; color: #a9b2c8; font-size: .92rem; line-height: 1.5; }
+.svm-stack { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 .85rem; padding: 0; }
+.svm-stack li { padding: .26rem .65rem; border-radius: 99px; font-size: .76rem; }
+.svm .sv-proof { display: inline-flex; align-items: center; gap: .35rem; margin: 0; padding: 0; border: 0; color: var(--signal); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.svm .sv-proof svg { width: 16px; height: 16px; }
+.svm .sv-proof--none { color: var(--mute); font-weight: 500; }
+@media (max-width: 767px) {
+  .page-services .svs { display: none; }
+  .svm { display: block; }
+  .page-services .sv-hero + section { padding-bottom: 1rem !important; }
+}
+
+/* =====================================================================
+   Services, step 3: How a project runs. One amber line instead of four
+   colours; neutral rings with amber numbers. Phones: a vertical timeline.
+   ===================================================================== */
+.page-services .process li { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important; }
+.page-services .pr-num { width: 3rem; height: 3rem; border: 1px solid rgba(255, 255, 255, .18); background: #10172b; color: var(--signal); font-size: 1.05rem;
+  box-shadow: 0 0 0 6px var(--ink), inset 0 1px 0 rgba(255, 255, 255, .08); transition: border-color .35s, box-shadow .35s; }
+.page-services .process li:first-child .pr-num { border-color: rgba(255, 181, 71, .6); box-shadow: 0 0 0 6px var(--ink), 0 0 24px rgba(255, 181, 71, .3); }
+.page-services .process li:hover .pr-num { border-color: rgba(255, 181, 71, .6); }
+.page-services .process h3 { font-size: 1.2rem; letter-spacing: -.015em; }
+.page-services .process p { color: #a9b2c8; }
+@media (min-width: 1200px) {
+  .page-services .process::before { top: 1.5rem; left: 1.5rem; right: calc((100% - 4.2rem) / 4 - 1.5rem); height: 1px; opacity: 1;
+    background: linear-gradient(90deg, rgba(255, 181, 71, .8), rgba(255, 181, 71, .25) 45%, rgba(255, 255, 255, .1)); }
+}
+@media (max-width: 767px) {
+  .page-services .process { gap: 0; }
+  .page-services .process::before { content: ""; position: absolute; left: 1.5rem; top: 1.5rem; bottom: 2.5rem; width: 1px; background: linear-gradient(180deg, rgba(255, 181, 71, .8), rgba(255, 181, 71, .2) 40%, rgba(255, 255, 255, .1)); }
+  .page-services .process li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding-bottom: 1.4rem; }
+  .page-services .pr-num { grid-row: 1 / span 2; margin: 0; }
+  .page-services .process h3 { margin: .65rem 0 .3rem; font-size: 1.08rem; }
+  .page-services .process p { font-size: .92rem; max-width: none; }
+}
+
+/* =====================================================================
+   Services, step 4: FAQ as one panel with dividers (first answer open),
+   numbered questions; a calmer "Still wondering" card.
+   ===================================================================== */
+.page-services .faq-list { gap: 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.page-services .faq-list .accordion-item, .page-services .faq-list .accordion-item:first-child { border: 0; border-radius: 0 !important; background: transparent; }
+.page-services .faq-list .accordion-item + .accordion-item { border-top: 1px solid rgba(255, 255, 255, .07); }
+.page-services .faq-list .accordion-item:has(.accordion-button:not(.collapsed)) { border-color: rgba(255, 255, 255, .07); background: rgba(255, 181, 71, .035); }
+.page-services .faq-list .accordion-button { gap: 1rem; padding: 1.2rem 1.5rem; border-radius: 0 !important; background: transparent; color: #e9edf7; font: 600 1.05rem/1.35 var(--display); letter-spacing: -.01em; }
+.page-services .faq-list .accordion-button:not(.collapsed) { color: #fff; }
+.faq-n { flex: 0 0 auto; min-width: 1.7rem; font: 700 .78rem/1 var(--display); letter-spacing: .1em; color: rgba(255, 181, 71, .75); }
+.page-services .faq-list .accordion-body { padding: 0 1.5rem 1.35rem calc(1.5rem + 2.7rem); color: #a9b2c8; line-height: 1.6; }
+.page-services .faq-ask { border-color: rgba(255, 255, 255, .08); background: radial-gradient(80% 90% at 0% 0%, rgba(255, 181, 71, .06), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.page-services .faq-ask p { color: #a9b2c8; }
+.page-services .faq-ask .btn-x:hover { border-color: #25d366; color: #25d366; }
+@media (max-width: 767px) {
+  .page-services .faq-list { border-radius: 18px; }
+  .page-services .faq-list .accordion-button { gap: .7rem; padding: 1rem 1.1rem; font-size: .98rem; }
+  .page-services .faq-list .accordion-body { padding: 0 1.1rem 1.1rem calc(1.1rem + 2.4rem); font-size: .92rem; }
+  .page-services .faq-ask { padding: 1.2rem; }
+}
+
+/* Services, step 5: Home's heading sizes and section spacing */
+.page-services .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
+.page-services .section.pt-0 { padding-top: 0 !important; }
+.page-services .sec-head { gap: .9rem; margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-services .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); letter-spacing: -.045em; }
+.page-services .sec-head h2 .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.page-services .sec-head p { color: var(--mute); font-size: 1.05rem; }
+.page-services .sec-head p:empty { display: none; }
+@media (max-width: 575px) {
+  .page-services .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  .page-services .sec-head p { font-size: .98rem; }
+}
+
+/* =====================================================================
+   Contact: premium pass. Hero light, graphite cards, amber only
+   (WhatsApp keeps its green icon), calm "What happens next".
+   The page's own closing section is untouched.
+   ===================================================================== */
+.page-contact .ct-hero { padding-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
+.page-contact .avail { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .03); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+/* shared calm surface */
+.page-contact .ct-card, .page-contact .ct-wa, .page-contact .ct-link, .page-contact .ct-next li {
+  --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important;
+  border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8); }
+.page-contact .ct-form { background: radial-gradient(90% 60% at 0% 0%, rgba(255, 181, 71, .06), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; }
+.page-contact .ct-form::before { height: 1px; background: linear-gradient(90deg, rgba(255, 181, 71, .7), transparent 60%); }
+.page-contact .how-ic { color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); transition: color .3s; }
+/* WhatsApp: graphite card, green only on the icon (and the border on hover) */
+.page-contact .ct-wa { transition: border-color .35s, transform .5s var(--ease); }
+.page-contact .ct-wa:hover { border-color: rgba(37, 211, 102, .45); transform: translateY(-3px); }
+.page-contact .ct-wa em { color: #a9b2c8; }
+.page-contact .ct-wa-ic { box-shadow: 0 10px 30px -8px rgba(37, 211, 102, .45); }
+/* email, links, time */
+.page-contact .ct-mail-txt a { color: #e9edf7; }
+.page-contact .ct-link { position: relative; transition: border-color .35s, transform .5s var(--ease); }
+.page-contact .ct-link:hover { border-color: rgba(255, 255, 255, .18); transform: translateY(-3px); }
+.page-contact .ct-link:hover .how-ic { color: var(--signal); }
+.ct-go { display: none; }
+.page-contact .ct-time b { color: #e9edf7; }
+/* What happens next */
+.page-contact .ct-next .pr-num { border: 1px solid rgba(255, 255, 255, .18); background: #10172b; color: var(--signal); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.page-contact .ct-next li:first-child .pr-num { border-color: rgba(255, 181, 71, .6); box-shadow: 0 0 22px rgba(255, 181, 71, .28); }
+.page-contact .ct-next p { color: #a9b2c8; }
+/* headings and spacing like Home */
+.page-contact .section { padding-block: clamp(2.8rem, 5vw, 4.6rem); }
+.page-contact .section.pt-0 { padding-top: 0 !important; }
+.page-contact .sec-head { margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem); }
+.page-contact .sec-head h2 { font-size: clamp(2.3rem, 3.9vw, 3.5rem); letter-spacing: -.045em; }
+.page-contact .sec-head h2 .line { padding-bottom: .18em; margin-bottom: -.18em; }
+.page-contact .sec-head p:empty { display: none; }
+
+@media (max-width: 767px) {
+  .page-contact .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
+  /* email: no icon, so the full address fits on one line */
+  .page-contact .ct-mail .how-ic { display: none; }
+  .page-contact .ct-mail-txt a { white-space: nowrap; overflow-wrap: normal; font-size: .95rem; }
+  /* LinkedIn / Upwork / GitHub: one panel of rows */
+  .page-contact .ct-links { grid-template-columns: 1fr; gap: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; }
+  .page-contact .ct-link { flex-direction: row; align-items: center; gap: .9rem; padding: .9rem 1.1rem; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none !important; }
+  .page-contact .ct-link + .ct-link { border-top: 1px solid rgba(255, 255, 255, .07); }
+  .page-contact .ct-link .how-ic { width: 2.3rem; height: 2.3rem; border-radius: 10px; flex: none; }
+  .page-contact .ct-link > span:nth-child(2) { flex: 1; min-width: 0; }
+  .page-contact .ct-go { display: grid; color: #8a93a8; }
+  .page-contact .ct-go svg { width: 18px; height: 18px; }
+  /* What happens next: one panel, a vertical line through the numbers */
+  .page-contact .ct-next { position: relative; gap: 0; padding: .4rem 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; }
+  .page-contact .ct-next::before { content: ""; position: absolute; left: calc(1.1rem + 1.4rem); top: 2.2rem; bottom: 4rem; width: 1px; background: linear-gradient(180deg, rgba(255, 181, 71, .7), rgba(255, 255, 255, .1)); }
+  .page-contact .ct-next li { position: relative; padding: .9rem 1.1rem; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .page-contact .ct-next .pr-num { position: relative; z-index: 1; box-shadow: 0 0 0 5px #0f1628; }
+  .page-contact .ct-next li:first-child .pr-num { box-shadow: 0 0 0 5px #0f1628, 0 0 22px rgba(255, 181, 71, .28); }
+}
+
+/* ---- Contact form: inline errors, hints and the message counter ---- */
+.field-err { margin: .45rem 0 0; min-height: 0; color: #ff8a7a; font-size: .86rem; line-height: 1.4; }
+.field-err:empty { display: none; }
+.field-err.is-on { display: flex; gap: .45rem; align-items: flex-start; }
+.field-err.is-on::before { content: "!"; flex: none; display: grid; place-items: center; width: 1.05rem; height: 1.05rem; margin-top: .1rem; border-radius: 50%; background: rgba(255, 107, 107, .16); color: #ff8a7a; font: 700 .7rem/1 var(--body); }
+.field-err.is-hint { color: var(--mute); }
+.field-fix { padding: 0; border: 0; background: none; color: var(--signal); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.field .form-control.is-invalid, .field .form-control.is-invalid:focus { border-color: #ff6b6b; background-image: none; padding-right: 1rem; }
+.field .form-control.is-invalid:focus { box-shadow: 0 0 0 3px rgba(255, 107, 107, .18); }
+.field .form-control.is-valid, .field .form-control.is-valid:focus { border-color: rgba(86, 214, 160, .45); background-image: none; padding-right: 1rem; }
+.field .form-control.is-valid:focus { border-color: var(--signal); box-shadow: 0 0 0 3px rgba(255, 181, 71, .18); }
+.field.has-err label { color: #ffb3a8; }
+.field-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.field-foot .field-err { flex: 1; }
+.field-count { flex: none; margin-top: .45rem; margin-left: auto; color: var(--mute); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.field-count.is-low { color: #c9a46a; }
+.field-count.is-high { color: #ff8a7a; }
+.ct-form .form-msg:empty { display: none; }
+.ct-form .form-msg { margin-top: .9rem; padding: .7rem .9rem; border-radius: 12px; font-size: .92rem; }
+.ct-form .form-msg.err { background: rgba(255, 107, 107, .08); border: 1px solid rgba(255, 107, 107, .25); }
+.ct-form .form-msg.ok { background: rgba(86, 214, 160, .08); border: 1px solid rgba(86, 214, 160, .25); color: #8fe3bf; }
+
+/* Contact form: the project description grows with the text, and can be dragged taller,
+   but only up to a limit; past that it scrolls inside. Never sideways. */
+.ct-form textarea#message { resize: vertical; min-height: 9.5rem; max-height: 22rem; overflow-y: auto; }
+@media (max-width: 767px) { .ct-form textarea#message { min-height: 8.5rem; max-height: 16rem; } }
