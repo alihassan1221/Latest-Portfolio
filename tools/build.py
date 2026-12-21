@@ -1073,7 +1073,7 @@ step_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><h
 
 services = head(f'Services | {NAME}', 'Custom CRMs and web apps, booking and payment systems, API integrations and mobile apps for iOS and Android. How I price and run projects.', 'services.html')
 services += nav('services.html')
-services += f'''<section class="page-head page-head--work"><div class="wrap">
+services += f'''<section class="page-head page-head--work ab-hero sv-hero"><div class="wrap">
   <h1>{lines('What I build,', 'and how.')}</h1>
   <p class="lede" data-fade>Software for small teams and growing businesses, delivered in milestones you can see.</p>
   <ul class="sv-promises" data-fade>{promise_chips}</ul>

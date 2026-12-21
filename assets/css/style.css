@@ -1842,3 +1842,11 @@ body.is-leaving { opacity: 0; }
   .page-about .sec-head h2 { font-size: 1.85rem; line-height: 1.08; }
   .page-about .sec-head p { font-size: .98rem; }
 }
+
+/* =====================================================================
+   Services, step 1: the same drifting light as the Home and About heroes
+   (reuses .ab-hero) and calm promise chips: neutral pills, amber icons.
+   ===================================================================== */
+.page-services .sv-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.page-services .sv-promises li { --ac: var(--signal); --ac-rgb: 255, 181, 71; border-color: rgba(255, 255, 255, .12) !important; background: rgba(255, 255, 255, .03) !important; color: #dfe3ee; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.page-services .sv-promises svg { color: var(--signal); }
