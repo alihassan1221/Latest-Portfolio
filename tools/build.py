@@ -931,8 +931,8 @@ skill_cards = ''.join(
     f'<div class="skc" style="{accent(c)}"><h3>{g}</h3><ul class="wk-stack">{"".join(f"<li>{i}</li>" for i in items)}</ul></div>'
     for g, c, items in SKILLS)
 how_cards = ''.join(
-    f'<li class="how" style="{accent(c)}"><span class="how-ic">{ico(AB_ICONS[i], 20)}</span><h3>{t}</h3><p>{d}</p></li>'
-    for i, c, t, d in HOW)
+    f'<li class="how"><div class="how-top"><b class="how-n">0{n}</b><span class="how-ic">{ico(AB_ICONS[i], 20)}</span></div><h3>{t}</h3><p>{d}</p></li>'
+    for n, (i, c, t, d) in enumerate(HOW, 1))
 
 # Animated tech orbit for the middle of the About hero (wide screens only).
 ORBIT_INNER = [('React', 'blue'), ('TypeScript', 'amber'), ('Node.js', 'mint'), ('JavaScript', 'amber')]
@@ -979,21 +979,13 @@ about += f'''<section class="page-head ab-hero"><div class="wrap">
   <ol class="xps">{''.join(exp_item(e) for e in EXPERIENCE)}</ol>
   <p class="xps-cv" data-fade>{cv_button('Download full CV')}</p>
 </div></section>
-<section class="section pt-0"><div class="wrap">
-  <div class="ab-two">
-    <div>
-      <div class="sec-head"><h2 class="reveal">{lines('Education')}</h2><p></p></div>
-      <div class="edu" style="{accent('blue')}">
-        <span class="how-ic">{ico(AB_ICONS['cap'], 22)}</span>
-        <h3>BSc Computer Science</h3>
-        <p>University of Engineering and Technology</p>
-        <ul class="wk-stack"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
-      </div>
-    </div>
-    <div>
-      <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p></p></div>
-      <ul class="hows">{how_cards}</ul>
-    </div>
+<section class="section pt-0 ab-way"><div class="wrap">
+  <div class="sec-head"><h2 class="reveal">{lines('How I work')}</h2><p data-fade>Three habits you get on every project, big or small.</p></div>
+  <ol class="hows hows--strip" data-fade>{how_cards}</ol>
+  <div class="edu-row" data-fade>
+    <span class="how-ic">{ico(AB_ICONS['cap'], 20)}</span>
+    <div class="edu-main"><small>Education</small><b>BSc Computer Science</b><span>University of Engineering and Technology</span></div>
+    <ul class="edu-meta"><li>2019 – 2023</li><li>GPA 3.19 / 4.0</li></ul>
   </div>
 </div></section>
 <section class="section pt-0" id="skills"><div class="wrap">
