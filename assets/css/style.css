@@ -1785,6 +1785,7 @@ body.is-leaving { opacity: 0; }
 .edu-list .edu-row:first-child .edu-main b { color: #fff; }
 .edu-list .edu-main b { color: #e3e7f1; }
 @media (min-width: 768px) { .edu-list .edu-main b { min-width: 19.5rem; } }
+@media (min-width: 768px) and (max-width: 1199px) { .edu-list .edu-main { flex-direction: column; align-items: flex-start; } .edu-list .edu-main b { min-width: 0; } }
 @media (max-width: 767px) {
   .edu-label { padding: .9rem 1.1rem .75rem; }
   .edu-label .how-ic { display: none; }

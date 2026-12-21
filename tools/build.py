@@ -932,7 +932,7 @@ skill_cards = ''.join(
     for g, c, items in SKILLS)
 # (qualification, where, years, results): newest first
 EDUCATION = [
-    ('BSc Computer Science', 'University of Engineering and Technology', '2019 – 2023', ['GPA 3.19 / 4.0']),
+    ('BSc Computer Science', 'UET Lahore · Sharif College of Engineering and Technology', '2019 – 2023', ['CGPA 3.19 / 4.0']),
     ('Intermediate · FSc Pre-Engineering', 'Punjab College of Science, Gujranwala', '2017 – 2019', ['Grade A', '771 / 1100']),
     ('Matric · Science', 'Angels School System, Daska', '2017', ['Grade A+', '954 / 1100']),
 ]
