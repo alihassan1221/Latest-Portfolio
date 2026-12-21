@@ -1067,6 +1067,19 @@ def sv_card(s):
 </article>'''
 
 
+CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def sv_row(s, first=False):
+    """Phones: one compact numbered row per service; tap to see the stack and an example."""
+    num, colour, icon, title, line, stack, anchor, label = s
+    proof = (f'<a class="sv-proof" href="projects.html#{anchor}">{label}{ARROW}</a>' if anchor
+             else '<span class="sv-proof sv-proof--none">Included with every build</span>')
+    return (f'<li><details{" open" if first else ""}><summary><b>{num}</b><span><strong>{title}</strong></span>'
+            f'<i aria-hidden="true">{CHEV}</i></summary><div class="svm-body"><p>{line}</p>'
+            f'<ul class="svm-stack">{"".join(f"<li>{t}</li>" for t in stack)}</ul>{proof}</div></details></li>')
+
+
 promise_chips = ''.join(f'<li style="{accent(c)}">{ico(SV_ICONS[i], 16)}{t}</li>' for i, c, t in PROMISES)
 step_items = ''.join(f'<li style="{accent(c)}"><span class="pr-num">{n}</span><h3>{t}</h3><p>{d}</p></li>'
                      for n, (c, t, d) in enumerate(STEPS, 1))
@@ -1080,6 +1093,7 @@ services += f'''<section class="page-head page-head--work ab-hero sv-hero"><div 
 </div></section>
 <section class="pb-5"><div class="wrap">
   <div class="svs">{''.join(sv_card(s) for s in SV)}</div>
+  <ol class="svm" data-fade>{''.join(sv_row(s, i == 0) for i, s in enumerate(SV))}</ol>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="sec-head"><h2 class="reveal">{lines('How a project runs')}</h2><p data-fade>Four steps, in this order.</p></div>

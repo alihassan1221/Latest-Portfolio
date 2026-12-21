@@ -1850,3 +1850,46 @@ body.is-leaving { opacity: 0; }
 .page-services .sv-hero { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .page-services .sv-promises li { --ac: var(--signal); --ac-rgb: 255, 181, 71; border-color: rgba(255, 255, 255, .12) !important; background: rgba(255, 255, 255, .03) !important; color: #dfe3ee; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .page-services .sv-promises svg { color: var(--signal); }
+
+/* =====================================================================
+   Services, step 2: calm service cards (amber only) on tablet/desktop,
+   a compact numbered list you tap open on phones.
+   ===================================================================== */
+.page-services .sv { --ac: var(--signal) !important; --ac-rgb: 255, 181, 71 !important; border-color: rgba(255, 255, 255, .08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .008) 45%), #10172b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 70px -40px rgba(0, 0, 0, .8);
+  transition: border-color .35s, transform .5s var(--ease), box-shadow .5s var(--ease); }
+.page-services .sv::before { display: none; }
+.page-services .sv::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(60% 50% at 0% 0%, rgba(255, 181, 71, .08), transparent 70%); opacity: 0; transition: opacity .5s; }
+.page-services .sv:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 34px 80px -30px rgba(0, 0, 0, .85); }
+.page-services .sv:hover::after { opacity: 1; }
+.page-services .sv .how-ic { width: 2.6rem; height: 2.6rem; border-radius: 12px; color: #c9d0e3; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); transition: color .3s; }
+.page-services .sv:hover .how-ic { color: var(--signal); }
+.page-services .sv-num { color: rgba(255, 181, 71, .7); font-size: 1.25rem; letter-spacing: .02em; }
+.page-services .sv p { color: #a9b2c8; }
+.page-services .sv .wk-stack li, .svm-stack li { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); color: #c9d0e3; }
+.page-services .sv-proof { border-top-color: rgba(255, 255, 255, .07); color: var(--signal); }
+.page-services .sv-proof--none { color: var(--mute); }
+
+/* phones: numbered list */
+.svm { display: none; list-style: none; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .005)), #0f1628; }
+.svm > li + li { border-top: 1px solid rgba(255, 255, 255, .07); }
+.svm summary { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: .8rem; padding: 1rem 1.1rem; cursor: pointer; list-style: none; }
+.svm summary::-webkit-details-marker { display: none; }
+.svm summary b { font: 700 .82rem/1 var(--display); letter-spacing: .1em; color: var(--signal); }
+.svm summary strong { color: #fff; font: 600 1.02rem/1.3 var(--display); letter-spacing: -.01em; }
+.svm summary i { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .1); color: #c9d0e3; transition: transform .35s var(--ease), color .3s, border-color .3s; }
+.svm details[open] summary i { transform: rotate(180deg); color: var(--signal); border-color: rgba(255, 181, 71, .4); }
+.svm details[open] { background: rgba(255, 181, 71, .03); }
+.svm-body { padding: 0 1.1rem 1.15rem 3.9rem; }
+.svm-body p { margin: 0 0 .75rem; color: #a9b2c8; font-size: .92rem; line-height: 1.5; }
+.svm-stack { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0 0 .85rem; padding: 0; }
+.svm-stack li { padding: .26rem .65rem; border-radius: 99px; font-size: .76rem; }
+.svm .sv-proof { display: inline-flex; align-items: center; gap: .35rem; margin: 0; padding: 0; border: 0; color: var(--signal); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.svm .sv-proof svg { width: 16px; height: 16px; }
+.svm .sv-proof--none { color: var(--mute); font-weight: 500; }
+@media (max-width: 767px) {
+  .page-services .svs { display: none; }
+  .svm { display: block; }
+  .page-services .sv-hero + section { padding-bottom: 1rem !important; }
+}
